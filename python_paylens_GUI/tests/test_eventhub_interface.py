@@ -48,7 +48,7 @@ class EventHubInterfaceTests(unittest.TestCase):
 
         def create(*, conn_str, eventhub_name):
             self.assertEqual(conn_str, "fake-connection")
-            self.assertEqual(eventhub_name, "auth_req")
+            self.assertEqual(eventhub_name, "transactionevents")
             client = Client()
             clients.append(client)
             return client

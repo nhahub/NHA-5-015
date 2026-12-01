@@ -3,6 +3,7 @@ from PySide6.QtGui import QShortcut, QKeySequence
 from PySide6.QtWidgets import (QWidget, QVBoxLayout, QComboBox, QLabel,
     QDoubleSpinBox, QSplitter, QMessageBox, QProgressBar)
 from .stack_model import StackModel
+from .history_store import HistoryStore
 from .domain import snapshot, new_id, now
 from .widgets import RecordsModel, RecordTable, JsonView, button, row, note
 
@@ -23,8 +24,8 @@ class StackPage(QWidget):
         layout.setContentsMargins(0, 0, 0, 0)
         self.merchant = QComboBox()
         for merchant_id, name in (
-            (21, "Nile Electronics"), (22, "Alex Fashion"), (23, "Delta Market"),
-            (24, "Cairo Home"), (25, "Red Sea Sports"),
+            (1, "Nile Electronics"), (2, "Alex Fashion"), (3, "Delta Market"),
+            (4, "Cairo Home"), (5, "Red Sea Sports"),
         ):
             self.merchant.addItem(f"{name} ({merchant_id})", merchant_id)
         self.merchant.setToolTip("Merchant for the next stack send or normal stream. Running sends keep their selection.")
@@ -135,10 +136,14 @@ class StackPage(QWidget):
 
 
 class HistoryPage(QWidget):
-    """Read-only session log of stack and streaming send outcomes."""
+    """Read-only session log with background daily JSON persistence."""
+
+    save_failed = Signal(str)
 
     def __init__(self):
         super().__init__()
+        self.history_directory = None
+        self.store = HistoryStore(self.save_failed.emit)
         layout = QVBoxLayout(self)
         layout.setContentsMargins(0, 0, 0, 0)
         self.model = RecordsModel([
@@ -166,6 +171,8 @@ class HistoryPage(QWidget):
         record.setdefault("dispatched_at", now())
         record.setdefault("outcome", "unknown")
         record.setdefault("transport_error", "")
+        if self.history_directory is not None:
+            self.store.record(self.history_directory, record)
         index = len(self.records)
         self.model.beginInsertRows(QModelIndex(), index, index)
         self.records.append(record)

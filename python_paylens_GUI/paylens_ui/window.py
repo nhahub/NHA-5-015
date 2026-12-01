@@ -14,6 +14,7 @@ from Transaction_TestCases.TestCaseClass import TestCaseClass
 from .events import StackPage, HistoryPage
 from .batch import BatchPage
 from config import load_settings
+from BatchFilesCreation.worker import CaptureExtractionWorker
 
 
 class MainWindow(QMainWindow):
@@ -35,6 +36,8 @@ class MainWindow(QMainWindow):
         self.stream_worker = None
         self.preparation_thread = None
         self.preparation_worker = None
+        self.batch_thread = None
+        self.batch_worker = None
         self._terminal_threads = {}
         self._preparing_case = None
         self._test_steps = []
@@ -57,6 +60,8 @@ class MainWindow(QMainWindow):
             self.test_cases.table.setToolTip(catalog_error)
         self.stack = StackPage(self.hooks)
         self.history = HistoryPage()
+        self.history.history_directory = self.settings.values()['history_dir']
+        self.history.save_failed.connect(self.feedback)
         self.batch = BatchPage(self.hooks)
         self.pages = QStackedWidget()
         for page in (self.test_cases, self.stack, self.batch, self.history, self.settings):
@@ -101,6 +106,7 @@ class MainWindow(QMainWindow):
         self.stack.edit_requested.connect(self.edit_stack)
         self.stack.export_requested.connect(self.export_stack_json)
         self.stack.stream_requested.connect(self.toggle_stream)
+        self.hooks.request_generate_batch_files.connect(self.start_batch_generation)
         self.settings.changed.connect(self.apply_settings)
         self.stack.merchant.currentIndexChanged.connect(self.refresh_terminals)
         self.refresh_terminals()
@@ -153,6 +159,50 @@ class MainWindow(QMainWindow):
 
     def feedback(self, message):
         self.statusBar().showMessage(message)
+
+    def start_batch_generation(self, config):
+        if self.batch_thread is not None:
+            self.feedback('Batch file generation is already running.')
+            return
+        thread = QThread(self)
+        thread.setObjectName('BatchGenerationThread')
+        worker = CaptureExtractionWorker(self.history.history_directory, self.history.store)
+        worker.moveToThread(thread)
+        thread.started.connect(worker.run)
+        worker.succeeded.connect(self.batch_generated)
+        worker.failed.connect(self.batch_generation_failed)
+        worker.finished.connect(thread.quit)
+        worker.finished.connect(worker.deleteLater)
+        thread.finished.connect(self.batch_generation_finished)
+        thread.finished.connect(thread.deleteLater)
+        self.batch_thread, self.batch_worker = thread, worker
+        self.batch.generate_button.setEnabled(False)
+        self.feedback('Extracting captures and generating settlement reports...')
+        thread.start()
+
+    def batch_generated(self, result):
+        reports = result['settlement_reports']
+        message = (f"Capture CSVs written: {len(result['files'])} ({result['rows']} rows). "
+                   f"Settlement reports written: {len(reports)}.")
+        if reports:
+            message += '\n' + '\n'.join(
+                f"{Path(report['path']).name} (version {report['report_version']}, {report['rows']} rows)"
+                for report in reports
+            )
+        self.batch.summary.setText(message)
+        self.feedback(message)
+
+    def batch_generation_failed(self, message):
+        self.batch.summary.setText(message)
+        self.feedback(message)
+
+    def batch_generation_finished(self):
+        self.batch_thread = None
+        self.batch_worker = None
+        self.batch.generate_button.setEnabled(True)
+        if (self._close_when_dispatch_finishes and not self.dispatch_running
+                and self.stream_thread is None and self.preparation_thread is None):
+            self.close()
 
     def navigate(self, index):
         self.pages.setCurrentIndex(index)
@@ -387,6 +437,10 @@ class MainWindow(QMainWindow):
 
     def apply_settings(self):
         values = self.settings.values()
+        if not values['history_dir'].strip():
+            self.feedback('Choose an event history directory before applying preferences.')
+            return
+        self.history.history_directory = values['history_dir']
         self.batch.apply_settings(values)
         self.feedback("Session preferences applied. Event Hubs connection settings are read from .env when sending.")
 
@@ -412,6 +466,13 @@ class MainWindow(QMainWindow):
             self.hooks.request_export.emit(kind, snapshot(selection), opts)
 
     def closeEvent(self, event):
+        if self.batch_thread is not None:
+            self._close_when_dispatch_finishes = True
+            if self.stream_worker is not None:
+                self.stream_worker.stop()
+            self.feedback('Waiting for batch file generation and active sends before closing...')
+            event.ignore()
+            return
         if self._terminal_threads and not (self.dispatch_running or self.stream_thread is not None or self.preparation_thread is not None):
             self._close_when_dispatch_finishes = True
             event.ignore()
@@ -427,7 +488,8 @@ class MainWindow(QMainWindow):
             event.ignore()
             return
         if self.stack.items and not self._close_when_dispatch_finishes:
-            if QMessageBox.question(self, "Close local workspace?", "Drafts, stack, history, and preferences are held in memory. Close and discard session state?") != QMessageBox.Yes:
+            if QMessageBox.question(self, "Close local workspace?", "Close and discard the in-memory stack and session preferences? Daily event history files are kept.") != QMessageBox.Yes:
                 event.ignore()
                 return
+        self.history.store.close()
         event.accept()

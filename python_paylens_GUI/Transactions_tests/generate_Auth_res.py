@@ -24,9 +24,9 @@ def generate_auth_response_payload(payload=None, *previous_payloads, cursor=None
     def processor_code():
         if cursor is None:
             return None
-        cursor.execute("SELECT processor_code FROM processors")
+        cursor.execute("SELECT processor FROM merchant_processor_accounts")
         processor = cursor.fetchone()
-        return processor.processor_code if processor else None
+        return processor.processor if processor else None
 
     values.add("processor", processor_code, inherit=True)
     values.add("processor_reference", generate_processor_reference)

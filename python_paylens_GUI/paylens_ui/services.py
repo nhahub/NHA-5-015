@@ -103,9 +103,6 @@ class IntegrationHooks(QObject):
 
     def __init__(self):
         super().__init__()
-        self.request_generate_batch_files.connect(
-            lambda config: self.feedback.emit("SIMULATED: batch file configuration received. No external operation performed.")
-        )
         self.request_export.connect(lambda kind, selection, options: self.feedback.emit(f"SIMULATED: {kind} export requested for {len(selection)} item(s). No files written."))
 
 
@@ -126,7 +123,7 @@ class EventHubDispatchWorker(QObject):
     feedback = Signal(str)
     finished = Signal(object)
 
-    def __init__(self, items, cases, merchant_id=21):
+    def __init__(self, items, cases, merchant_id=1):
         super().__init__()
         self.items = snapshot(items)
         self.cases = snapshot(cases)
@@ -212,7 +209,7 @@ class NormalStreamWorker(QObject):
     finished = Signal()
     MAX_ACTIVE_CASES = 64
 
-    def __init__(self, case, interval, step_rows, merchant_id=21, terminal_id=None):
+    def __init__(self, case, interval, step_rows, merchant_id=1, terminal_id=None):
         super().__init__()
         self.case = snapshot(case)
         self.step_rows = snapshot(step_rows)

@@ -5,6 +5,7 @@ from pathlib import Path
 import sys
 import threading
 import time
+from tempfile import TemporaryDirectory
 import unittest
 from types import SimpleNamespace
 from unittest.mock import Mock, patch
@@ -76,6 +77,10 @@ class CaseUiTests(unittest.TestCase):
         self.producer_patch.start()
         self.addCleanup(self.producer_patch.stop)
         self.window = MainWindow()
+        self.history_temp = TemporaryDirectory()
+        self.addCleanup(self.history_temp.cleanup)
+        self.window.settings.history_dir.edit.setText(self.history_temp.name)
+        self.window.history.history_directory = self.history_temp.name
         self.window.show()
         app.processEvents()
         pump(lambda: not self.window._terminal_threads)
@@ -85,6 +90,7 @@ class CaseUiTests(unittest.TestCase):
             self.window.stream_worker.stop()
         pump(lambda: self.window.stream_thread is None and not self.window.dispatch_running and self.window.preparation_thread is None and not self.window._terminal_threads)
         self.window.hide()
+        self.window.history.store.close()
         self.window.deleteLater()
         app.processEvents()
         self.assertEqual(self.qt_errors, [])
@@ -473,12 +479,19 @@ class CaseUiTests(unittest.TestCase):
         dataset = window.batch.datasets[0]
         self.assertTrue(dataset.model.setData(dataset.model.index(0, 0), 'edited-provider'))
         self.assertEqual(dataset.config()['sample_rows'][0][dataset.columns[0][0]], 'edited-provider')
-        dataset.exception_enabled.setChecked(True)
-        dataset.preset.setCurrentText('Empty file')
-        dataset.apply_exception()
-        self.assertEqual(dataset.model.records, [])
-        dataset.restore()
-        self.assertTrue(dataset.model.records)
+        original_count = len(dataset.model.records)
+        dataset.table.selectRow(0)
+        from PySide6.QtWidgets import QPushButton
+        duplicate = next(button for button in dataset.findChildren(QPushButton)
+                         if button.text() == 'Duplicate selected')
+        duplicate.click()
+        self.assertEqual(len(dataset.model.records), original_count + 1)
+        self.assertEqual(dataset.model.records[-1], dataset.model.records[0])
+        self.assertIsNot(dataset.model.records[-1], dataset.model.records[0])
+        self.assertIn(original_count, dataset.model.modified)
+        dataset.model.setData(dataset.model.index(original_count, 0), 'duplicate-provider')
+        self.assertEqual(dataset.model.records[0][dataset.columns[0][0]], 'edited-provider')
+        self.assertTrue(all('exceptions' not in file for file in window.batch.config(all_files=True)['files']))
 
         window.history.record(dict(payload={'event_id': 'history-event', 'payment_id': 'payment'},
                                    scenario='Current history', outcome='accepted'))
@@ -487,6 +500,35 @@ class CaseUiTests(unittest.TestCase):
         self.assertIn('history-event', window.history.preview.toPlainText())
         self.assertEqual(window.history.model.records[0]['outcome'], 'accepted')
         self.assertTrue(window.history.model.records[0]['dispatched_at'])
+
+    def test_generate_selected_files_runs_extraction_then_settlement_off_ui_thread(self):
+        window = self.window
+        owner = threading.get_ident()
+        calls = []
+
+        def extract(directory):
+            calls.append(('extract', threading.get_ident()))
+            self.assertEqual(directory, self.history_temp.name)
+            return {'files': ['BatchFilesCreation/succeeded_capture_results_2026-11-29.csv'],
+                    'rows': 2}
+
+        def settle():
+            calls.append(('settle', threading.get_ident()))
+            return [{'path': 'BatchFilesCreation/settlement_entries_2026-11-30.csv',
+                     'report_version': 1, 'rows': 2}]
+
+        with patch.object(window.batch, 'confirm', return_value=True), \
+             patch('BatchFilesCreation.worker.extract_succeeded_capture_results', side_effect=extract), \
+             patch('BatchFilesCreation.worker.generate_settlement_files', side_effect=settle):
+            window.batch.generate_button.click()
+            self.assertIsNotNone(window.batch_thread)
+            self.assertFalse(window.batch.generate_button.isEnabled())
+            pump(lambda: window.batch_thread is None)
+        self.assertEqual([stage for stage, _ in calls], ['extract', 'settle'])
+        self.assertNotEqual(calls[0][1], owner)
+        self.assertEqual(calls[0][1], calls[1][1])
+        self.assertTrue(window.batch.generate_button.isEnabled())
+        self.assertIn('settlement_entries_2026-11-30.csv (version 1, 2 rows)', window.batch.summary.text())
 
     def test_history_logs_outcomes_without_drafts_or_demo_controls(self):
         window = self.window
@@ -504,6 +546,11 @@ class CaseUiTests(unittest.TestCase):
         self.assertEqual(window.history.model.index(0, 5).data(), 'Failed')
         self.assertEqual(window.history.model.index(0, 6).data(), 'Service unavailable')
         self.assertEqual(window.history.model.index(1, 1).data(), 'Streaming')
+        window.history.store.flush()
+        files = list(Path(self.history_temp.name).glob('event_history_*.json'))
+        self.assertEqual(len(files), 1)
+        saved = json.loads(files[0].read_text(encoding='utf-8'))
+        self.assertEqual(saved, window.history.records)
         window.history.table.selectRow(0)
         app.processEvents()
         self.assertIn('one', window.history.preview.toPlainText())

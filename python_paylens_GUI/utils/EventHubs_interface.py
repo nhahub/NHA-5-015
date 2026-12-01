@@ -9,7 +9,7 @@ def create_event_hub_producer():
     settings = load_settings()
     return EventHubProducerClient.from_connection_string(
         conn_str=settings.eventhub_connection_string,
-        eventhub_name="auth_req",
+        eventhub_name="transactionevents",
     )
 
 

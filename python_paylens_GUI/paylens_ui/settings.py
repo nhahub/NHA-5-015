@@ -1,4 +1,5 @@
 from PySide6.QtCore import Signal
+from pathlib import Path
 from PySide6.QtWidgets import QWidget, QVBoxLayout, QFormLayout, QGroupBox, QComboBox, QLineEdit, QCheckBox
 from .widgets import DirectoryInput, button, row, note, scroll
 
@@ -15,6 +16,12 @@ class SettingsPage(QWidget):
         form = QFormLayout(integration)
         form.addRow("Connection settings", note("EVENTHUB_CONNECTION_STRING is loaded from python_paylens_GUI/.env. Messages use the existing Event Hubs sender and its auth_req hub. Connection is checked when sending."))
         cl.addWidget(integration)
+        history = QGroupBox('Event history files')
+        hf = QFormLayout(history)
+        self.history_dir = DirectoryInput(str(Path(__file__).resolve().parents[1] / 'history'))
+        hf.addRow('History directory', self.history_dir)
+        hf.addRow(note('Stack and streaming results are saved automatically to event_history_YYYY-MM-DD.json, using the local dispatch date. Apply session preferences to change the directory.'))
+        cl.addWidget(history)
         persistence = QGroupBox("Export preferences • in memory only")
         pf = QFormLayout(persistence)
         self.json_indent = QComboBox()
@@ -43,12 +50,13 @@ class SettingsPage(QWidget):
         self.encoding.addItems(["UTF-8", "UTF-8 with BOM"])
         bf.addRow("CSV encoding", self.encoding)
         cl.addWidget(batch)
-        cl.addWidget(note("Preferences last for this session. Save/export actions request future integrations and never claim disk success. Existing event drafts retain their values."))
+        cl.addWidget(note("Preferences last for this session. Event history is saved automatically to the selected directory. Batch generation remains a preview. Existing event drafts retain their values."))
         cl.addStretch()
         layout.addWidget(scroll(content))
 
     def values(self):
         return dict(output_dir=self.output_dir.edit.text(),
+                    history_dir=self.history_dir.edit.text(),
                     approximate_scale=self.approximate_scale.text(), seed=self.generation_seed.text(),
                     json_indent=2 if not self.json_indent.currentIndex() else 4, delimiter=self.csv_delimiter.currentText(), encoding=self.encoding.currentText(),
                     null=self.csv_null.text(), headers=self.headers.isChecked())

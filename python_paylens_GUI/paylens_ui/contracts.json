@@ -161,7 +161,7 @@
         "string, required; stable within processor/account scope"
       ],
       [
-        "processor_id",
+        "processor",
         "string, required"
       ],
       [
