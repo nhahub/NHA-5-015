@@ -1,0 +1,2 @@
+report_id,processor,processor_account_id,payout_id,merchant_id,beneficiary_account_id,currency,payout_amount,status,scheduled_at,sent_at,expected_arrival_date,bank_transfer_reference,updated_at,failure_code
+payout_report_6f84cfc0-d393-5e3d-8938-fffcfdb0e73f,PROC_A,acct_test_proc_a_m01,payout_362808d7-7029-5abe-895a-f00da38e954c,1,EG939901000105387876460764425,EGP,15544.00,SENT,,2026-12-04T00:00:00Z,2026-12-05,transfer_3d9ccf62-b467-5dcb-856b-a82685d57e53,2026-12-04T00:00:00Z,
