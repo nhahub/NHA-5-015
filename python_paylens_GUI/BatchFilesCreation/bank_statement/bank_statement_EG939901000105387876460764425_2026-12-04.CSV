@@ -1,0 +1,2 @@
+statement_id,bank_id,bank_account_id,merchant_id,bank_entry_id,booking_date,value_date,currency,credit_amount,debit_amount,transfer_reference,description,balance_after
+statement_7409ac84-7efc-58cc-b3a7-fdfc80ce6c17,005387876460764425,EG939901000105387876460764425,1,bank_entry_af06b5df-2b06-582c-aaf2-a1025e3d02d9,2026-12-04,2026-12-04,EGP,18458.50,0.00,transfer_589317ab-a0dc-5639-a42c-5b49ef3d30ed,Payout credit (payout_0a6af4ef-fd01-5abb-bb60-8a865a025f79),18458.50

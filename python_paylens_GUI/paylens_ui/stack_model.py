@@ -11,7 +11,7 @@ class StackModel(RecordsModel):
     error = Signal(str)
 
     def __init__(self, records):
-        super().__init__([], records, editable=True)
+        super().__init__([], records)
         self.busy = False
         self.refresh(records)
 
@@ -40,7 +40,7 @@ class StackModel(RecordsModel):
         self.endResetModel()
 
     def flags(self, index):
-        flags = super().flags(index) & ~Qt.ItemIsEditable
+        flags = super().flags(index)
         if index.isValid() and not self.busy and index.column() >= 1:
             flags |= Qt.ItemIsEditable
         return flags

@@ -458,7 +458,7 @@ class CaseUiTests(unittest.TestCase):
         self.assertEqual(finished, [True])
         self.assertTrue(self.clients[0].closed)
 
-    def test_current_pages_settings_batch_edits_and_history_still_work(self):
+    def test_current_pages_settings_batch_controls_and_history(self):
         window = self.window
         for index in range(window.pages.count()):
             window.navigate(index)
@@ -468,30 +468,12 @@ class CaseUiTests(unittest.TestCase):
 
         window.settings.output_dir.edit.setText('test-output')
         window.settings.json_indent.setCurrentIndex(1)
-        window.settings.csv_null.setText('NULL')
         window.apply_settings()
-        config = window.batch.config(all_files=True)
-        self.assertEqual(config['output_directory'], 'test-output')
-        self.assertEqual(len(config['files']), 5)
-        self.assertTrue(all(file['null'] == 'NULL' for file in config['files']))
+        self.assertEqual(window.settings.values()['output_dir'], 'test-output')
         self.assertEqual(window.settings.values()['json_indent'], 4)
-
-        dataset = window.batch.datasets[0]
-        self.assertTrue(dataset.model.setData(dataset.model.index(0, 0), 'edited-provider'))
-        self.assertEqual(dataset.config()['sample_rows'][0][dataset.columns[0][0]], 'edited-provider')
-        original_count = len(dataset.model.records)
-        dataset.table.selectRow(0)
-        from PySide6.QtWidgets import QPushButton
-        duplicate = next(button for button in dataset.findChildren(QPushButton)
-                         if button.text() == 'Duplicate selected')
-        duplicate.click()
-        self.assertEqual(len(dataset.model.records), original_count + 1)
-        self.assertEqual(dataset.model.records[-1], dataset.model.records[0])
-        self.assertIsNot(dataset.model.records[-1], dataset.model.records[0])
-        self.assertIn(original_count, dataset.model.modified)
-        dataset.model.setData(dataset.model.index(original_count, 0), 'duplicate-provider')
-        self.assertEqual(dataset.model.records[0][dataset.columns[0][0]], 'edited-provider')
-        self.assertTrue(all('exceptions' not in file for file in window.batch.config(all_files=True)['files']))
+        from PySide6.QtWidgets import QPushButton, QTabWidget
+        self.assertFalse(window.batch.findChildren(QTabWidget))
+        self.assertEqual(window.batch.findChildren(QPushButton), [window.batch.generate_button])
 
         window.history.record(dict(payload={'event_id': 'history-event', 'payment_id': 'payment'},
                                    scenario='Current history', outcome='accepted'))
@@ -501,7 +483,7 @@ class CaseUiTests(unittest.TestCase):
         self.assertEqual(window.history.model.records[0]['outcome'], 'accepted')
         self.assertTrue(window.history.model.records[0]['dispatched_at'])
 
-    def test_generate_selected_files_runs_extraction_then_settlement_off_ui_thread(self):
+    def test_generate_files_runs_all_stages_off_ui_thread(self):
         window = self.window
         owner = threading.get_ident()
         calls = []
@@ -512,23 +494,32 @@ class CaseUiTests(unittest.TestCase):
             return {'files': ['BatchFilesCreation/succeeded_capture_results_2026-11-29.csv'],
                     'rows': 2}
 
-        def settle():
+        def settle(*, on_written):
             calls.append(('settle', threading.get_ident()))
             return [{'path': 'BatchFilesCreation/settlement_entries_2026-11-30.csv',
                      'report_version': 1, 'rows': 2}]
 
-        with patch.object(window.batch, 'confirm', return_value=True), \
+        def report(stage):
+            calls.append((stage, threading.get_ident()))
+            return [{'path': f'{stage}.CSV', 'rows': 2}]
+
+        with patch('paylens_ui.batch.QMessageBox.question', return_value=QMessageBox.Yes), \
+             patch('BatchFilesCreation.worker.report_container'), \
+             patch('BatchFilesCreation.worker.ReportUploads.retry_pending'), \
              patch('BatchFilesCreation.worker.extract_succeeded_capture_results', side_effect=extract), \
-             patch('BatchFilesCreation.worker.generate_settlement_files', side_effect=settle):
+             patch('BatchFilesCreation.worker.generate_settlement_files', side_effect=settle), \
+             patch('BatchFilesCreation.worker.generate_payout_files', side_effect=lambda on_written: report('payouts')), \
+             patch('BatchFilesCreation.worker.generate_bank_statements', side_effect=lambda on_written: report('statements')):
             window.batch.generate_button.click()
             self.assertIsNotNone(window.batch_thread)
             self.assertFalse(window.batch.generate_button.isEnabled())
             pump(lambda: window.batch_thread is None)
-        self.assertEqual([stage for stage, _ in calls], ['extract', 'settle'])
+        self.assertEqual([stage for stage, _ in calls], ['extract', 'settle', 'payouts', 'statements'])
         self.assertNotEqual(calls[0][1], owner)
-        self.assertEqual(calls[0][1], calls[1][1])
+        self.assertEqual(len({thread for _, thread in calls}), 1)
         self.assertTrue(window.batch.generate_button.isEnabled())
         self.assertIn('settlement_entries_2026-11-30.csv (version 1, 2 rows)', window.batch.summary.text())
+        self.assertIn('Bank statements written: 1', window.batch.summary.text())
 
     def test_history_logs_outcomes_without_drafts_or_demo_controls(self):
         window = self.window

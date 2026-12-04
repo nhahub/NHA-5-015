@@ -114,6 +114,11 @@ BEGIN TRY
         );
     END;
 
+    -- The test statement generator treats a NULL opening balance as zero.
+    IF COL_LENGTH(N'dbo.merchant_payout_accounts', N'balance') IS NULL
+        ALTER TABLE dbo.merchant_payout_accounts ADD balance DECIMAL(18, 2) NULL
+            CONSTRAINT DF_merchant_payout_accounts_balance DEFAULT (0);
+
     IF OBJECT_ID(N'dbo.terminal_machines', N'U') IS NULL
     BEGIN
         CREATE TABLE dbo.terminal_machines (

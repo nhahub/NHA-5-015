@@ -34,9 +34,6 @@ QPlainTextEdit { background: white; border: 1px solid #ccd6e0; border-radius: 5p
 QPlainTextEdit#jsonEditor { background: #142638; color: #dce8f3; border: 1px solid #203d53; selection-background-color: #376b7a; }
 QTableView { background: white; alternate-background-color: #f5f8fa; border: 1px solid #dce4ec; gridline-color: #ecf0f4; selection-background-color: #c6eae4; selection-color: #183b48; }
 QHeaderView::section { background: #eaf0f5; color: #43586b; padding: 7px; border: 0; border-right: 1px solid #dce4ec; font-weight: 600; }
-QTabWidget::pane { border: 1px solid #dce4ec; background: white; }
-QTabBar::tab { background: #e6ecf2; padding: 9px 12px; }
-QTabBar::tab:selected { background: white; border-top: 2px solid #0c998d; }
 QSplitter::handle { background: #e1e8ef; }
 QStatusBar { background: #e9eff4; color: #50697b; }
 """

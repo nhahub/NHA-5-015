@@ -14,9 +14,11 @@ class StackPage(QWidget):
     export_requested = Signal(object, str)
     stream_requested = Signal(float)
 
-    def __init__(self, hooks):
+    feedback = Signal(str)
+
+    def __init__(self):
         super().__init__()
-        self.hooks, self.items = hooks, []
+        self.items = []
         self.cases = {}
         self.stack_id = new_id("stack")
         self.busy = False
@@ -37,7 +39,7 @@ class StackPage(QWidget):
                              button("Clear stack", self.clear), button("Export all as JSON…", self.export_all)))
         self.model = StackModel(self.items)
         self.model.edited.connect(self.inspect)
-        self.model.error.connect(self.hooks.feedback.emit)
+        self.model.error.connect(self.feedback.emit)
         self.table = RecordTable(self.model)
         self.preview = JsonView()
         self.table.selectionModel().selectionChanged.connect(self.inspect)
@@ -82,7 +84,7 @@ class StackPage(QWidget):
 
     def export_all(self):
         if not self.items:
-            self.hooks.feedback.emit("There are no stack events to export.")
+            self.feedback.emit("There are no stack events to export.")
             return
         self.export_requested.emit([snapshot(item["payload"]) for item in self.items], self.stack_id)
 
@@ -118,7 +120,7 @@ class StackPage(QWidget):
         if self.items:
             self.dispatch_requested.emit(snapshot(self.items))
         else:
-            self.hooks.feedback.emit("There are no stack events to send.")
+            self.feedback.emit("There are no stack events to send.")
 
     def update_item(self, result):
         self.update_payload(result['token'], result['payload'])

@@ -243,7 +243,7 @@
         "string, required"
       ],
       [
-        "processor_id",
+        "processor",
         "string, required"
       ],
       [
@@ -260,7 +260,7 @@
       ],
       [
         "beneficiary_account_id",
-        "string, required; internal synthetic reference, not full IBAN"
+        "string, required; IBAN of the merchant's default payout account"
       ],
       [
         "currency",
@@ -388,10 +388,6 @@
       ],
       [
         "description",
-        "string, optional"
-      ],
-      [
-        "counterparty_name",
         "string, optional"
       ],
       [

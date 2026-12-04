@@ -96,16 +96,6 @@ class CasePreparationWorker(QObject):
             self.finished.emit()
 
 
-class IntegrationHooks(QObject):
-    request_generate_batch_files = Signal(object)
-    request_export = Signal(str, object, object)
-    feedback = Signal(str)
-
-    def __init__(self):
-        super().__init__()
-        self.request_export.connect(lambda kind, selection, options: self.feedback.emit(f"SIMULATED: {kind} export requested for {len(selection)} item(s). No files written."))
-
-
 def _event_result(item, case_id, outcome, *, error=None, stream=False):
     """Execution results are separate snapshots; stack items keep eight fields."""
     result = snapshot(item)

@@ -16,7 +16,7 @@ if __package__ in (None, ''):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from BatchFilesCreation.fitch_succeeded_capture_results import (
-    CAPTURE_RESULT_TYPES, OUTPUT_DIRECTORY, _atomic_write,
+    CAPTURE_DIRECTORY, CAPTURE_RESULT_TYPES, OUTPUT_DIRECTORY, SETTLEMENT_DIRECTORY, _atomic_write,
 )
 from utils.Sql_interface import create_sql_connection
 from utils.generate_random_ids import generate_uuid
@@ -189,7 +189,8 @@ def _write_report(path, columns, movements):
     return version
 
 
-def generate_settlement_files(capture_directory=OUTPUT_DIRECTORY, *, output_directory=OUTPUT_DIRECTORY):
+def generate_settlement_files(capture_directory=CAPTURE_DIRECTORY, *, output_directory=SETTLEMENT_DIRECTORY,
+                              on_written=None):
     """Write new or changed reports and return their paths, versions, and row counts."""
     capture_directory = Path(capture_directory).expanduser().resolve()
     output_directory = Path(output_directory).expanduser().resolve()
@@ -200,12 +201,12 @@ def generate_settlement_files(capture_directory=OUTPUT_DIRECTORY, *, output_dire
     contract = json.loads(CONTRACT_PATH.read_text(encoding='utf-8'))
     columns = [name for name, _ in contract['csv'][CONTRACT_NAME] if name != 'source_reference']
     groups = _read_movements(capture_directory)
+    output_directory.mkdir(parents=True, exist_ok=True)
     if not groups:
         return []
 
     keys = {(row['merchant_id'], row['processor']) for rows in groups.values() for row in rows}
     accounts = _load_accounts(keys)
-    output_directory.mkdir(parents=True, exist_ok=True)
     reports = []
     for settlement_date, rows in sorted(groups.items()):
         for row in rows:
@@ -218,13 +219,15 @@ def generate_settlement_files(capture_directory=OUTPUT_DIRECTORY, *, output_dire
         path = output_directory / f'settlement_entries_{settlement_date.isoformat()}.csv'
         version = _write_report(path, columns, rows)
         if version is not None:
+            if on_written is not None:
+                on_written(path)
             reports.append({'path': str(path), 'report_version': version, 'rows': len(rows)})
     return reports
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--capture-dir', type=Path, default=OUTPUT_DIRECTORY,
+    parser.add_argument('--capture-dir', type=Path, default=CAPTURE_DIRECTORY,
                         help='Directory containing succeeded_capture_results_*.csv')
     args = parser.parse_args()
     print(json.dumps(generate_settlement_files(args.capture_dir), indent=2))

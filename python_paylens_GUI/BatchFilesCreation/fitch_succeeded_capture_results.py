@@ -11,6 +11,10 @@ from threading import Lock
 
 
 OUTPUT_DIRECTORY = Path(__file__).resolve().parent
+CAPTURE_DIRECTORY = OUTPUT_DIRECTORY / 'succeeded_capture_results'
+SETTLEMENT_DIRECTORY = OUTPUT_DIRECTORY / 'settlements'
+PAYOUT_DIRECTORY = OUTPUT_DIRECTORY / 'payouts'
+BANK_STATEMENT_DIRECTORY = OUTPUT_DIRECTORY / 'bank_statement'
 DEFAULT_HISTORY_DIRECTORY = OUTPUT_DIRECTORY.parent / 'history'
 CHECKPOINT_NAME = 'succeeded_capture_results_checkpoint.json'
 HISTORY_NAME = re.compile(r'event_history_(\d{4}-\d{2}-\d{2})\.json\Z')
@@ -89,7 +93,7 @@ def _write_captures(history_file, output_file):
 
 
 def extract_succeeded_capture_results(history_directory=DEFAULT_HISTORY_DIRECTORY, *,
-                                      output_directory=OUTPUT_DIRECTORY, today=None):
+                                      output_directory=CAPTURE_DIRECTORY, today=None):
     """Checkpoint closed days, refreshing today's CSV until its final next-day read.
 
     Each history date has one CSV. Refresh replaces its CSV rather than appending
@@ -105,7 +109,8 @@ def extract_succeeded_capture_results(history_directory=DEFAULT_HISTORY_DIRECTOR
     today = today or date.today()
     with _GENERATION_LOCK:
         output_directory.mkdir(parents=True, exist_ok=True)
-        checkpoint_file = output_directory / CHECKPOINT_NAME
+        checkpoint_directory = OUTPUT_DIRECTORY if output_directory == CAPTURE_DIRECTORY else output_directory
+        checkpoint_file = checkpoint_directory / CHECKPOINT_NAME
         checkpoint = json.loads(checkpoint_file.read_text(encoding='utf-8')) if checkpoint_file.exists() else {'sources': {}}
         source_key = str(history_directory)
         previous = checkpoint['sources'].get(source_key, {})

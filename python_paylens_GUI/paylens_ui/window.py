@@ -1,11 +1,11 @@
 import json
 from PySide6.QtCore import QThread
 from PySide6.QtWidgets import (QMainWindow, QWidget, QVBoxLayout, QHBoxLayout, QLabel,
-    QStackedWidget, QButtonGroup, QMessageBox, QDialog, QDialogButtonBox, QFormLayout, QLineEdit, QFileDialog)
+    QStackedWidget, QButtonGroup, QMessageBox, QDialog, QDialogButtonBox, QFileDialog)
 from pathlib import Path
 from .domain import snapshot
-from .services import IntegrationHooks, EventHubDispatchWorker, NormalStreamWorker, CasePreparationWorker, TerminalListWorker
-from .widgets import button, note, DirectoryInput, JsonView
+from .services import EventHubDispatchWorker, NormalStreamWorker, CasePreparationWorker, TerminalListWorker
+from .widgets import button, JsonView
 from .theme import THEME, ensure_fonts
 from .settings import SettingsPage
 from .test_cases import TestCasesPage, stack_items
@@ -27,8 +27,6 @@ class MainWindow(QMainWindow):
         self.resize(1440, 900)
         self.setMinimumSize(1000, 680)
         self.setStyleSheet(THEME)
-        self.hooks = IntegrationHooks()
-        self.hooks.export_dialog = self.export_dialog
         self.dispatch_running = False
         self.dispatch_thread = None
         self.dispatch_worker = None
@@ -58,11 +56,11 @@ class MainWindow(QMainWindow):
         self.test_cases = TestCasesPage(cases)
         if catalog_error:
             self.test_cases.table.setToolTip(catalog_error)
-        self.stack = StackPage(self.hooks)
+        self.stack = StackPage()
         self.history = HistoryPage()
         self.history.history_directory = self.settings.values()['history_dir']
         self.history.save_failed.connect(self.feedback)
-        self.batch = BatchPage(self.hooks)
+        self.batch = BatchPage()
         self.pages = QStackedWidget()
         for page in (self.test_cases, self.stack, self.batch, self.history, self.settings):
             self.pages.addWidget(page)
@@ -100,13 +98,13 @@ class MainWindow(QMainWindow):
         layout.addWidget(workspace, 1)
         self.setCentralWidget(central)
         self.statusBar().showMessage("Event Hubs dispatch - delivery status reported per event")
-        self.hooks.feedback.connect(self.feedback)
+        self.stack.feedback.connect(self.feedback)
         self.test_cases.case_selected.connect(self.add_case)
         self.stack.dispatch_requested.connect(self.start_dispatch)
         self.stack.edit_requested.connect(self.edit_stack)
         self.stack.export_requested.connect(self.export_stack_json)
         self.stack.stream_requested.connect(self.toggle_stream)
-        self.hooks.request_generate_batch_files.connect(self.start_batch_generation)
+        self.batch.generation_requested.connect(self.start_batch_generation)
         self.settings.changed.connect(self.apply_settings)
         self.stack.merchant.currentIndexChanged.connect(self.refresh_terminals)
         self.refresh_terminals()
@@ -160,7 +158,7 @@ class MainWindow(QMainWindow):
     def feedback(self, message):
         self.statusBar().showMessage(message)
 
-    def start_batch_generation(self, config):
+    def start_batch_generation(self):
         if self.batch_thread is not None:
             self.feedback('Batch file generation is already running.')
             return
@@ -177,13 +175,20 @@ class MainWindow(QMainWindow):
         thread.finished.connect(thread.deleteLater)
         self.batch_thread, self.batch_worker = thread, worker
         self.batch.generate_button.setEnabled(False)
-        self.feedback('Extracting captures and generating settlement reports...')
+        self.feedback('Generating captures, settlements, payouts, and bank statements...')
         thread.start()
 
     def batch_generated(self, result):
         reports = result['settlement_reports']
         message = (f"Capture CSVs written: {len(result['files'])} ({result['rows']} rows). "
-                   f"Settlement reports written: {len(reports)}.")
+                   f"Settlement reports written: {len(reports)}. "
+                   f"Payout reports written: {len(result['payout_reports'])}. "
+                   f"Bank statements written: {len(result['bank_statements'])}. "
+                   f"Reports uploaded to Azure: {result['uploaded']}.")
+        if result['upload_errors']:
+            message += '\nUploads pending. Click Generate files to retry.'
+            for blob, reason in result['upload_errors'].items():
+                message += f'\n{blob}: {reason}'
         if reports:
             message += '\n' + '\n'.join(
                 f"{Path(report['path']).name} (version {report['report_version']}, {report['rows']} rows)"
@@ -441,29 +446,7 @@ class MainWindow(QMainWindow):
             self.feedback('Choose an event history directory before applying preferences.')
             return
         self.history.history_directory = values['history_dir']
-        self.batch.apply_settings(values)
         self.feedback("Session preferences applied. Event Hubs connection settings are read from .env when sending.")
-
-    def export_dialog(self, kind, selection, options=None):
-        dialog = QDialog(self)
-        dialog.setWindowTitle("Export request • SIMULATED")
-        dialog.resize(620, 300)
-        layout = QVBoxLayout(dialog)
-        layout.addWidget(note(f"{kind} • {len(selection)} item(s). This invokes a future export hook. No files will be saved."))
-        form = QFormLayout()
-        directory = DirectoryInput(self.settings.values()["output_dir"])
-        filename = QLineEdit("<dataset>_<date>.csv")
-        form.addRow("Output directory", directory)
-        form.addRow("Filename pattern preview", filename)
-        layout.addLayout(form)
-        buttons = QDialogButtonBox(QDialogButtonBox.Ok | QDialogButtonBox.Cancel)
-        buttons.accepted.connect(dialog.accept)
-        buttons.rejected.connect(dialog.reject)
-        layout.addWidget(buttons)
-        if dialog.exec() == QDialog.Accepted:
-            opts = snapshot(options or {})
-            opts.update(output_directory=directory.edit.text(), filename_pattern=filename.text(), json_indent=self.settings.values()["json_indent"])
-            self.hooks.request_export.emit(kind, snapshot(selection), opts)
 
     def closeEvent(self, event):
         if self.batch_thread is not None:

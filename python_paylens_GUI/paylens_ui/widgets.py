@@ -68,10 +68,9 @@ class JsonView(QPlainTextEdit):
 
 
 class RecordsModel(QAbstractTableModel):
-    def __init__(self, columns, records=None, editable=False):
+    def __init__(self, columns, records=None):
         super().__init__()
         self.columns, self.records = columns, records or []
-        self.editable, self.modified = editable, set()
 
     def rowCount(self, parent=QModelIndex()):
         return 0 if parent.isValid() else len(self.records)
@@ -81,7 +80,7 @@ class RecordsModel(QAbstractTableModel):
 
     def headerData(self, section, orientation, role=Qt.DisplayRole):
         if role == Qt.DisplayRole:
-            return self.columns[section][0] if orientation == Qt.Horizontal else str(section + 1) + (" *" if section in self.modified else "")
+            return self.columns[section][0] if orientation == Qt.Horizontal else str(section + 1)
         if role == Qt.ToolTipRole and orientation == Qt.Horizontal:
             return self.columns[section][2] if len(self.columns[section]) > 2 else self.columns[section][0]
 
@@ -95,23 +94,6 @@ class RecordsModel(QAbstractTableModel):
             return "<null>" if value is None else json.dumps(value) if isinstance(value, (dict, list, bool)) else str(value)
         if role == Qt.UserRole:
             return value if type(value) in (int, float) else str(value)
-        if role == Qt.BackgroundRole and index.row() in self.modified:
-            return QColor("#fff4d6")
-
-    def flags(self, index):
-        flags = super().flags(index)
-        if self.editable:
-            flags |= Qt.ItemIsEditable
-        return flags
-
-    def setData(self, index, value, role=Qt.EditRole):
-        if self.editable and role == Qt.EditRole:
-            self.records[index.row()][self.columns[index.column()][1]] = None if value == "<null>" else value
-            self.modified.add(index.row())
-            self.dataChanged.emit(index, index)
-            self.headerDataChanged.emit(Qt.Vertical, index.row(), index.row())
-            return True
-        return False
 
     def refresh(self, records=None):
         self.beginResetModel()

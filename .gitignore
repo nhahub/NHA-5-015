@@ -33,6 +33,7 @@ MANIFEST
 *.spec
 
 # Installer logs
+/python_paylens_GUI/BatchFilesCreation/.pending-uploads/
 pip-log.txt
 pip-delete-this-directory.txt
 
