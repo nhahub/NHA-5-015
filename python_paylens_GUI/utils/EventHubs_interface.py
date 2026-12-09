@@ -30,8 +30,9 @@ def send_event_hubs_message(message, *, producer=None):
 
 
 def _send_message(message, message_dict, producer):
-    event_data_batch = producer.create_batch(
-        partition_key=message_dict.get("payment_id")
-    )
+    payment_id = message_dict.get("payment_id")
+    if message_dict.get("event_type") == "refund.updated":
+        payment_id = message_dict["data"]["payment_id"]
+    event_data_batch = producer.create_batch(partition_key=payment_id)
     event_data_batch.add(EventData(message))
     producer.send_batch(event_data_batch)

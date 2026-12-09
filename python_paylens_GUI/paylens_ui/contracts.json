@@ -118,30 +118,24 @@
       "schema_version": "1.0",
       "event_id": "evt_r100_v3",
       "event_type": "refund.updated",
+      "event_time": "2026-10-12T10:02:01Z",
       "refund_version": 3,
-      "emitted_at": "2026-10-12T10:02:01Z",
-      "update_source": "PROVIDER_WEBHOOK",
-      "processor_event_id": "pevt_903",
+      "update_source": "Backend",
       "data": {
         "refund_id": "ref_100",
         "merchant_id": "mer_001",
-        "order_id": "ord_7001",
+        "order_reference": "ord_7001",
         "payment_id": "pay_9001",
         "processor": "DEMO_PROVIDER",
-        "processor_payment_id": "ppay_551",
         "processor_refund_id": "pref_801",
-        "request_idempotency_key": "mer001_ord7001_full_refund_1",
-        "retry_of_refund_id": null,
         "refund_amount_minor": 100000,
         "currency": "EGP",
         "refund_reason": "CUSTOMER_REQUEST",
         "status": "PENDING_FUNDS",
         "status_reason_code": "INSUFFICIENT_FUNDS",
         "status_reason_message": "Waiting for refundable balance.",
-        "processor_status": "pending",
         "requested_at": "2026-10-12T10:00:00Z",
         "status_updated_at": "2026-10-12T10:02:00Z",
-        "processor_updated_at": "2026-10-12T10:01:58Z",
         "refund_reference": null
       }
     }
@@ -268,7 +262,7 @@
       ],
       [
         "payout_amount",
-        "decimal(18,2), required; positive"
+        "decimal(18,2), required; signed net transfer, negative for a merchant debit"
       ],
       [
         "status",
@@ -305,7 +299,7 @@
         "string, required; stable allocation identity"
       ],
       [
-        "processor_id",
+        "processor",
         "string, required"
       ],
       [
@@ -334,7 +328,7 @@
       ],
       [
         "allocation_source",
-        "enum, required: processor / DERIVED"
+        "enum, required: PROVIDER / DERIVED"
       ],
       [
         "created_at",

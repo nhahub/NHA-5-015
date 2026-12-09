@@ -1,0 +1,17 @@
+allocation_id,processor,processor_account_id,payout_id,entry_id,merchant_id,currency,allocated_net_amount,allocation_source,created_at
+allocation_0d2ed457-22e8-51bd-9e54-71bd35a970af,PROC_A,acct_test_proc_a_m01,payout_362808d7-7029-5abe-895a-f00da38e954c,entry_d9804993-08f0-50b8-9790-c278d35f35c4,1,EGP,971.50,PROVIDER,2026-12-04T00:00:00Z
+allocation_42f011e5-ba72-54d2-aa98-3aeb41aeacb4,PROC_A,acct_test_proc_a_m01,payout_362808d7-7029-5abe-895a-f00da38e954c,entry_33af10b4-37e4-5e16-a5f8-f013fd3d97fe,1,EGP,971.50,PROVIDER,2026-12-04T00:00:00Z
+allocation_465231a2-22b0-5430-a90d-157e841c78a4,PROC_A,acct_test_proc_a_m01,payout_362808d7-7029-5abe-895a-f00da38e954c,entry_862632bb-60c4-5cda-b515-734f2e0ae6b4,1,EGP,971.50,PROVIDER,2026-12-04T00:00:00Z
+allocation_082bc109-3efd-5584-bbb6-3d75c4168a8a,PROC_A,acct_test_proc_a_m01,payout_362808d7-7029-5abe-895a-f00da38e954c,entry_c5bcf982-23b5-5c61-87b1-a6c0b489ad9b,1,EGP,971.50,PROVIDER,2026-12-04T00:00:00Z
+allocation_a9e185be-7595-524e-8c5d-48611b3a5023,PROC_A,acct_test_proc_a_m01,payout_362808d7-7029-5abe-895a-f00da38e954c,entry_0a286a11-e944-502b-aabc-92f90dfa4a0b,1,EGP,971.50,PROVIDER,2026-12-04T00:00:00Z
+allocation_13270b7b-fad8-54e2-b3f2-f2358cc857e1,PROC_A,acct_test_proc_a_m01,payout_362808d7-7029-5abe-895a-f00da38e954c,entry_2b5b9857-fdfa-5d3a-811b-4391e3abf699,1,EGP,971.50,PROVIDER,2026-12-04T00:00:00Z
+allocation_163efa26-7882-5e2a-814f-9f6d41faf0bf,PROC_A,acct_test_proc_a_m01,payout_362808d7-7029-5abe-895a-f00da38e954c,entry_2314e502-fe23-5757-922c-1c922b66971b,1,EGP,971.50,PROVIDER,2026-12-04T00:00:00Z
+allocation_fb725631-6e16-596a-a9d9-27e75f5e3911,PROC_A,acct_test_proc_a_m01,payout_362808d7-7029-5abe-895a-f00da38e954c,entry_c3145618-9c89-5a1b-9940-3970ef077abb,1,EGP,971.50,PROVIDER,2026-12-04T00:00:00Z
+allocation_b14c65dc-f9de-5492-8b94-1ed9cb994998,PROC_A,acct_test_proc_a_m01,payout_362808d7-7029-5abe-895a-f00da38e954c,entry_782f173f-09b2-5c3d-bc55-f608df7a9002,1,EGP,971.50,PROVIDER,2026-12-04T00:00:00Z
+allocation_314ac4ea-b8ec-503a-814c-d7140cf2ffdf,PROC_A,acct_test_proc_a_m01,payout_362808d7-7029-5abe-895a-f00da38e954c,entry_9743e7ee-4ad3-51ae-90b9-8727cc5b7202,1,EGP,971.50,PROVIDER,2026-12-04T00:00:00Z
+allocation_06c2ec4f-0f50-572b-bb6e-3cf7c552bd4e,PROC_A,acct_test_proc_a_m01,payout_362808d7-7029-5abe-895a-f00da38e954c,entry_4e4ea581-f968-577a-a3bc-ba33cf6b5373,1,EGP,971.50,PROVIDER,2026-12-04T00:00:00Z
+allocation_c11c924e-865e-5ff9-9fec-f950b1a81b29,PROC_A,acct_test_proc_a_m01,payout_362808d7-7029-5abe-895a-f00da38e954c,entry_a047e832-e6e8-5538-88d4-32e52ffb1c9a,1,EGP,971.50,PROVIDER,2026-12-04T00:00:00Z
+allocation_eeef10f7-6efc-5267-8488-51ae1af5d880,PROC_A,acct_test_proc_a_m01,payout_362808d7-7029-5abe-895a-f00da38e954c,entry_593ddefc-7fc5-58a6-b4a7-7392359b17d7,1,EGP,971.50,PROVIDER,2026-12-04T00:00:00Z
+allocation_95d68fde-2bc0-5ec8-b592-75b02133fc51,PROC_A,acct_test_proc_a_m01,payout_362808d7-7029-5abe-895a-f00da38e954c,entry_edc04bbc-69d8-5db9-b6ce-1aee80e21ba1,1,EGP,971.50,PROVIDER,2026-12-04T00:00:00Z
+allocation_42554b4c-863f-56ed-b5f9-ba127eb3672b,PROC_A,acct_test_proc_a_m01,payout_362808d7-7029-5abe-895a-f00da38e954c,entry_d7365969-115e-564e-9595-8e88756f2f4e,1,EGP,971.50,PROVIDER,2026-12-04T00:00:00Z
+allocation_7c0719d8-7c25-58c6-a303-92e2deb94b67,PROC_A,acct_test_proc_a_m01,payout_362808d7-7029-5abe-895a-f00da38e954c,entry_f62452b7-9d37-57b5-a1ed-80efaa45425d,1,EGP,971.50,PROVIDER,2026-12-04T00:00:00Z

@@ -10,7 +10,12 @@ from azure.storage.blob import ContainerClient
 from .fitch_succeeded_capture_results import OUTPUT_DIRECTORY
 
 
-REMOTE_FOLDERS = {'settlements': 'settlements', 'payouts': 'payouts', 'bank_statement': 'bank_statements'}
+REMOTE_FOLDERS = {
+    'settlements': 'settlements',
+    'payouts': 'payouts',
+    'payout_allocations': 'payout_allocations',
+    'bank_statement': 'bank_statements',
+}
 
 
 class ReportUploads:
@@ -30,8 +35,8 @@ class ReportUploads:
         marker.touch()
         self._upload(marker)
 
-    def retry_pending(self):
-        for folder in REMOTE_FOLDERS:
+    def retry_pending(self, folders=REMOTE_FOLDERS):
+        for folder in folders:
             for marker in sorted((self.pending / folder).glob('*')):
                 self._upload(marker)
 

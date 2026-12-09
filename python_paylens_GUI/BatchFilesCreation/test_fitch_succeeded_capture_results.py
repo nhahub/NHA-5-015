@@ -109,32 +109,36 @@ class CaptureExtractionTests(unittest.TestCase):
         self.assertEqual(self.read_csv('2026-11-27'), [])
         self.assertEqual(self.run_extract('2026-11-28')['files'], [])
 
-    def test_worker_runs_all_generators_in_order_even_without_new_captures(self):
-        from BatchFilesCreation.worker import CaptureExtractionWorker
-        store = Mock()
-        worker = CaptureExtractionWorker(str(self.history), store)
-        results, errors, finished = [], [], []
-        worker.succeeded.connect(results.append)
-        worker.failed.connect(errors.append)
-        worker.finished.connect(lambda: finished.append(True))
-        stages = Mock()
-        with patch('BatchFilesCreation.worker.ReportUploads.retry_pending'), \
-             patch('BatchFilesCreation.worker.report_container'), \
-             patch('BatchFilesCreation.worker.extract_succeeded_capture_results', return_value={'files': [], 'rows': 0}) as extract, \
-             patch('BatchFilesCreation.worker.generate_settlement_files', return_value=[]) as settle, \
-             patch('BatchFilesCreation.worker.generate_payout_files', return_value=[]) as payouts, \
-             patch('BatchFilesCreation.worker.generate_bank_statements', return_value=[]) as statements:
-            stages.attach_mock(settle, 'settle')
-            stages.attach_mock(payouts, 'payouts')
-            stages.attach_mock(statements, 'statements')
-            worker.run()
-        store.flush.assert_called_once()
-        extract.assert_called_once_with(str(self.history))
-        self.assertEqual([name for name, _, _ in stages.mock_calls], ['settle', 'payouts', 'statements'])
-        self.assertEqual(results, [{'files': [], 'rows': 0, 'settlement_reports': [],
-                                    'payout_reports': [], 'bank_statements': [], 'uploaded': 0, 'upload_errors': {}}])
-        self.assertEqual(errors, [])
-        self.assertEqual(finished, [True])
+    def test_each_action_only_runs_and_retries_its_own_reports(self):
+        from contextlib import ExitStack
+        from BatchFilesCreation.worker import BatchGenerationWorker
+        for operation, calls, folders in [
+            ('settlement', ['extract_succeeded_capture_results', 'extract_succeeded_refund_results',
+                            'generate_settlement_files'], ('settlements',)),
+            ('payout', ['generate_payout_files', 'generate_payout_allocations'], ('payouts', 'payout_allocations')),
+            ('bank_statement', ['generate_bank_statements'], ('bank_statement',)),
+        ]:
+            with self.subTest(operation=operation), ExitStack() as stack:
+                track = Mock()
+                store = Mock()
+                worker = BatchGenerationWorker(operation, self.history, store)
+                results, errors = [], []
+                worker.succeeded.connect(results.append)
+                worker.failed.connect(errors.append)
+                for name in ('extract_succeeded_capture_results', 'extract_succeeded_refund_results',
+                             'generate_settlement_files', 'generate_payout_files',
+                             'generate_payout_allocations', 'generate_bank_statements'):
+                    value = {'files': [], 'rows': 0} if name.startswith('extract_') else []
+                    method = stack.enter_context(patch('BatchFilesCreation.worker.' + name, return_value=value))
+                    track.attach_mock(method, name)
+                retry = stack.enter_context(patch('BatchFilesCreation.worker.ReportUploads.retry_pending'))
+                stack.enter_context(patch('BatchFilesCreation.worker.report_container'))
+                worker.run()
+                self.assertEqual(errors, [])
+                self.assertEqual(len(results), 1)
+                self.assertEqual([name for name, _, _ in track.mock_calls], calls)
+                retry.assert_called_once_with(folders)
+                self.assertEqual(store.flush.call_count, int(operation == 'settlement'))
 
 
 if __name__ == '__main__':

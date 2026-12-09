@@ -131,6 +131,11 @@ def generate_bank_statements(payout_directory=PAYOUT_DIRECTORY, *, output_direct
             balances[key] = balance
 
     output_directory.mkdir(parents=True, exist_ok=True)
+    # A corrected payout file may leave a previously booked account with no SENT rows.
+    processed_dates = {stamp for stamp, _ in daily_payouts.values()}
+    for path in output_directory.glob('bank_statement_*.CSV'):
+        if path.stem.rsplit('_', 1)[-1] in processed_dates:
+            reports.setdefault(path, [])
     generated = []
     for path, rows in reports.items():
         if not write_csv_if_changed(path, columns, rows):

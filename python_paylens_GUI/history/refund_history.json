@@ -1,0 +1,146 @@
+[
+  {
+    "capture_key": [
+      1,
+      "PROC_A",
+      "pay_f24341c1-733b-4fd0-ada6-9277ef1cef5a",
+      "cap_44ff202c-ca02-4a3f-b069-951177f05740"
+    ],
+    "processor_capture_reference": "cap_44ff202c-ca02-4a3f-b069-951177f05740",
+    "payload": {
+      "schema_version": 1,
+      "event_id": "evt_8f6d4057-5c7e-42d0-b7c1-531cd3dd9b66",
+      "event_type": "refund.updated",
+      "event_time": "2026-12-08T18:04:48.970Z",
+      "refund_version": 1,
+      "update_source": "Backend",
+      "data": {
+        "merchant_id": 1,
+        "order_reference": "ord_8e998bff-f6fb-4395-b55c-b501f8ca42f6",
+        "payment_id": "pay_f24341c1-733b-4fd0-ada6-9277ef1cef5a",
+        "processor": "PROC_A",
+        "currency": "EGP",
+        "refund_id": "ref_8b30d8bc-393f-46c4-a629-ea5f0621954c",
+        "processor_refund_id": "pref_912e109d-6890-4aab-8aaf-d2c693361251",
+        "refund_amount_minor": 100000,
+        "refund_reason": "CUSTOMER_REQUEST",
+        "requested_at": "2026-12-08T18:04:48.970Z",
+        "status": "PENDING",
+        "status_reason_code": "REQUEST_RECEIVED",
+        "status_reason_message": "Refund request received.",
+        "status_updated_at": "2026-12-08T18:04:48.970Z",
+        "refund_reference": null
+      }
+    },
+    "outcome": "accepted",
+    "dispatched_at": "2026-12-08T18:04:51.750Z"
+  },
+  {
+    "capture_key": [
+      1,
+      "PROC_A",
+      "pay_f24341c1-733b-4fd0-ada6-9277ef1cef5a",
+      "cap_44ff202c-ca02-4a3f-b069-951177f05740"
+    ],
+    "processor_capture_reference": "cap_44ff202c-ca02-4a3f-b069-951177f05740",
+    "payload": {
+      "schema_version": 1,
+      "event_id": "evt_cd31a193-ce57-4595-9f47-ac812e29d01b",
+      "event_type": "refund.updated",
+      "event_time": "2026-12-08T18:04:55.828Z",
+      "refund_version": 2,
+      "update_source": "Backend",
+      "data": {
+        "merchant_id": 1,
+        "order_reference": "ord_8e998bff-f6fb-4395-b55c-b501f8ca42f6",
+        "payment_id": "pay_f24341c1-733b-4fd0-ada6-9277ef1cef5a",
+        "processor": "PROC_A",
+        "currency": "EGP",
+        "refund_id": "ref_8b30d8bc-393f-46c4-a629-ea5f0621954c",
+        "processor_refund_id": "pref_912e109d-6890-4aab-8aaf-d2c693361251",
+        "refund_amount_minor": 100000,
+        "refund_reason": "CUSTOMER_REQUEST",
+        "requested_at": "2026-12-08T18:04:48.970Z",
+        "status": "PENDING_FUNDS",
+        "status_reason_code": "INSUFFICIENT_FUNDS",
+        "status_reason_message": "Waiting for refundable balance.",
+        "status_updated_at": "2026-12-08T18:04:55.828Z",
+        "refund_reference": null
+      }
+    },
+    "outcome": "accepted",
+    "dispatched_at": "2026-12-08T18:04:57.299Z"
+  },
+  {
+    "capture_key": [
+      1,
+      "PROC_A",
+      "pay_a825b709-dc2f-42b7-bd12-0329a291c7a9",
+      "cap_bfaec0d9-cd3f-4fef-8384-abec1116a14e"
+    ],
+    "processor_capture_reference": "cap_bfaec0d9-cd3f-4fef-8384-abec1116a14e",
+    "payload": {
+      "schema_version": 1,
+      "event_id": "evt_8a67564b-36ca-44d9-a3b2-97c8f44f2c96",
+      "event_type": "refund.updated",
+      "event_time": "2026-12-08T19:19:47.923Z",
+      "refund_version": 1,
+      "update_source": "Backend",
+      "data": {
+        "merchant_id": 1,
+        "order_reference": "ord_8637c10b-7c50-467c-bab6-6a802a6c2ff5",
+        "payment_id": "pay_a825b709-dc2f-42b7-bd12-0329a291c7a9",
+        "processor": "PROC_A",
+        "currency": "EGP",
+        "refund_id": "ref_ae5c8877-ced2-442f-9085-bbd29addca66",
+        "processor_refund_id": "pref_3bef0c0d-9d9a-4c4a-aace-118973eddc06",
+        "refund_amount_minor": 100000,
+        "refund_reason": "CUSTOMER_REQUEST",
+        "requested_at": "2026-12-08T19:19:47.923Z",
+        "status": "PENDING",
+        "status_reason_code": "REQUEST_RECEIVED",
+        "status_reason_message": "Refund request received.",
+        "status_updated_at": "2026-12-08T19:19:47.923Z",
+        "refund_reference": null
+      }
+    },
+    "outcome": "accepted",
+    "dispatched_at": "2026-12-08T19:19:49.261Z"
+  },
+  {
+    "capture_key": [
+      1,
+      "PROC_A",
+      "pay_a825b709-dc2f-42b7-bd12-0329a291c7a9",
+      "cap_bfaec0d9-cd3f-4fef-8384-abec1116a14e"
+    ],
+    "processor_capture_reference": "cap_bfaec0d9-cd3f-4fef-8384-abec1116a14e",
+    "payload": {
+      "schema_version": 1,
+      "event_id": "evt_93646bac-c935-4b40-b55b-4c90c470f00e",
+      "event_type": "refund.updated",
+      "event_time": "2026-12-08T19:19:58.078Z",
+      "refund_version": 2,
+      "update_source": "Backend",
+      "data": {
+        "merchant_id": 1,
+        "order_reference": "ord_8637c10b-7c50-467c-bab6-6a802a6c2ff5",
+        "payment_id": "pay_a825b709-dc2f-42b7-bd12-0329a291c7a9",
+        "processor": "PROC_A",
+        "currency": "EGP",
+        "refund_id": "ref_ae5c8877-ced2-442f-9085-bbd29addca66",
+        "processor_refund_id": "pref_3bef0c0d-9d9a-4c4a-aace-118973eddc06",
+        "refund_amount_minor": 100000,
+        "refund_reason": "CUSTOMER_REQUEST",
+        "requested_at": "2026-12-08T19:19:47.923Z",
+        "status": "SUCCEEDED",
+        "status_reason_code": "REFUND_COMPLETED",
+        "status_reason_message": "The processor completed the refund.",
+        "status_updated_at": "2026-12-08T19:19:58.078Z",
+        "refund_reference": "refund_ref_4e2096c1-1a56-4dc6-84cc-0e09ed7f8f8f"
+      }
+    },
+    "outcome": "accepted",
+    "dispatched_at": "2026-12-08T19:19:59.288Z"
+  }
+]

@@ -1,0 +1,4861 @@
+[
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_058555d2-dab8-46e3-8924-78df61bcdc5f",
+    "event_type": "authorization_requested",
+    "event_time": "2026-12-08T18:50:14.811Z",
+    "source": "backend",
+    "payment_id": "pay_3ed24628-f95e-4fbb-9a2a-fc396223f397",
+    "attempt_id": "attempt_fccab119-a09c-4f59-96a5-b0740443ad18",
+    "merchant_id": 1,
+    "order_reference": "ord_2f34a419-9bef-497d-bc18-7bdeb949b8e8",
+    "requested_amount_minor": 100000,
+    "currency": "EGP",
+    "channel": "web",
+    "payment_method": {
+      "type": "card",
+      "token": "tok_test_pl_a9394f4fa9da0a7330c5b427915ad578",
+      "card_presence": "CNP",
+      "entry_mode": "online"
+    },
+    "terminal_id": null,
+    "ip_address": "192.0.2.10",
+    "idempotency_key": "idem_9f00de06-fb2b-4b77-851d-88a5bb1d5a0f"
+  },
+  "step": 1,
+  "dispatch_seconds": 0.0,
+  "action": "authorization.requested",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_32f7b7708f9d",
+  "case_run": "case_run_490ae4f477ee",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T18:50:17.146Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_3417a9a3-0a3e-4ac7-8343-3344bfe72ac5",
+    "event_type": "authorization_result",
+    "event_time": "2026-12-08T18:50:18.278Z",
+    "source": "webhook",
+    "payment_id": "pay_3ed24628-f95e-4fbb-9a2a-fc396223f397",
+    "attempt_id": "attempt_fccab119-a09c-4f59-96a5-b0740443ad18",
+    "merchant_id": 1,
+    "order_reference": "ord_2f34a419-9bef-497d-bc18-7bdeb949b8e8",
+    "processor": "PROC_A",
+    "processor_reference": "proc_420def27-66bb-4f01-8910-2da0b071e7e5",
+    "processor_event_time": "2026-12-08T18:50:17.279Z",
+    "status": "authorized",
+    "requested_amount_minor": 100000,
+    "authorized_amount_minor": 100000,
+    "currency": "EGP",
+    "authorization_code": "AUTH317406",
+    "decline": {
+      "provider_code": null,
+      "provider_reason": null,
+      "reason": null
+    },
+    "action": null,
+    "error": null,
+    "processor_status": null
+  },
+  "step": 2,
+  "dispatch_seconds": 3.0,
+  "action": "authorization.response",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_0e7737a326dd",
+  "case_run": "case_run_490ae4f477ee",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T18:50:20.432Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_40efbdd9-f98c-4601-a4ff-60ffc6b39902",
+    "event_type": "authorization_requested",
+    "event_time": "2026-12-08T18:50:19.156Z",
+    "source": "backend",
+    "payment_id": "pay_4a308e3e-7192-4ce7-8078-63cac65b4945",
+    "attempt_id": "attempt_49f5598f-9d41-4910-8ce1-87a24a1bc832",
+    "merchant_id": 1,
+    "order_reference": "ord_a42f7497-f045-421f-af23-8e8250a8f811",
+    "requested_amount_minor": 100000,
+    "currency": "EGP",
+    "channel": "web",
+    "payment_method": {
+      "type": "card",
+      "token": "tok_test_pl_7a951b797dda599a19854acc74488ced",
+      "card_presence": "CNP",
+      "entry_mode": "online"
+    },
+    "terminal_id": null,
+    "ip_address": "192.0.2.10",
+    "idempotency_key": "idem_481d1577-1617-4928-acfd-11be254c7b19"
+  },
+  "step": 1,
+  "dispatch_seconds": 0.0,
+  "action": "authorization.requested",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_71060e0c4b6d",
+  "case_run": "case_run_584977cf1f5e",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T18:50:22.075Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_8b778508-8f7c-457a-9813-22b0f2cc4a40",
+    "event_type": "capture_expected",
+    "event_time": "2026-12-08T18:50:18.527Z",
+    "source": "backend",
+    "capture_id": "cap_901013bc-a185-44ee-aa0a-fb166449e5f0",
+    "payment_id": "pay_3ed24628-f95e-4fbb-9a2a-fc396223f397",
+    "attempt_id": "attempt_fccab119-a09c-4f59-96a5-b0740443ad18",
+    "merchant_id": 1,
+    "order_reference": "ord_2f34a419-9bef-497d-bc18-7bdeb949b8e8",
+    "capture_mode": "automatic",
+    "processor": "PROC_A",
+    "authorization_reference": "proc_420def27-66bb-4f01-8910-2da0b071e7e5",
+    "expected_amount_minor": 100000,
+    "currency": "EGP",
+    "expected_capture_at": "2026-12-08T18:51:15.427Z",
+    "follow_up_at": "2026-12-08T18:53:15.427Z"
+  },
+  "step": 3,
+  "dispatch_seconds": 3.1,
+  "action": "capture.expected",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_e7578841ac97",
+  "case_run": "case_run_490ae4f477ee",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T18:50:23.641Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_de140d29-3b31-4bec-b106-7bb5c395a3cd",
+    "event_type": "authorization_result",
+    "event_time": "2026-12-08T18:50:23.530Z",
+    "source": "webhook",
+    "payment_id": "pay_4a308e3e-7192-4ce7-8078-63cac65b4945",
+    "attempt_id": "attempt_49f5598f-9d41-4910-8ce1-87a24a1bc832",
+    "merchant_id": 1,
+    "order_reference": "ord_a42f7497-f045-421f-af23-8e8250a8f811",
+    "processor": "PROC_A",
+    "processor_reference": "proc_cb19c66a-f487-4960-9724-f292ef87afdc",
+    "processor_event_time": "2026-12-08T18:50:22.530Z",
+    "status": "authorized",
+    "requested_amount_minor": 100000,
+    "authorized_amount_minor": 100000,
+    "currency": "EGP",
+    "authorization_code": "AUTH177794",
+    "decline": {
+      "provider_code": null,
+      "provider_reason": null,
+      "reason": null
+    },
+    "action": null,
+    "error": null,
+    "processor_status": null
+  },
+  "step": 2,
+  "dispatch_seconds": 3.0,
+  "action": "authorization.response",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_8b645f67fe68",
+  "case_run": "case_run_584977cf1f5e",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T18:50:25.186Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_80e91b40-b9aa-4bc0-ae10-16994bc2a749",
+    "event_type": "authorization_requested",
+    "event_time": "2026-12-08T18:50:24.139Z",
+    "source": "backend",
+    "payment_id": "pay_5a239867-0ee9-499b-a246-bc038eb819a7",
+    "attempt_id": "attempt_47862122-f9a6-4044-9bc5-912ba4c7ea31",
+    "merchant_id": 1,
+    "order_reference": "ord_56b0dbb1-56c1-4f10-b6df-3b727e99f672",
+    "requested_amount_minor": 100000,
+    "currency": "EGP",
+    "channel": "web",
+    "payment_method": {
+      "type": "card",
+      "token": "tok_test_pl_35f8d6b688694d2c732e16d06716ec98",
+      "card_presence": "CNP",
+      "entry_mode": "online"
+    },
+    "terminal_id": null,
+    "ip_address": "192.0.2.10",
+    "idempotency_key": "idem_1640b3ac-8b51-40fd-8073-15d3fdfd7e78"
+  },
+  "step": 1,
+  "dispatch_seconds": 0.0,
+  "action": "authorization.requested",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_a66d67ca85f9",
+  "case_run": "case_run_020be70ba293",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T18:50:26.170Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_03d470de-060b-41dc-b36e-421a6691067f",
+    "event_type": "capture_expected",
+    "event_time": "2026-12-08T18:50:23.779Z",
+    "source": "backend",
+    "capture_id": "cap_7022d978-d2ff-457e-b314-c7a7a48bc5dc",
+    "payment_id": "pay_4a308e3e-7192-4ce7-8078-63cac65b4945",
+    "attempt_id": "attempt_49f5598f-9d41-4910-8ce1-87a24a1bc832",
+    "merchant_id": 1,
+    "order_reference": "ord_a42f7497-f045-421f-af23-8e8250a8f811",
+    "capture_mode": "automatic",
+    "processor": "PROC_A",
+    "authorization_reference": "proc_cb19c66a-f487-4960-9724-f292ef87afdc",
+    "expected_amount_minor": 100000,
+    "currency": "EGP",
+    "expected_capture_at": "2026-12-08T18:51:20.679Z",
+    "follow_up_at": "2026-12-08T18:53:20.679Z"
+  },
+  "step": 3,
+  "dispatch_seconds": 3.1,
+  "action": "capture.expected",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_bf5de78786dd",
+  "case_run": "case_run_584977cf1f5e",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T18:50:28.390Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_b898ffa6-6712-40ef-8302-7cd9ccd3ec35",
+    "event_type": "authorization_result",
+    "event_time": "2026-12-08T18:50:27.663Z",
+    "source": "webhook",
+    "payment_id": "pay_5a239867-0ee9-499b-a246-bc038eb819a7",
+    "attempt_id": "attempt_47862122-f9a6-4044-9bc5-912ba4c7ea31",
+    "merchant_id": 1,
+    "order_reference": "ord_56b0dbb1-56c1-4f10-b6df-3b727e99f672",
+    "processor": "PROC_A",
+    "processor_reference": "proc_395db457-d28d-4232-967f-886c2f5f370a",
+    "processor_event_time": "2026-12-08T18:50:26.663Z",
+    "status": "authorized",
+    "requested_amount_minor": 100000,
+    "authorized_amount_minor": 100000,
+    "currency": "EGP",
+    "authorization_code": "AUTH812760",
+    "decline": {
+      "provider_code": null,
+      "provider_reason": null,
+      "reason": null
+    },
+    "action": null,
+    "error": null,
+    "processor_status": null
+  },
+  "step": 2,
+  "dispatch_seconds": 3.0,
+  "action": "authorization.response",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_f461804fddf6",
+  "case_run": "case_run_020be70ba293",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T18:50:29.264Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_a4eead13-c7fd-4059-89e8-d6e0063c0ea6",
+    "event_type": "authorization_requested",
+    "event_time": "2026-12-08T18:50:29.153Z",
+    "source": "backend",
+    "payment_id": "pay_64b12ab5-d6e6-4f6f-9fb4-49dfef8c3499",
+    "attempt_id": "attempt_0db98cb2-63c1-45c1-8f8e-339d9c98e49f",
+    "merchant_id": 1,
+    "order_reference": "ord_0fc2709b-7cff-4626-9b0c-3ce7f9018349",
+    "requested_amount_minor": 100000,
+    "currency": "EGP",
+    "channel": "web",
+    "payment_method": {
+      "type": "card",
+      "token": "tok_test_pl_7a951b797dda599a19854acc74488ced",
+      "card_presence": "CNP",
+      "entry_mode": "online"
+    },
+    "terminal_id": null,
+    "ip_address": "192.0.2.10",
+    "idempotency_key": "idem_d58e83c3-24e4-4b75-93a9-09a10057e318"
+  },
+  "step": 1,
+  "dispatch_seconds": 0.0,
+  "action": "authorization.requested",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_0560899a54d7",
+  "case_run": "case_run_5db01463bac2",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T18:50:31.297Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_cf238b11-9310-42cd-805e-807b4a6ff692",
+    "event_type": "capture_expected",
+    "event_time": "2026-12-08T18:50:27.912Z",
+    "source": "backend",
+    "capture_id": "cap_f85206ed-7307-472a-b84b-cfad4666d35e",
+    "payment_id": "pay_5a239867-0ee9-499b-a246-bc038eb819a7",
+    "attempt_id": "attempt_47862122-f9a6-4044-9bc5-912ba4c7ea31",
+    "merchant_id": 1,
+    "order_reference": "ord_56b0dbb1-56c1-4f10-b6df-3b727e99f672",
+    "capture_mode": "automatic",
+    "processor": "PROC_A",
+    "authorization_reference": "proc_395db457-d28d-4232-967f-886c2f5f370a",
+    "expected_amount_minor": 100000,
+    "currency": "EGP",
+    "expected_capture_at": "2026-12-08T18:51:24.812Z",
+    "follow_up_at": "2026-12-08T18:53:24.812Z"
+  },
+  "step": 3,
+  "dispatch_seconds": 3.1,
+  "action": "capture.expected",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_1524b24c7d6b",
+  "case_run": "case_run_020be70ba293",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T18:50:32.540Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_6504230a-2692-49f9-ae81-af09bd093d35",
+    "event_type": "authorization_result",
+    "event_time": "2026-12-08T18:50:32.682Z",
+    "source": "webhook",
+    "payment_id": "pay_64b12ab5-d6e6-4f6f-9fb4-49dfef8c3499",
+    "attempt_id": "attempt_0db98cb2-63c1-45c1-8f8e-339d9c98e49f",
+    "merchant_id": 1,
+    "order_reference": "ord_0fc2709b-7cff-4626-9b0c-3ce7f9018349",
+    "processor": "PROC_A",
+    "processor_reference": "proc_b18552ad-18a3-4944-b088-e1153f2898e7",
+    "processor_event_time": "2026-12-08T18:50:31.682Z",
+    "status": "authorized",
+    "requested_amount_minor": 100000,
+    "authorized_amount_minor": 100000,
+    "currency": "EGP",
+    "authorization_code": "AUTH308384",
+    "decline": {
+      "provider_code": null,
+      "provider_reason": null,
+      "reason": null
+    },
+    "action": null,
+    "error": null,
+    "processor_status": null
+  },
+  "step": 2,
+  "dispatch_seconds": 3.0,
+  "action": "authorization.response",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_c1dfad6758af",
+  "case_run": "case_run_5db01463bac2",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T18:50:34.641Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_069e64fd-e916-4ac8-a8cf-d2f770c1779b",
+    "event_type": "authorization_requested",
+    "event_time": "2026-12-08T18:50:34.169Z",
+    "source": "backend",
+    "payment_id": "pay_4c7e8316-8259-4ba1-a9d9-ab144e792691",
+    "attempt_id": "attempt_e59c7f4a-97bc-4cf3-b6b2-352de29da3a4",
+    "merchant_id": 1,
+    "order_reference": "ord_d86b1997-60cd-4180-8aa3-a9363c09637d",
+    "requested_amount_minor": 100000,
+    "currency": "EGP",
+    "channel": "web",
+    "payment_method": {
+      "type": "card",
+      "token": "tok_test_pl_de70e0a2c4ab3d1204cdd48f17b95d7f",
+      "card_presence": "CNP",
+      "entry_mode": "online"
+    },
+    "terminal_id": null,
+    "ip_address": "192.0.2.10",
+    "idempotency_key": "idem_98805cca-80bb-44d2-be7a-8002ce2bcee5"
+  },
+  "step": 1,
+  "dispatch_seconds": 0.0,
+  "action": "authorization.requested",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_ade5c51532dc",
+  "case_run": "case_run_52107c25175d",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T18:50:36.548Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_f8a86a44-1a18-4c3c-992a-9ddba18c61b9",
+    "event_type": "capture_expected",
+    "event_time": "2026-12-08T18:50:32.930Z",
+    "source": "backend",
+    "capture_id": "cap_126dba49-0da7-413f-b93f-d41b6415ca7f",
+    "payment_id": "pay_64b12ab5-d6e6-4f6f-9fb4-49dfef8c3499",
+    "attempt_id": "attempt_0db98cb2-63c1-45c1-8f8e-339d9c98e49f",
+    "merchant_id": 1,
+    "order_reference": "ord_0fc2709b-7cff-4626-9b0c-3ce7f9018349",
+    "capture_mode": "automatic",
+    "processor": "PROC_A",
+    "authorization_reference": "proc_b18552ad-18a3-4944-b088-e1153f2898e7",
+    "expected_amount_minor": 100000,
+    "currency": "EGP",
+    "expected_capture_at": "2026-12-08T18:51:29.830Z",
+    "follow_up_at": "2026-12-08T18:53:29.830Z"
+  },
+  "step": 3,
+  "dispatch_seconds": 3.1,
+  "action": "capture.expected",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_d0107e9d14a6",
+  "case_run": "case_run_5db01463bac2",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T18:50:37.938Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_9d3a7e15-e3fa-4fcd-b256-2669e4ef7517",
+    "event_type": "authorization_result",
+    "event_time": "2026-12-08T18:50:37.922Z",
+    "source": "webhook",
+    "payment_id": "pay_4c7e8316-8259-4ba1-a9d9-ab144e792691",
+    "attempt_id": "attempt_e59c7f4a-97bc-4cf3-b6b2-352de29da3a4",
+    "merchant_id": 1,
+    "order_reference": "ord_d86b1997-60cd-4180-8aa3-a9363c09637d",
+    "processor": "PROC_A",
+    "processor_reference": "proc_bf7b5b9d-6728-4f1c-82b3-2082f38eea7e",
+    "processor_event_time": "2026-12-08T18:50:36.922Z",
+    "status": "authorized",
+    "requested_amount_minor": 100000,
+    "authorized_amount_minor": 100000,
+    "currency": "EGP",
+    "authorization_code": "AUTH320067",
+    "decline": {
+      "provider_code": null,
+      "provider_reason": null,
+      "reason": null
+    },
+    "action": null,
+    "error": null,
+    "processor_status": null
+  },
+  "step": 2,
+  "dispatch_seconds": 3.0,
+  "action": "authorization.response",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_7b8f54c71beb",
+  "case_run": "case_run_52107c25175d",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T18:50:39.660Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_e4582300-a371-4391-af76-f33200f93c13",
+    "event_type": "authorization_requested",
+    "event_time": "2026-12-08T18:50:39.184Z",
+    "source": "backend",
+    "payment_id": "pay_7d7f2c3e-1510-455a-84ef-90bfb35a928d",
+    "attempt_id": "attempt_a68b9be3-7d66-432b-ac03-403d99f5755b",
+    "merchant_id": 1,
+    "order_reference": "ord_14b6ea97-113e-4332-a142-5e7e94968de8",
+    "requested_amount_minor": 100000,
+    "currency": "EGP",
+    "channel": "web",
+    "payment_method": {
+      "type": "card",
+      "token": "tok_test_pl_2a11984539e97da1269459cafeb671eb",
+      "card_presence": "CNP",
+      "entry_mode": "online"
+    },
+    "terminal_id": null,
+    "ip_address": "192.0.2.10",
+    "idempotency_key": "idem_1f97c97d-775e-4138-a328-a5dde5f9fbfd"
+  },
+  "step": 1,
+  "dispatch_seconds": 0.0,
+  "action": "authorization.requested",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_6c2650aae03b",
+  "case_run": "case_run_a3dc1c01c048",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T18:50:41.254Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_5b8a4c62-f0b0-4ac8-928a-b4d2836436eb",
+    "event_type": "capture_expected",
+    "event_time": "2026-12-08T18:50:38.172Z",
+    "source": "backend",
+    "capture_id": "cap_bd9b6db7-660a-41da-8f9d-3153384cc67a",
+    "payment_id": "pay_4c7e8316-8259-4ba1-a9d9-ab144e792691",
+    "attempt_id": "attempt_e59c7f4a-97bc-4cf3-b6b2-352de29da3a4",
+    "merchant_id": 1,
+    "order_reference": "ord_d86b1997-60cd-4180-8aa3-a9363c09637d",
+    "capture_mode": "automatic",
+    "processor": "PROC_A",
+    "authorization_reference": "proc_bf7b5b9d-6728-4f1c-82b3-2082f38eea7e",
+    "expected_amount_minor": 100000,
+    "currency": "EGP",
+    "expected_capture_at": "2026-12-08T18:51:35.072Z",
+    "follow_up_at": "2026-12-08T18:53:35.072Z"
+  },
+  "step": 3,
+  "dispatch_seconds": 3.1,
+  "action": "capture.expected",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_2bd4ad156818",
+  "case_run": "case_run_52107c25175d",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T18:50:42.878Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_f7930015-efe8-4ac5-9da2-b896f933ee2c",
+    "event_type": "authorization_result",
+    "event_time": "2026-12-08T18:50:42.634Z",
+    "source": "webhook",
+    "payment_id": "pay_7d7f2c3e-1510-455a-84ef-90bfb35a928d",
+    "attempt_id": "attempt_a68b9be3-7d66-432b-ac03-403d99f5755b",
+    "merchant_id": 1,
+    "order_reference": "ord_14b6ea97-113e-4332-a142-5e7e94968de8",
+    "processor": "PROC_A",
+    "processor_reference": "proc_e1650009-93f2-4533-86bb-0896270698d5",
+    "processor_event_time": "2026-12-08T18:50:41.634Z",
+    "status": "authorized",
+    "requested_amount_minor": 100000,
+    "authorized_amount_minor": 100000,
+    "currency": "EGP",
+    "authorization_code": "AUTH272903",
+    "decline": {
+      "provider_code": null,
+      "provider_reason": null,
+      "reason": null
+    },
+    "action": null,
+    "error": null,
+    "processor_status": null
+  },
+  "step": 2,
+  "dispatch_seconds": 3.0,
+  "action": "authorization.response",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_9158da6d39f3",
+  "case_run": "case_run_a3dc1c01c048",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T18:50:44.393Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_583fc495-20e3-4759-8f2b-6a74c4fc8b91",
+    "event_type": "authorization_requested",
+    "event_time": "2026-12-08T18:50:44.183Z",
+    "source": "backend",
+    "payment_id": "pay_b8216eee-e77b-4e11-8a6b-eea9baaabeff",
+    "attempt_id": "attempt_fbb80681-5d7a-4fc8-b161-ba8ffe1ff66c",
+    "merchant_id": 1,
+    "order_reference": "ord_19f8f381-dc8b-4f35-adab-359ed86e3a8e",
+    "requested_amount_minor": 100000,
+    "currency": "EGP",
+    "channel": "web",
+    "payment_method": {
+      "type": "card",
+      "token": "tok_test_pl_110aec7b74805f5bd78e7454ccda5a28",
+      "card_presence": "CNP",
+      "entry_mode": "online"
+    },
+    "terminal_id": null,
+    "ip_address": "192.0.2.10",
+    "idempotency_key": "idem_de729740-8aaf-4d4d-8070-d1236bdd3e19"
+  },
+  "step": 1,
+  "dispatch_seconds": 0.0,
+  "action": "authorization.requested",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_3b2cb9680a6e",
+  "case_run": "case_run_600a90907f2a",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T18:50:46.221Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_a3b99f59-9439-4d7c-82cd-dd0ee9daabaa",
+    "event_type": "capture_expected",
+    "event_time": "2026-12-08T18:50:42.883Z",
+    "source": "backend",
+    "capture_id": "cap_5fd2e34d-edc5-4020-bd5d-48e77686a91f",
+    "payment_id": "pay_7d7f2c3e-1510-455a-84ef-90bfb35a928d",
+    "attempt_id": "attempt_a68b9be3-7d66-432b-ac03-403d99f5755b",
+    "merchant_id": 1,
+    "order_reference": "ord_14b6ea97-113e-4332-a142-5e7e94968de8",
+    "capture_mode": "automatic",
+    "processor": "PROC_A",
+    "authorization_reference": "proc_e1650009-93f2-4533-86bb-0896270698d5",
+    "expected_amount_minor": 100000,
+    "currency": "EGP",
+    "expected_capture_at": "2026-12-08T18:51:39.783Z",
+    "follow_up_at": "2026-12-08T18:53:39.783Z"
+  },
+  "step": 3,
+  "dispatch_seconds": 3.1,
+  "action": "capture.expected",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_005229897e2a",
+  "case_run": "case_run_a3dc1c01c048",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T18:50:47.581Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_38d1e650-ffc0-4c0d-9830-aa842313b78e",
+    "event_type": "authorization_result",
+    "event_time": "2026-12-08T18:50:47.635Z",
+    "source": "webhook",
+    "payment_id": "pay_b8216eee-e77b-4e11-8a6b-eea9baaabeff",
+    "attempt_id": "attempt_fbb80681-5d7a-4fc8-b161-ba8ffe1ff66c",
+    "merchant_id": 1,
+    "order_reference": "ord_19f8f381-dc8b-4f35-adab-359ed86e3a8e",
+    "processor": "PROC_A",
+    "processor_reference": "proc_292f5b55-6c6d-4eea-9826-e74c8f38f142",
+    "processor_event_time": "2026-12-08T18:50:46.635Z",
+    "status": "authorized",
+    "requested_amount_minor": 100000,
+    "authorized_amount_minor": 100000,
+    "currency": "EGP",
+    "authorization_code": "AUTH949727",
+    "decline": {
+      "provider_code": null,
+      "provider_reason": null,
+      "reason": null
+    },
+    "action": null,
+    "error": null,
+    "processor_status": null
+  },
+  "step": 2,
+  "dispatch_seconds": 3.0,
+  "action": "authorization.response",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_09110cb98392",
+  "case_run": "case_run_600a90907f2a",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T18:50:49.660Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_faa47cb0-53c0-4b25-92d4-ea7048ea17cd",
+    "event_type": "authorization_requested",
+    "event_time": "2026-12-08T18:50:49.187Z",
+    "source": "backend",
+    "payment_id": "pay_2439159a-268c-4ab8-8207-2d0a480d1fa5",
+    "attempt_id": "attempt_8b664552-9f54-4aee-a4c3-bb32630d3440",
+    "merchant_id": 1,
+    "order_reference": "ord_9c17e113-0262-4d4c-8ebe-f2e4fbd34082",
+    "requested_amount_minor": 100000,
+    "currency": "EGP",
+    "channel": "web",
+    "payment_method": {
+      "type": "card",
+      "token": "tok_test_pl_7a951b797dda599a19854acc74488ced",
+      "card_presence": "CNP",
+      "entry_mode": "online"
+    },
+    "terminal_id": null,
+    "ip_address": "192.0.2.10",
+    "idempotency_key": "idem_fc321442-d7d3-4639-82a3-c739f597ad05"
+  },
+  "step": 1,
+  "dispatch_seconds": 0.0,
+  "action": "authorization.requested",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_f1fbb1221303",
+  "case_run": "case_run_002020e64c8e",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T18:50:51.596Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_f6658f4e-619c-49ff-a563-278b17facfa7",
+    "event_type": "capture_expected",
+    "event_time": "2026-12-08T18:50:47.885Z",
+    "source": "backend",
+    "capture_id": "cap_0812aba0-f8e0-4fe7-88aa-427569ab9b0a",
+    "payment_id": "pay_b8216eee-e77b-4e11-8a6b-eea9baaabeff",
+    "attempt_id": "attempt_fbb80681-5d7a-4fc8-b161-ba8ffe1ff66c",
+    "merchant_id": 1,
+    "order_reference": "ord_19f8f381-dc8b-4f35-adab-359ed86e3a8e",
+    "capture_mode": "automatic",
+    "processor": "PROC_A",
+    "authorization_reference": "proc_292f5b55-6c6d-4eea-9826-e74c8f38f142",
+    "expected_amount_minor": 100000,
+    "currency": "EGP",
+    "expected_capture_at": "2026-12-08T18:51:44.785Z",
+    "follow_up_at": "2026-12-08T18:53:44.785Z"
+  },
+  "step": 3,
+  "dispatch_seconds": 3.1,
+  "action": "capture.expected",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_2c6490fb7cba",
+  "case_run": "case_run_600a90907f2a",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T18:50:52.852Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_2fc9e89e-cf4e-4135-884e-525429fe26d8",
+    "event_type": "authorization_result",
+    "event_time": "2026-12-08T18:50:52.951Z",
+    "source": "webhook",
+    "payment_id": "pay_2439159a-268c-4ab8-8207-2d0a480d1fa5",
+    "attempt_id": "attempt_8b664552-9f54-4aee-a4c3-bb32630d3440",
+    "merchant_id": 1,
+    "order_reference": "ord_9c17e113-0262-4d4c-8ebe-f2e4fbd34082",
+    "processor": "PROC_A",
+    "processor_reference": "proc_d2fbc102-5501-47fe-b98b-a5873d3e9aeb",
+    "processor_event_time": "2026-12-08T18:50:51.951Z",
+    "status": "authorized",
+    "requested_amount_minor": 100000,
+    "authorized_amount_minor": 100000,
+    "currency": "EGP",
+    "authorization_code": "AUTH188749",
+    "decline": {
+      "provider_code": null,
+      "provider_reason": null,
+      "reason": null
+    },
+    "action": null,
+    "error": null,
+    "processor_status": null
+  },
+  "step": 2,
+  "dispatch_seconds": 3.0,
+  "action": "authorization.response",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_892998ef68d3",
+  "case_run": "case_run_002020e64c8e",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T18:50:54.779Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_e541ae19-3b61-48a1-a2d9-fe114369701b",
+    "event_type": "authorization_requested",
+    "event_time": "2026-12-08T18:50:54.204Z",
+    "source": "backend",
+    "payment_id": "pay_a92e31f4-b153-40aa-b601-4ae189e2e1f0",
+    "attempt_id": "attempt_152eb57f-2b2a-4915-bb61-56430a99336c",
+    "merchant_id": 1,
+    "order_reference": "ord_97264f05-68b6-48e6-ac89-34218edaf090",
+    "requested_amount_minor": 100000,
+    "currency": "EGP",
+    "channel": "web",
+    "payment_method": {
+      "type": "card",
+      "token": "tok_test_pl_9649378cdef918598c73a588feb1fb2a",
+      "card_presence": "CNP",
+      "entry_mode": "online"
+    },
+    "terminal_id": null,
+    "ip_address": "192.0.2.10",
+    "idempotency_key": "idem_10c7c586-84c7-47c9-abb1-bf35cecd2b2c"
+  },
+  "step": 1,
+  "dispatch_seconds": 0.0,
+  "action": "authorization.requested",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_bba2b2f60310",
+  "case_run": "case_run_e54a3de3f5d6",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T18:50:56.170Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_61c94aa4-7332-4bc0-8e47-392572ef0d39",
+    "event_type": "capture_expected",
+    "event_time": "2026-12-08T18:50:53.199Z",
+    "source": "backend",
+    "capture_id": "cap_ee1be422-1893-4310-83ca-702ff53473a4",
+    "payment_id": "pay_2439159a-268c-4ab8-8207-2d0a480d1fa5",
+    "attempt_id": "attempt_8b664552-9f54-4aee-a4c3-bb32630d3440",
+    "merchant_id": 1,
+    "order_reference": "ord_9c17e113-0262-4d4c-8ebe-f2e4fbd34082",
+    "capture_mode": "automatic",
+    "processor": "PROC_A",
+    "authorization_reference": "proc_d2fbc102-5501-47fe-b98b-a5873d3e9aeb",
+    "expected_amount_minor": 100000,
+    "currency": "EGP",
+    "expected_capture_at": "2026-12-08T18:51:50.099Z",
+    "follow_up_at": "2026-12-08T18:53:50.099Z"
+  },
+  "step": 3,
+  "dispatch_seconds": 3.1,
+  "action": "capture.expected",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_3e972127520b",
+  "case_run": "case_run_002020e64c8e",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T18:50:57.970Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_8b3c61a8-67b1-4366-80f9-7e3dbc5c01c8",
+    "event_type": "authorization_result",
+    "event_time": "2026-12-08T18:50:57.655Z",
+    "source": "webhook",
+    "payment_id": "pay_a92e31f4-b153-40aa-b601-4ae189e2e1f0",
+    "attempt_id": "attempt_152eb57f-2b2a-4915-bb61-56430a99336c",
+    "merchant_id": 1,
+    "order_reference": "ord_97264f05-68b6-48e6-ac89-34218edaf090",
+    "processor": "PROC_A",
+    "processor_reference": "proc_a026fe64-eb80-46c8-97f0-26cc28194f15",
+    "processor_event_time": "2026-12-08T18:50:56.655Z",
+    "status": "authorized",
+    "requested_amount_minor": 100000,
+    "authorized_amount_minor": 100000,
+    "currency": "EGP",
+    "authorization_code": "AUTH140539",
+    "decline": {
+      "provider_code": null,
+      "provider_reason": null,
+      "reason": null
+    },
+    "action": null,
+    "error": null,
+    "processor_status": null
+  },
+  "step": 2,
+  "dispatch_seconds": 3.0,
+  "action": "authorization.response",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_5e244d49e6bc",
+  "case_run": "case_run_e54a3de3f5d6",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T18:50:59.268Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_a67da5bc-0d4f-4fec-8dd3-c8f21e636149",
+    "event_type": "capture_expected",
+    "event_time": "2026-12-08T18:50:57.905Z",
+    "source": "backend",
+    "capture_id": "cap_e4682674-1388-466c-a6a5-6e6ce67fd8fa",
+    "payment_id": "pay_a92e31f4-b153-40aa-b601-4ae189e2e1f0",
+    "attempt_id": "attempt_152eb57f-2b2a-4915-bb61-56430a99336c",
+    "merchant_id": 1,
+    "order_reference": "ord_97264f05-68b6-48e6-ac89-34218edaf090",
+    "capture_mode": "automatic",
+    "processor": "PROC_A",
+    "authorization_reference": "proc_a026fe64-eb80-46c8-97f0-26cc28194f15",
+    "expected_amount_minor": 100000,
+    "currency": "EGP",
+    "expected_capture_at": "2026-12-08T18:51:54.805Z",
+    "follow_up_at": "2026-12-08T18:53:54.805Z"
+  },
+  "step": 3,
+  "dispatch_seconds": 3.1,
+  "action": "capture.expected",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_0c42563b244c",
+  "case_run": "case_run_e54a3de3f5d6",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T18:51:02.536Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_8a10d2e6-b536-482f-86ea-4e631c75836c",
+    "event_type": "capture_result",
+    "event_time": "2026-12-08T18:51:18.676Z",
+    "source": "webhook",
+    "capture_id": "cap_901013bc-a185-44ee-aa0a-fb166449e5f0",
+    "payment_id": "pay_3ed24628-f95e-4fbb-9a2a-fc396223f397",
+    "attempt_id": "attempt_fccab119-a09c-4f59-96a5-b0740443ad18",
+    "merchant_id": 1,
+    "order_reference": "ord_2f34a419-9bef-497d-bc18-7bdeb949b8e8",
+    "capture_mode": "automatic",
+    "processor": "PROC_A",
+    "authorization_reference": "proc_420def27-66bb-4f01-8910-2da0b071e7e5",
+    "processor_capture_reference": "cap_4a96cab2-fdc3-4b38-b1ef-0ad72e109571",
+    "processor_event_time": "2026-12-08T18:51:16.676Z",
+    "status": "succeeded",
+    "captured_amount_minor": 100000,
+    "currency": "EGP",
+    "failure": null,
+    "retry": null,
+    "follow_up_at": null
+  },
+  "step": 4,
+  "dispatch_seconds": 63.1,
+  "action": "capture.response",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_f8a883c9237b",
+  "case_run": "case_run_490ae4f477ee",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T18:51:26.881Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_a2aeb8e1-2360-4ce8-b6e2-a74a47639e43",
+    "event_type": "capture_result",
+    "event_time": "2026-12-08T18:51:23.929Z",
+    "source": "webhook",
+    "capture_id": "cap_7022d978-d2ff-457e-b314-c7a7a48bc5dc",
+    "payment_id": "pay_4a308e3e-7192-4ce7-8078-63cac65b4945",
+    "attempt_id": "attempt_49f5598f-9d41-4910-8ce1-87a24a1bc832",
+    "merchant_id": 1,
+    "order_reference": "ord_a42f7497-f045-421f-af23-8e8250a8f811",
+    "capture_mode": "automatic",
+    "processor": "PROC_A",
+    "authorization_reference": "proc_cb19c66a-f487-4960-9724-f292ef87afdc",
+    "processor_capture_reference": "cap_06a43ee5-be9b-4263-8a84-534e297cebab",
+    "processor_event_time": "2026-12-08T18:51:21.929Z",
+    "status": "succeeded",
+    "captured_amount_minor": 100000,
+    "currency": "EGP",
+    "failure": null,
+    "retry": null,
+    "follow_up_at": null
+  },
+  "step": 4,
+  "dispatch_seconds": 63.1,
+  "action": "capture.response",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_aef5eda17d86",
+  "case_run": "case_run_584977cf1f5e",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T18:51:31.619Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_66f0214f-0792-40d7-8cf8-ba5f2fc61085",
+    "event_type": "capture_result",
+    "event_time": "2026-12-08T18:51:28.061Z",
+    "source": "webhook",
+    "capture_id": "cap_f85206ed-7307-472a-b84b-cfad4666d35e",
+    "payment_id": "pay_5a239867-0ee9-499b-a246-bc038eb819a7",
+    "attempt_id": "attempt_47862122-f9a6-4044-9bc5-912ba4c7ea31",
+    "merchant_id": 1,
+    "order_reference": "ord_56b0dbb1-56c1-4f10-b6df-3b727e99f672",
+    "capture_mode": "automatic",
+    "processor": "PROC_A",
+    "authorization_reference": "proc_395db457-d28d-4232-967f-886c2f5f370a",
+    "processor_capture_reference": "cap_4faa8cc0-0bfa-41c5-be1d-0767c47b0c55",
+    "processor_event_time": "2026-12-08T18:51:26.061Z",
+    "status": "succeeded",
+    "captured_amount_minor": 100000,
+    "currency": "EGP",
+    "failure": null,
+    "retry": null,
+    "follow_up_at": null
+  },
+  "step": 4,
+  "dispatch_seconds": 63.1,
+  "action": "capture.response",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_a6332681bcc9",
+  "case_run": "case_run_020be70ba293",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T18:51:35.730Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_83a65e4c-ffdd-4237-8ee2-badd549c9cea",
+    "event_type": "capture_result",
+    "event_time": "2026-12-08T18:51:33.079Z",
+    "source": "webhook",
+    "capture_id": "cap_126dba49-0da7-413f-b93f-d41b6415ca7f",
+    "payment_id": "pay_64b12ab5-d6e6-4f6f-9fb4-49dfef8c3499",
+    "attempt_id": "attempt_0db98cb2-63c1-45c1-8f8e-339d9c98e49f",
+    "merchant_id": 1,
+    "order_reference": "ord_0fc2709b-7cff-4626-9b0c-3ce7f9018349",
+    "capture_mode": "automatic",
+    "processor": "PROC_A",
+    "authorization_reference": "proc_b18552ad-18a3-4944-b088-e1153f2898e7",
+    "processor_capture_reference": "cap_936df650-ac4f-4523-bf6d-ab65064cd4bb",
+    "processor_event_time": "2026-12-08T18:51:31.079Z",
+    "status": "succeeded",
+    "captured_amount_minor": 100000,
+    "currency": "EGP",
+    "failure": null,
+    "retry": null,
+    "follow_up_at": null
+  },
+  "step": 4,
+  "dispatch_seconds": 63.1,
+  "action": "capture.response",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_b3105de61c00",
+  "case_run": "case_run_5db01463bac2",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T18:51:41.202Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_8bb81c0c-8403-4633-b7c0-c161405ae51b",
+    "event_type": "capture_result",
+    "event_time": "2026-12-08T18:51:38.322Z",
+    "source": "webhook",
+    "capture_id": "cap_bd9b6db7-660a-41da-8f9d-3153384cc67a",
+    "payment_id": "pay_4c7e8316-8259-4ba1-a9d9-ab144e792691",
+    "attempt_id": "attempt_e59c7f4a-97bc-4cf3-b6b2-352de29da3a4",
+    "merchant_id": 1,
+    "order_reference": "ord_d86b1997-60cd-4180-8aa3-a9363c09637d",
+    "capture_mode": "automatic",
+    "processor": "PROC_A",
+    "authorization_reference": "proc_bf7b5b9d-6728-4f1c-82b3-2082f38eea7e",
+    "processor_capture_reference": "cap_5cbbad2a-9b0f-46fb-826f-fa733ab470be",
+    "processor_event_time": "2026-12-08T18:51:36.322Z",
+    "status": "succeeded",
+    "captured_amount_minor": 100000,
+    "currency": "EGP",
+    "failure": null,
+    "retry": null,
+    "follow_up_at": null
+  },
+  "step": 4,
+  "dispatch_seconds": 63.1,
+  "action": "capture.response",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_f86b3f7372b7",
+  "case_run": "case_run_52107c25175d",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T18:51:46.043Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_1d82102e-234a-494d-9df6-13733c6777b4",
+    "event_type": "capture_result",
+    "event_time": "2026-12-08T18:51:43.033Z",
+    "source": "webhook",
+    "capture_id": "cap_5fd2e34d-edc5-4020-bd5d-48e77686a91f",
+    "payment_id": "pay_7d7f2c3e-1510-455a-84ef-90bfb35a928d",
+    "attempt_id": "attempt_a68b9be3-7d66-432b-ac03-403d99f5755b",
+    "merchant_id": 1,
+    "order_reference": "ord_14b6ea97-113e-4332-a142-5e7e94968de8",
+    "capture_mode": "automatic",
+    "processor": "PROC_A",
+    "authorization_reference": "proc_e1650009-93f2-4533-86bb-0896270698d5",
+    "processor_capture_reference": "cap_290d4919-51bb-4c4d-83b7-9ca9a66f9e16",
+    "processor_event_time": "2026-12-08T18:51:41.033Z",
+    "status": "succeeded",
+    "captured_amount_minor": 100000,
+    "currency": "EGP",
+    "failure": null,
+    "retry": null,
+    "follow_up_at": null
+  },
+  "step": 4,
+  "dispatch_seconds": 63.1,
+  "action": "capture.response",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_1acdaa086689",
+  "case_run": "case_run_a3dc1c01c048",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T18:51:50.840Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_ca00c23d-9682-4e7b-a6c3-00f0e5c13646",
+    "event_type": "capture_result",
+    "event_time": "2026-12-08T18:51:48.053Z",
+    "source": "webhook",
+    "capture_id": "cap_0812aba0-f8e0-4fe7-88aa-427569ab9b0a",
+    "payment_id": "pay_b8216eee-e77b-4e11-8a6b-eea9baaabeff",
+    "attempt_id": "attempt_fbb80681-5d7a-4fc8-b161-ba8ffe1ff66c",
+    "merchant_id": 1,
+    "order_reference": "ord_19f8f381-dc8b-4f35-adab-359ed86e3a8e",
+    "capture_mode": "automatic",
+    "processor": "PROC_A",
+    "authorization_reference": "proc_292f5b55-6c6d-4eea-9826-e74c8f38f142",
+    "processor_capture_reference": "cap_ffdeee39-d2e2-488e-9f0f-9efa26875fc9",
+    "processor_event_time": "2026-12-08T18:51:46.053Z",
+    "status": "succeeded",
+    "captured_amount_minor": 100000,
+    "currency": "EGP",
+    "failure": null,
+    "retry": null,
+    "follow_up_at": null
+  },
+  "step": 4,
+  "dispatch_seconds": 63.1,
+  "action": "capture.response",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_0f8e5811d663",
+  "case_run": "case_run_600a90907f2a",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T18:51:56.056Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_523ff494-89d1-4780-a086-9a41cc687c6c",
+    "event_type": "capture_result",
+    "event_time": "2026-12-08T18:51:53.351Z",
+    "source": "webhook",
+    "capture_id": "cap_ee1be422-1893-4310-83ca-702ff53473a4",
+    "payment_id": "pay_2439159a-268c-4ab8-8207-2d0a480d1fa5",
+    "attempt_id": "attempt_8b664552-9f54-4aee-a4c3-bb32630d3440",
+    "merchant_id": 1,
+    "order_reference": "ord_9c17e113-0262-4d4c-8ebe-f2e4fbd34082",
+    "capture_mode": "automatic",
+    "processor": "PROC_A",
+    "authorization_reference": "proc_d2fbc102-5501-47fe-b98b-a5873d3e9aeb",
+    "processor_capture_reference": "cap_52fb1db6-1928-483e-b417-f37ebbec4f17",
+    "processor_event_time": "2026-12-08T18:51:51.351Z",
+    "status": "succeeded",
+    "captured_amount_minor": 100000,
+    "currency": "EGP",
+    "failure": null,
+    "retry": null,
+    "follow_up_at": null
+  },
+  "step": 4,
+  "dispatch_seconds": 63.1,
+  "action": "capture.response",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_b985b64d14ab",
+  "case_run": "case_run_002020e64c8e",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T18:52:01.182Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_015fea52-e590-4691-904e-12f5835be60e",
+    "event_type": "capture_result",
+    "event_time": "2026-12-08T18:51:58.054Z",
+    "source": "webhook",
+    "capture_id": "cap_e4682674-1388-466c-a6a5-6e6ce67fd8fa",
+    "payment_id": "pay_a92e31f4-b153-40aa-b601-4ae189e2e1f0",
+    "attempt_id": "attempt_152eb57f-2b2a-4915-bb61-56430a99336c",
+    "merchant_id": 1,
+    "order_reference": "ord_97264f05-68b6-48e6-ac89-34218edaf090",
+    "capture_mode": "automatic",
+    "processor": "PROC_A",
+    "authorization_reference": "proc_a026fe64-eb80-46c8-97f0-26cc28194f15",
+    "processor_capture_reference": "cap_54a9ff88-3d79-40ec-aad7-fd310ab5583e",
+    "processor_event_time": "2026-12-08T18:51:56.054Z",
+    "status": "succeeded",
+    "captured_amount_minor": 100000,
+    "currency": "EGP",
+    "failure": null,
+    "retry": null,
+    "follow_up_at": null
+  },
+  "step": 4,
+  "dispatch_seconds": 63.1,
+  "action": "capture.response",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_d28266477b6f",
+  "case_run": "case_run_e54a3de3f5d6",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T18:52:05.763Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_60497c1c-06ca-455a-a410-dffa2347bb99",
+    "event_type": "authorization_requested",
+    "event_time": "2026-12-08T19:02:02.096Z",
+    "source": "backend",
+    "payment_id": "pay_738e50d2-cc80-4783-9625-21ee615e6df2",
+    "attempt_id": "attempt_58cee76e-fdae-4056-9286-0614213ad7a1",
+    "merchant_id": 1,
+    "order_reference": "ord_fe8a2e58-1001-4110-a220-060b8971bfee",
+    "requested_amount_minor": 100000,
+    "currency": "EGP",
+    "channel": "web",
+    "payment_method": {
+      "type": "card",
+      "token": "tok_test_pl_64b0fc0ae8428732301867e569cef7bb",
+      "card_presence": "CNP",
+      "entry_mode": "online"
+    },
+    "terminal_id": null,
+    "ip_address": "192.0.2.10",
+    "idempotency_key": "idem_f7282a90-528b-43ad-930d-1093d8c84afc"
+  },
+  "step": 1,
+  "dispatch_seconds": 0.0,
+  "action": "authorization.requested",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_b2475fa46e72",
+  "case_run": "case_run_cc9364956ff8",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T19:02:04.738Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_4f3b738f-374e-4fc4-980b-67194aee4a97",
+    "event_type": "authorization_result",
+    "event_time": "2026-12-08T19:02:05.547Z",
+    "source": "webhook",
+    "payment_id": "pay_738e50d2-cc80-4783-9625-21ee615e6df2",
+    "attempt_id": "attempt_58cee76e-fdae-4056-9286-0614213ad7a1",
+    "merchant_id": 1,
+    "order_reference": "ord_fe8a2e58-1001-4110-a220-060b8971bfee",
+    "processor": "PROC_A",
+    "processor_reference": "proc_7e53eaee-675a-49ac-95d4-e84bb5aa963e",
+    "processor_event_time": "2026-12-08T19:02:04.547Z",
+    "status": "authorized",
+    "requested_amount_minor": 100000,
+    "authorized_amount_minor": 100000,
+    "currency": "EGP",
+    "authorization_code": "AUTH301016",
+    "decline": {
+      "provider_code": null,
+      "provider_reason": null,
+      "reason": null
+    },
+    "action": null,
+    "error": null,
+    "processor_status": null
+  },
+  "step": 2,
+  "dispatch_seconds": 3.0,
+  "action": "authorization.response",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_3654f65d20dc",
+  "case_run": "case_run_cc9364956ff8",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T19:02:07.907Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_5e9554ea-0194-4a69-b48c-d11d8e5cb21f",
+    "event_type": "authorization_requested",
+    "event_time": "2026-12-08T19:02:07.107Z",
+    "source": "backend",
+    "payment_id": "pay_9a4cd656-71e5-499d-a55f-05158481538e",
+    "attempt_id": "attempt_89f781e9-9b64-4762-ad54-f46fc58a9b00",
+    "merchant_id": 1,
+    "order_reference": "ord_a7eee171-1f72-499a-83f9-b2b457e1e9e2",
+    "requested_amount_minor": 100000,
+    "currency": "EGP",
+    "channel": "web",
+    "payment_method": {
+      "type": "card",
+      "token": "tok_test_pl_82f40f1991d416a2ffb8fa2c08249867",
+      "card_presence": "CNP",
+      "entry_mode": "online"
+    },
+    "terminal_id": null,
+    "ip_address": "192.0.2.10",
+    "idempotency_key": "idem_8f1da4b6-25ca-4ba7-bae3-f6231164521b"
+  },
+  "step": 1,
+  "dispatch_seconds": 0.0,
+  "action": "authorization.requested",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_e456e2111c00",
+  "case_run": "case_run_371874e98fe4",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T19:02:09.070Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_96dcac76-beea-4136-ad7f-8e597af9c8cc",
+    "event_type": "capture_expected",
+    "event_time": "2026-12-08T19:02:05.796Z",
+    "source": "backend",
+    "capture_id": "cap_613684d6-ba73-42b5-afe7-dcac6b9d5f0c",
+    "payment_id": "pay_738e50d2-cc80-4783-9625-21ee615e6df2",
+    "attempt_id": "attempt_58cee76e-fdae-4056-9286-0614213ad7a1",
+    "merchant_id": 1,
+    "order_reference": "ord_fe8a2e58-1001-4110-a220-060b8971bfee",
+    "capture_mode": "automatic",
+    "processor": "PROC_A",
+    "authorization_reference": "proc_7e53eaee-675a-49ac-95d4-e84bb5aa963e",
+    "expected_amount_minor": 100000,
+    "currency": "EGP",
+    "expected_capture_at": "2026-12-08T19:03:02.696Z",
+    "follow_up_at": "2026-12-08T19:05:02.696Z"
+  },
+  "step": 3,
+  "dispatch_seconds": 3.1,
+  "action": "capture.expected",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_f5c680328bfe",
+  "case_run": "case_run_cc9364956ff8",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T19:02:11.131Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_7cb58650-e038-4073-8f34-d0f8bcc09854",
+    "event_type": "authorization_result",
+    "event_time": "2026-12-08T19:02:10.558Z",
+    "source": "webhook",
+    "payment_id": "pay_9a4cd656-71e5-499d-a55f-05158481538e",
+    "attempt_id": "attempt_89f781e9-9b64-4762-ad54-f46fc58a9b00",
+    "merchant_id": 1,
+    "order_reference": "ord_a7eee171-1f72-499a-83f9-b2b457e1e9e2",
+    "processor": "PROC_A",
+    "processor_reference": "proc_e3f5bc57-31bd-4a20-b079-9919502f5461",
+    "processor_event_time": "2026-12-08T19:02:09.558Z",
+    "status": "authorized",
+    "requested_amount_minor": 100000,
+    "authorized_amount_minor": 100000,
+    "currency": "EGP",
+    "authorization_code": "AUTH198753",
+    "decline": {
+      "provider_code": null,
+      "provider_reason": null,
+      "reason": null
+    },
+    "action": null,
+    "error": null,
+    "processor_status": null
+  },
+  "step": 2,
+  "dispatch_seconds": 3.0,
+  "action": "authorization.response",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_f9ecb5a58994",
+  "case_run": "case_run_371874e98fe4",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T19:02:12.213Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_871a0940-d80a-4807-a7eb-7db4d2c94d35",
+    "event_type": "authorization_requested",
+    "event_time": "2026-12-08T19:02:12.119Z",
+    "source": "backend",
+    "payment_id": "pay_ab36a283-d1f5-40a6-8d3a-2773c82e6e2b",
+    "attempt_id": "attempt_82c5ff08-89b7-46b2-b970-bac829de0fd6",
+    "merchant_id": 1,
+    "order_reference": "ord_0c79f830-09da-42db-9d41-b263edac0df5",
+    "requested_amount_minor": 100000,
+    "currency": "EGP",
+    "channel": "web",
+    "payment_method": {
+      "type": "card",
+      "token": "tok_test_pl_08c125fc691eafe3d6288951222d3643",
+      "card_presence": "CNP",
+      "entry_mode": "online"
+    },
+    "terminal_id": null,
+    "ip_address": "192.0.2.10",
+    "idempotency_key": "idem_4fae0254-7737-4b36-b27e-9e7cd87c19c9"
+  },
+  "step": 1,
+  "dispatch_seconds": 0.0,
+  "action": "authorization.requested",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_4ec401f7a3e6",
+  "case_run": "case_run_27cb7853b28a",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T19:02:14.182Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_41afd08f-60af-4794-9123-b20222ad1388",
+    "event_type": "capture_expected",
+    "event_time": "2026-12-08T19:02:10.807Z",
+    "source": "backend",
+    "capture_id": "cap_8d15f405-a0a6-4829-8b1d-a4feeba00e69",
+    "payment_id": "pay_9a4cd656-71e5-499d-a55f-05158481538e",
+    "attempt_id": "attempt_89f781e9-9b64-4762-ad54-f46fc58a9b00",
+    "merchant_id": 1,
+    "order_reference": "ord_a7eee171-1f72-499a-83f9-b2b457e1e9e2",
+    "capture_mode": "automatic",
+    "processor": "PROC_A",
+    "authorization_reference": "proc_e3f5bc57-31bd-4a20-b079-9919502f5461",
+    "expected_amount_minor": 100000,
+    "currency": "EGP",
+    "expected_capture_at": "2026-12-08T19:03:07.707Z",
+    "follow_up_at": "2026-12-08T19:05:07.707Z"
+  },
+  "step": 3,
+  "dispatch_seconds": 3.1,
+  "action": "capture.expected",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_d916ab0b15e8",
+  "case_run": "case_run_371874e98fe4",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T19:02:15.448Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_4f0afa3b-6458-404b-9853-970a854193d2",
+    "event_type": "authorization_result",
+    "event_time": "2026-12-08T19:02:15.571Z",
+    "source": "webhook",
+    "payment_id": "pay_ab36a283-d1f5-40a6-8d3a-2773c82e6e2b",
+    "attempt_id": "attempt_82c5ff08-89b7-46b2-b970-bac829de0fd6",
+    "merchant_id": 1,
+    "order_reference": "ord_0c79f830-09da-42db-9d41-b263edac0df5",
+    "processor": "PROC_A",
+    "processor_reference": "proc_0f800726-c043-4ae1-8d0a-99b58fa0ff44",
+    "processor_event_time": "2026-12-08T19:02:14.571Z",
+    "status": "authorized",
+    "requested_amount_minor": 100000,
+    "authorized_amount_minor": 100000,
+    "currency": "EGP",
+    "authorization_code": "AUTH893162",
+    "decline": {
+      "provider_code": null,
+      "provider_reason": null,
+      "reason": null
+    },
+    "action": null,
+    "error": null,
+    "processor_status": null
+  },
+  "step": 2,
+  "dispatch_seconds": 3.0,
+  "action": "authorization.response",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_ea3f66b446fb",
+  "case_run": "case_run_27cb7853b28a",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T19:02:17.338Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_12e7586d-8d88-43ab-ab83-50c50d1b1b20",
+    "event_type": "authorization_requested",
+    "event_time": "2026-12-08T19:02:17.122Z",
+    "source": "backend",
+    "payment_id": "pay_0f7b4e16-c6e3-4d73-a535-5dfb95094cf8",
+    "attempt_id": "attempt_80169013-1d64-4446-b1ab-0f8ddf44020b",
+    "merchant_id": 1,
+    "order_reference": "ord_4cedc419-2176-4a37-bdf9-f903b96d03c4",
+    "requested_amount_minor": 100000,
+    "currency": "EGP",
+    "channel": "web",
+    "payment_method": {
+      "type": "card",
+      "token": "tok_test_pl_35f8d6b688694d2c732e16d06716ec98",
+      "card_presence": "CNP",
+      "entry_mode": "online"
+    },
+    "terminal_id": null,
+    "ip_address": "192.0.2.10",
+    "idempotency_key": "idem_95717874-a446-4025-9b9f-df3bc7e18b31"
+  },
+  "step": 1,
+  "dispatch_seconds": 0.0,
+  "action": "authorization.requested",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_771b06d933c4",
+  "case_run": "case_run_92dea03f9891",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T19:02:19.185Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_b4972e6f-884e-4bf5-a79e-59be44f82314",
+    "event_type": "capture_expected",
+    "event_time": "2026-12-08T19:02:15.820Z",
+    "source": "backend",
+    "capture_id": "cap_990f16ad-0205-4240-8ce7-aaf64c6d0846",
+    "payment_id": "pay_ab36a283-d1f5-40a6-8d3a-2773c82e6e2b",
+    "attempt_id": "attempt_82c5ff08-89b7-46b2-b970-bac829de0fd6",
+    "merchant_id": 1,
+    "order_reference": "ord_0c79f830-09da-42db-9d41-b263edac0df5",
+    "capture_mode": "automatic",
+    "processor": "PROC_A",
+    "authorization_reference": "proc_0f800726-c043-4ae1-8d0a-99b58fa0ff44",
+    "expected_amount_minor": 100000,
+    "currency": "EGP",
+    "expected_capture_at": "2026-12-08T19:03:12.720Z",
+    "follow_up_at": "2026-12-08T19:05:12.720Z"
+  },
+  "step": 3,
+  "dispatch_seconds": 3.1,
+  "action": "capture.expected",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_4b6b4272d833",
+  "case_run": "case_run_27cb7853b28a",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T19:02:20.536Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_d4d49b3d-f403-4b4f-8b1b-ad88c2b53b51",
+    "event_type": "authorization_result",
+    "event_time": "2026-12-08T19:02:20.571Z",
+    "source": "webhook",
+    "payment_id": "pay_0f7b4e16-c6e3-4d73-a535-5dfb95094cf8",
+    "attempt_id": "attempt_80169013-1d64-4446-b1ab-0f8ddf44020b",
+    "merchant_id": 1,
+    "order_reference": "ord_4cedc419-2176-4a37-bdf9-f903b96d03c4",
+    "processor": "PROC_A",
+    "processor_reference": "proc_130edba7-7ebd-479e-84f7-e4b8538c96bb",
+    "processor_event_time": "2026-12-08T19:02:19.571Z",
+    "status": "authorized",
+    "requested_amount_minor": 100000,
+    "authorized_amount_minor": 100000,
+    "currency": "EGP",
+    "authorization_code": "AUTH171148",
+    "decline": {
+      "provider_code": null,
+      "provider_reason": null,
+      "reason": null
+    },
+    "action": null,
+    "error": null,
+    "processor_status": null
+  },
+  "step": 2,
+  "dispatch_seconds": 3.0,
+  "action": "authorization.response",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_125a80e68fdd",
+  "case_run": "case_run_92dea03f9891",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T19:02:22.310Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_1f769a99-deb9-4fe4-a59f-0cbca6544cbc",
+    "event_type": "authorization_requested",
+    "event_time": "2026-12-08T19:02:22.137Z",
+    "source": "backend",
+    "payment_id": "pay_7c5df419-22f3-41c8-9b4c-390512b41646",
+    "attempt_id": "attempt_de9c2e47-2e7c-4fef-a1d4-81621bf3af45",
+    "merchant_id": 1,
+    "order_reference": "ord_05d7c458-2d01-4f2a-ad03-2345fbe45c21",
+    "requested_amount_minor": 100000,
+    "currency": "EGP",
+    "channel": "web",
+    "payment_method": {
+      "type": "card",
+      "token": "tok_test_pl_d5691e14886c1eeb86c8291a347fda3c",
+      "card_presence": "CNP",
+      "entry_mode": "online"
+    },
+    "terminal_id": null,
+    "ip_address": "192.0.2.10",
+    "idempotency_key": "idem_063e64fd-5f3d-414e-a719-8061f7b629fc"
+  },
+  "step": 1,
+  "dispatch_seconds": 0.0,
+  "action": "authorization.requested",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_59e5e1849d73",
+  "case_run": "case_run_c26ad58de263",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T19:02:24.139Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_6fb0d02b-575a-4d38-984e-894c0c8647e9",
+    "event_type": "capture_expected",
+    "event_time": "2026-12-08T19:02:20.820Z",
+    "source": "backend",
+    "capture_id": "cap_fc63f9ba-de72-44d7-8bf4-bdb585649d30",
+    "payment_id": "pay_0f7b4e16-c6e3-4d73-a535-5dfb95094cf8",
+    "attempt_id": "attempt_80169013-1d64-4446-b1ab-0f8ddf44020b",
+    "merchant_id": 1,
+    "order_reference": "ord_4cedc419-2176-4a37-bdf9-f903b96d03c4",
+    "capture_mode": "automatic",
+    "processor": "PROC_A",
+    "authorization_reference": "proc_130edba7-7ebd-479e-84f7-e4b8538c96bb",
+    "expected_amount_minor": 100000,
+    "currency": "EGP",
+    "expected_capture_at": "2026-12-08T19:03:17.720Z",
+    "follow_up_at": "2026-12-08T19:05:17.720Z"
+  },
+  "step": 3,
+  "dispatch_seconds": 3.1,
+  "action": "capture.expected",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_efe968df517b",
+  "case_run": "case_run_92dea03f9891",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T19:02:25.577Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_b65ac246-c436-4635-a918-d47f8049be08",
+    "event_type": "authorization_result",
+    "event_time": "2026-12-08T19:02:25.588Z",
+    "source": "webhook",
+    "payment_id": "pay_7c5df419-22f3-41c8-9b4c-390512b41646",
+    "attempt_id": "attempt_de9c2e47-2e7c-4fef-a1d4-81621bf3af45",
+    "merchant_id": 1,
+    "order_reference": "ord_05d7c458-2d01-4f2a-ad03-2345fbe45c21",
+    "processor": "PROC_A",
+    "processor_reference": "proc_048d1855-21ff-433a-8937-3c1c2c76e367",
+    "processor_event_time": "2026-12-08T19:02:24.588Z",
+    "status": "authorized",
+    "requested_amount_minor": 100000,
+    "authorized_amount_minor": 100000,
+    "currency": "EGP",
+    "authorization_code": "AUTH271594",
+    "decline": {
+      "provider_code": null,
+      "provider_reason": null,
+      "reason": null
+    },
+    "action": null,
+    "error": null,
+    "processor_status": null
+  },
+  "step": 2,
+  "dispatch_seconds": 3.0,
+  "action": "authorization.response",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_fbb82a9efa87",
+  "case_run": "case_run_c26ad58de263",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T19:02:27.233Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_a7fd4320-fa36-451e-a80f-564b81a9d61d",
+    "event_type": "authorization_requested",
+    "event_time": "2026-12-08T19:02:27.199Z",
+    "source": "backend",
+    "payment_id": "pay_785369de-c4d1-4482-b171-6fd02a4f7de6",
+    "attempt_id": "attempt_cabf5ef6-a5d0-41a5-be7d-1eeeea797f12",
+    "merchant_id": 1,
+    "order_reference": "ord_44c9a92b-db10-43a1-b1b4-0ad61d07a8ee",
+    "requested_amount_minor": 100000,
+    "currency": "EGP",
+    "channel": "web",
+    "payment_method": {
+      "type": "card",
+      "token": "tok_test_pl_35f8d6b688694d2c732e16d06716ec98",
+      "card_presence": "CNP",
+      "entry_mode": "online"
+    },
+    "terminal_id": null,
+    "ip_address": "192.0.2.10",
+    "idempotency_key": "idem_2c58b170-acd8-4dc7-887c-1754a8d96f0c"
+  },
+  "step": 1,
+  "dispatch_seconds": 0.0,
+  "action": "authorization.requested",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_0b8ec7e7de6f",
+  "case_run": "case_run_2c4affcb9327",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T19:02:29.230Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_36977f3e-f4b8-42d5-8d3e-6df4dfce5dd8",
+    "event_type": "capture_expected",
+    "event_time": "2026-12-08T19:02:25.837Z",
+    "source": "backend",
+    "capture_id": "cap_0f2821d7-4ee2-4706-bf67-a8a8b584db8a",
+    "payment_id": "pay_7c5df419-22f3-41c8-9b4c-390512b41646",
+    "attempt_id": "attempt_de9c2e47-2e7c-4fef-a1d4-81621bf3af45",
+    "merchant_id": 1,
+    "order_reference": "ord_05d7c458-2d01-4f2a-ad03-2345fbe45c21",
+    "capture_mode": "automatic",
+    "processor": "PROC_A",
+    "authorization_reference": "proc_048d1855-21ff-433a-8937-3c1c2c76e367",
+    "expected_amount_minor": 100000,
+    "currency": "EGP",
+    "expected_capture_at": "2026-12-08T19:03:22.737Z",
+    "follow_up_at": "2026-12-08T19:05:22.737Z"
+  },
+  "step": 3,
+  "dispatch_seconds": 3.1,
+  "action": "capture.expected",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_532381ca4c05",
+  "case_run": "case_run_c26ad58de263",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T19:02:30.452Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_7af8cdc1-7f0f-4bed-83f7-272706c06bd6",
+    "event_type": "authorization_result",
+    "event_time": "2026-12-08T19:02:30.680Z",
+    "source": "webhook",
+    "payment_id": "pay_785369de-c4d1-4482-b171-6fd02a4f7de6",
+    "attempt_id": "attempt_cabf5ef6-a5d0-41a5-be7d-1eeeea797f12",
+    "merchant_id": 1,
+    "order_reference": "ord_44c9a92b-db10-43a1-b1b4-0ad61d07a8ee",
+    "processor": "PROC_A",
+    "processor_reference": "proc_0809644d-89d1-4dd9-8d44-ec8c3625cc95",
+    "processor_event_time": "2026-12-08T19:02:29.680Z",
+    "status": "authorized",
+    "requested_amount_minor": 100000,
+    "authorized_amount_minor": 100000,
+    "currency": "EGP",
+    "authorization_code": "AUTH336831",
+    "decline": {
+      "provider_code": null,
+      "provider_reason": null,
+      "reason": null
+    },
+    "action": null,
+    "error": null,
+    "processor_status": null
+  },
+  "step": 2,
+  "dispatch_seconds": 3.0,
+  "action": "authorization.response",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_c699ab3b4c74",
+  "case_run": "case_run_2c4affcb9327",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T19:02:32.327Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_4585fe9b-9780-4c94-822b-c715a05064a7",
+    "event_type": "authorization_requested",
+    "event_time": "2026-12-08T19:02:32.147Z",
+    "source": "backend",
+    "payment_id": "pay_03ab8aaf-26f9-4c4a-b089-7a59582bfb32",
+    "attempt_id": "attempt_c253b532-9004-48c1-a5b7-466d89739234",
+    "merchant_id": 1,
+    "order_reference": "ord_eb10e041-5101-4f3a-ad16-7b72cec8fe07",
+    "requested_amount_minor": 100000,
+    "currency": "EGP",
+    "channel": "web",
+    "payment_method": {
+      "type": "card",
+      "token": "tok_test_pl_ba24af7d38ff37a1de4a4aa9d0c72bba",
+      "card_presence": "CNP",
+      "entry_mode": "online"
+    },
+    "terminal_id": null,
+    "ip_address": "192.0.2.10",
+    "idempotency_key": "idem_7d3f4c87-4541-46e7-8742-8819908b6e3c"
+  },
+  "step": 1,
+  "dispatch_seconds": 0.0,
+  "action": "authorization.requested",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_fc8ecb10c09a",
+  "case_run": "case_run_7c537e0f775a",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T19:02:34.212Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_7a3fbe9d-2446-45e9-9b64-9fdc2c7b9aad",
+    "event_type": "capture_expected",
+    "event_time": "2026-12-08T19:02:30.928Z",
+    "source": "backend",
+    "capture_id": "cap_8b796e0a-7341-4592-b1d8-bab2927f8125",
+    "payment_id": "pay_785369de-c4d1-4482-b171-6fd02a4f7de6",
+    "attempt_id": "attempt_cabf5ef6-a5d0-41a5-be7d-1eeeea797f12",
+    "merchant_id": 1,
+    "order_reference": "ord_44c9a92b-db10-43a1-b1b4-0ad61d07a8ee",
+    "capture_mode": "automatic",
+    "processor": "PROC_A",
+    "authorization_reference": "proc_0809644d-89d1-4dd9-8d44-ec8c3625cc95",
+    "expected_amount_minor": 100000,
+    "currency": "EGP",
+    "expected_capture_at": "2026-12-08T19:03:27.828Z",
+    "follow_up_at": "2026-12-08T19:05:27.828Z"
+  },
+  "step": 3,
+  "dispatch_seconds": 3.1,
+  "action": "capture.expected",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_b11eb13d19cb",
+  "case_run": "case_run_2c4affcb9327",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T19:02:35.547Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_59f13b87-b5bf-4873-8682-5fb2be9ba5bd",
+    "event_type": "authorization_result",
+    "event_time": "2026-12-08T19:02:35.635Z",
+    "source": "webhook",
+    "payment_id": "pay_03ab8aaf-26f9-4c4a-b089-7a59582bfb32",
+    "attempt_id": "attempt_c253b532-9004-48c1-a5b7-466d89739234",
+    "merchant_id": 1,
+    "order_reference": "ord_eb10e041-5101-4f3a-ad16-7b72cec8fe07",
+    "processor": "PROC_A",
+    "processor_reference": "proc_db71faab-f6e9-4ce8-a444-5d09158c4f98",
+    "processor_event_time": "2026-12-08T19:02:34.635Z",
+    "status": "authorized",
+    "requested_amount_minor": 100000,
+    "authorized_amount_minor": 100000,
+    "currency": "EGP",
+    "authorization_code": "AUTH325189",
+    "decline": {
+      "provider_code": null,
+      "provider_reason": null,
+      "reason": null
+    },
+    "action": null,
+    "error": null,
+    "processor_status": null
+  },
+  "step": 2,
+  "dispatch_seconds": 3.0,
+  "action": "authorization.response",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_249866d64811",
+  "case_run": "case_run_7c537e0f775a",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T19:02:37.297Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_b0ce5406-b7ea-4983-b07a-7f1b47ebccb7",
+    "event_type": "authorization_requested",
+    "event_time": "2026-12-08T19:02:37.141Z",
+    "source": "backend",
+    "payment_id": "pay_a34072ab-b5de-41ac-a273-85c878548908",
+    "attempt_id": "attempt_760af17c-0380-4e54-9273-499f5a0c33ba",
+    "merchant_id": 1,
+    "order_reference": "ord_724a2559-d140-4993-9a80-1fb65df2c95a",
+    "requested_amount_minor": 100000,
+    "currency": "EGP",
+    "channel": "web",
+    "payment_method": {
+      "type": "card",
+      "token": "tok_test_pl_8597eb927159860ba5715b8d08fc228b",
+      "card_presence": "CNP",
+      "entry_mode": "online"
+    },
+    "terminal_id": null,
+    "ip_address": "192.0.2.10",
+    "idempotency_key": "idem_4bf05fbd-d1dc-4d63-b90c-666155a8a89b"
+  },
+  "step": 1,
+  "dispatch_seconds": 0.0,
+  "action": "authorization.requested",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_82f9a0e9e420",
+  "case_run": "case_run_780ce5b5b7c6",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T19:02:39.283Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_0738ab0c-3b0c-4550-b45d-1eec3c6af138",
+    "event_type": "capture_expected",
+    "event_time": "2026-12-08T19:02:35.892Z",
+    "source": "backend",
+    "capture_id": "cap_50461bb3-eaaa-4dc2-b61d-995ecc782b7d",
+    "payment_id": "pay_03ab8aaf-26f9-4c4a-b089-7a59582bfb32",
+    "attempt_id": "attempt_c253b532-9004-48c1-a5b7-466d89739234",
+    "merchant_id": 1,
+    "order_reference": "ord_eb10e041-5101-4f3a-ad16-7b72cec8fe07",
+    "capture_mode": "automatic",
+    "processor": "PROC_A",
+    "authorization_reference": "proc_db71faab-f6e9-4ce8-a444-5d09158c4f98",
+    "expected_amount_minor": 100000,
+    "currency": "EGP",
+    "expected_capture_at": "2026-12-08T19:03:32.792Z",
+    "follow_up_at": "2026-12-08T19:05:32.792Z"
+  },
+  "step": 3,
+  "dispatch_seconds": 3.1,
+  "action": "capture.expected",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_8c6b991a00a2",
+  "case_run": "case_run_7c537e0f775a",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T19:02:40.500Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_aac8496f-79c5-47f8-9a22-a146bb64d7a3",
+    "event_type": "authorization_result",
+    "event_time": "2026-12-08T19:02:40.590Z",
+    "source": "webhook",
+    "payment_id": "pay_a34072ab-b5de-41ac-a273-85c878548908",
+    "attempt_id": "attempt_760af17c-0380-4e54-9273-499f5a0c33ba",
+    "merchant_id": 1,
+    "order_reference": "ord_724a2559-d140-4993-9a80-1fb65df2c95a",
+    "processor": "PROC_A",
+    "processor_reference": "proc_4d41788e-7056-44d2-82ed-1078eb7a14d0",
+    "processor_event_time": "2026-12-08T19:02:39.590Z",
+    "status": "authorized",
+    "requested_amount_minor": 100000,
+    "authorized_amount_minor": 100000,
+    "currency": "EGP",
+    "authorization_code": "AUTH270703",
+    "decline": {
+      "provider_code": null,
+      "provider_reason": null,
+      "reason": null
+    },
+    "action": null,
+    "error": null,
+    "processor_status": null
+  },
+  "step": 2,
+  "dispatch_seconds": 3.0,
+  "action": "authorization.response",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_ba5b368173d0",
+  "case_run": "case_run_780ce5b5b7c6",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T19:02:42.391Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_5069dbb6-efb2-4c5a-8666-bbac8a8a5629",
+    "event_type": "authorization_requested",
+    "event_time": "2026-12-08T19:02:42.158Z",
+    "source": "backend",
+    "payment_id": "pay_8990acce-7260-44b0-8743-a14b9613fdfc",
+    "attempt_id": "attempt_957df25f-4c33-430f-80a1-ffa3c80ef352",
+    "merchant_id": 1,
+    "order_reference": "ord_bea87e67-cd13-4484-83bb-1d7c2d67c5c6",
+    "requested_amount_minor": 100000,
+    "currency": "EGP",
+    "channel": "web",
+    "payment_method": {
+      "type": "card",
+      "token": "tok_test_pl_4be2a592693c9bca72acc7505e9bbd54",
+      "card_presence": "CNP",
+      "entry_mode": "online"
+    },
+    "terminal_id": null,
+    "ip_address": "192.0.2.10",
+    "idempotency_key": "idem_4db02c7e-ad4e-49de-81f6-46e44b4a5b9a"
+  },
+  "step": 1,
+  "dispatch_seconds": 0.0,
+  "action": "authorization.requested",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_877e06d6e6f5",
+  "case_run": "case_run_69645aea8bd5",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T19:02:44.198Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_4473d15c-523f-4a82-8104-369fa612c6bf",
+    "event_type": "capture_expected",
+    "event_time": "2026-12-08T19:02:40.840Z",
+    "source": "backend",
+    "capture_id": "cap_50017c82-c862-4e20-9b40-c9d927257a0b",
+    "payment_id": "pay_a34072ab-b5de-41ac-a273-85c878548908",
+    "attempt_id": "attempt_760af17c-0380-4e54-9273-499f5a0c33ba",
+    "merchant_id": 1,
+    "order_reference": "ord_724a2559-d140-4993-9a80-1fb65df2c95a",
+    "capture_mode": "automatic",
+    "processor": "PROC_A",
+    "authorization_reference": "proc_4d41788e-7056-44d2-82ed-1078eb7a14d0",
+    "expected_amount_minor": 100000,
+    "currency": "EGP",
+    "expected_capture_at": "2026-12-08T19:03:37.740Z",
+    "follow_up_at": "2026-12-08T19:05:37.740Z"
+  },
+  "step": 3,
+  "dispatch_seconds": 3.1,
+  "action": "capture.expected",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_b2e1ce0878ed",
+  "case_run": "case_run_780ce5b5b7c6",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T19:02:45.563Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_b73a4081-42da-448f-9709-1dd3d4388aa3",
+    "event_type": "authorization_result",
+    "event_time": "2026-12-08T19:02:45.608Z",
+    "source": "webhook",
+    "payment_id": "pay_8990acce-7260-44b0-8743-a14b9613fdfc",
+    "attempt_id": "attempt_957df25f-4c33-430f-80a1-ffa3c80ef352",
+    "merchant_id": 1,
+    "order_reference": "ord_bea87e67-cd13-4484-83bb-1d7c2d67c5c6",
+    "processor": "PROC_A",
+    "processor_reference": "proc_abb34e26-2bd6-43bc-ad79-3329226f4d13",
+    "processor_event_time": "2026-12-08T19:02:44.608Z",
+    "status": "authorized",
+    "requested_amount_minor": 100000,
+    "authorized_amount_minor": 100000,
+    "currency": "EGP",
+    "authorization_code": "AUTH152679",
+    "decline": {
+      "provider_code": null,
+      "provider_reason": null,
+      "reason": null
+    },
+    "action": null,
+    "error": null,
+    "processor_status": null
+  },
+  "step": 2,
+  "dispatch_seconds": 3.0,
+  "action": "authorization.response",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_02e8cbab8ea5",
+  "case_run": "case_run_69645aea8bd5",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T19:02:47.299Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_16c1ae43-d66e-499c-8901-7b0435f9c08e",
+    "event_type": "authorization_requested",
+    "event_time": "2026-12-08T19:02:47.166Z",
+    "source": "backend",
+    "payment_id": "pay_1becce57-0106-4566-8cc3-ab9773a34c25",
+    "attempt_id": "attempt_505c9e57-2554-469e-b7f6-aea8f280b860",
+    "merchant_id": 1,
+    "order_reference": "ord_b6311769-13bc-4d86-b21c-7e420b4ca15c",
+    "requested_amount_minor": 100000,
+    "currency": "EGP",
+    "channel": "web",
+    "payment_method": {
+      "type": "card",
+      "token": "tok_test_pl_110aec7b74805f5bd78e7454ccda5a28",
+      "card_presence": "CNP",
+      "entry_mode": "online"
+    },
+    "terminal_id": null,
+    "ip_address": "192.0.2.10",
+    "idempotency_key": "idem_95bad3fa-df78-46bc-89bb-550d9373f78e"
+  },
+  "step": 1,
+  "dispatch_seconds": 0.0,
+  "action": "authorization.requested",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_066329eda340",
+  "case_run": "case_run_f36c922e639f",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T19:02:49.190Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_e6e66235-53bf-4d8c-9923-5af29bbec941",
+    "event_type": "capture_expected",
+    "event_time": "2026-12-08T19:02:45.857Z",
+    "source": "backend",
+    "capture_id": "cap_11633f47-a5f9-48ef-8e7b-c6767e29078f",
+    "payment_id": "pay_8990acce-7260-44b0-8743-a14b9613fdfc",
+    "attempt_id": "attempt_957df25f-4c33-430f-80a1-ffa3c80ef352",
+    "merchant_id": 1,
+    "order_reference": "ord_bea87e67-cd13-4484-83bb-1d7c2d67c5c6",
+    "capture_mode": "automatic",
+    "processor": "PROC_A",
+    "authorization_reference": "proc_abb34e26-2bd6-43bc-ad79-3329226f4d13",
+    "expected_amount_minor": 100000,
+    "currency": "EGP",
+    "expected_capture_at": "2026-12-08T19:03:42.757Z",
+    "follow_up_at": "2026-12-08T19:05:42.757Z"
+  },
+  "step": 3,
+  "dispatch_seconds": 3.1,
+  "action": "capture.expected",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_9d0f8f7cd3d0",
+  "case_run": "case_run_69645aea8bd5",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T19:02:50.534Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_858c3ccf-28dd-4e38-acdc-1b08dd4a8495",
+    "event_type": "authorization_result",
+    "event_time": "2026-12-08T19:02:50.616Z",
+    "source": "webhook",
+    "payment_id": "pay_1becce57-0106-4566-8cc3-ab9773a34c25",
+    "attempt_id": "attempt_505c9e57-2554-469e-b7f6-aea8f280b860",
+    "merchant_id": 1,
+    "order_reference": "ord_b6311769-13bc-4d86-b21c-7e420b4ca15c",
+    "processor": "PROC_A",
+    "processor_reference": "proc_438704f7-2a18-4b72-9e87-4bdd8442f7d5",
+    "processor_event_time": "2026-12-08T19:02:49.616Z",
+    "status": "authorized",
+    "requested_amount_minor": 100000,
+    "authorized_amount_minor": 100000,
+    "currency": "EGP",
+    "authorization_code": "AUTH156806",
+    "decline": {
+      "provider_code": null,
+      "provider_reason": null,
+      "reason": null
+    },
+    "action": null,
+    "error": null,
+    "processor_status": null
+  },
+  "step": 2,
+  "dispatch_seconds": 3.0,
+  "action": "authorization.response",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_737db5197c83",
+  "case_run": "case_run_f36c922e639f",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T19:02:52.301Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_5263b856-0c82-4611-bd1a-a3df31dd14ab",
+    "event_type": "authorization_requested",
+    "event_time": "2026-12-08T19:02:52.160Z",
+    "source": "backend",
+    "payment_id": "pay_49ba0850-adb9-453b-ad04-41b032be708e",
+    "attempt_id": "attempt_408a2372-aabf-4a04-abea-6af214ac38c4",
+    "merchant_id": 1,
+    "order_reference": "ord_2ac9d972-ce49-45ef-a209-3f3ca4eabc54",
+    "requested_amount_minor": 100000,
+    "currency": "EGP",
+    "channel": "web",
+    "payment_method": {
+      "type": "card",
+      "token": "tok_test_pl_4be2a592693c9bca72acc7505e9bbd54",
+      "card_presence": "CNP",
+      "entry_mode": "online"
+    },
+    "terminal_id": null,
+    "ip_address": "192.0.2.10",
+    "idempotency_key": "idem_c339ea45-995f-4975-a3d4-e3a896c26888"
+  },
+  "step": 1,
+  "dispatch_seconds": 0.0,
+  "action": "authorization.requested",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_8fcd5056cf72",
+  "case_run": "case_run_0d17cd37fc9b",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T19:02:54.477Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_20b67287-27a7-4b32-8adb-631196cad721",
+    "event_type": "capture_expected",
+    "event_time": "2026-12-08T19:02:50.865Z",
+    "source": "backend",
+    "capture_id": "cap_6557f5e3-fed2-4702-9730-00979c1d695e",
+    "payment_id": "pay_1becce57-0106-4566-8cc3-ab9773a34c25",
+    "attempt_id": "attempt_505c9e57-2554-469e-b7f6-aea8f280b860",
+    "merchant_id": 1,
+    "order_reference": "ord_b6311769-13bc-4d86-b21c-7e420b4ca15c",
+    "capture_mode": "automatic",
+    "processor": "PROC_A",
+    "authorization_reference": "proc_438704f7-2a18-4b72-9e87-4bdd8442f7d5",
+    "expected_amount_minor": 100000,
+    "currency": "EGP",
+    "expected_capture_at": "2026-12-08T19:03:47.765Z",
+    "follow_up_at": "2026-12-08T19:05:47.765Z"
+  },
+  "step": 3,
+  "dispatch_seconds": 3.1,
+  "action": "capture.expected",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_9bb700d73a47",
+  "case_run": "case_run_f36c922e639f",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T19:02:55.519Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_fc12cade-43ce-4d0b-8a98-e5a1e5b15376",
+    "event_type": "authorization_result",
+    "event_time": "2026-12-08T19:02:55.612Z",
+    "source": "webhook",
+    "payment_id": "pay_49ba0850-adb9-453b-ad04-41b032be708e",
+    "attempt_id": "attempt_408a2372-aabf-4a04-abea-6af214ac38c4",
+    "merchant_id": 1,
+    "order_reference": "ord_2ac9d972-ce49-45ef-a209-3f3ca4eabc54",
+    "processor": "PROC_A",
+    "processor_reference": "proc_c1d60d2d-32c4-4862-a75b-fe57531dd821",
+    "processor_event_time": "2026-12-08T19:02:54.612Z",
+    "status": "authorized",
+    "requested_amount_minor": 100000,
+    "authorized_amount_minor": 100000,
+    "currency": "EGP",
+    "authorization_code": "AUTH255891",
+    "decline": {
+      "provider_code": null,
+      "provider_reason": null,
+      "reason": null
+    },
+    "action": null,
+    "error": null,
+    "processor_status": null
+  },
+  "step": 2,
+  "dispatch_seconds": 3.0,
+  "action": "authorization.response",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_56a22ca06a92",
+  "case_run": "case_run_0d17cd37fc9b",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T19:02:57.627Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_2a08f051-7d5f-4b9c-9201-5f41161a02d3",
+    "event_type": "authorization_requested",
+    "event_time": "2026-12-08T19:02:57.173Z",
+    "source": "backend",
+    "payment_id": "pay_8b0b87e4-dc94-4a97-b8f7-ce5daffa50a0",
+    "attempt_id": "attempt_88ffddf4-f2dc-4cb1-b608-ebbf9bcb501b",
+    "merchant_id": 1,
+    "order_reference": "ord_ffb0f57b-c2ba-44fa-86af-ae9ff6c52e36",
+    "requested_amount_minor": 100000,
+    "currency": "EGP",
+    "channel": "web",
+    "payment_method": {
+      "type": "card",
+      "token": "tok_test_pl_2cbeaf8ee09400cfc9c6d92a7a8e0631",
+      "card_presence": "CNP",
+      "entry_mode": "online"
+    },
+    "terminal_id": null,
+    "ip_address": "192.0.2.10",
+    "idempotency_key": "idem_4e761687-4ad9-48a4-8070-4a38362d7c8f"
+  },
+  "step": 1,
+  "dispatch_seconds": 0.0,
+  "action": "authorization.requested",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_af957a9c5895",
+  "case_run": "case_run_7284f771d50f",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T19:02:59.224Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_1c083ec2-36cf-45cc-a9cf-5eebb9a3d35f",
+    "event_type": "capture_expected",
+    "event_time": "2026-12-08T19:02:55.861Z",
+    "source": "backend",
+    "capture_id": "cap_7a27718c-d46e-435b-88b5-c57eeab12643",
+    "payment_id": "pay_49ba0850-adb9-453b-ad04-41b032be708e",
+    "attempt_id": "attempt_408a2372-aabf-4a04-abea-6af214ac38c4",
+    "merchant_id": 1,
+    "order_reference": "ord_2ac9d972-ce49-45ef-a209-3f3ca4eabc54",
+    "capture_mode": "automatic",
+    "processor": "PROC_A",
+    "authorization_reference": "proc_c1d60d2d-32c4-4862-a75b-fe57531dd821",
+    "expected_amount_minor": 100000,
+    "currency": "EGP",
+    "expected_capture_at": "2026-12-08T19:03:52.761Z",
+    "follow_up_at": "2026-12-08T19:05:52.761Z"
+  },
+  "step": 3,
+  "dispatch_seconds": 3.1,
+  "action": "capture.expected",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_ac77c669e715",
+  "case_run": "case_run_0d17cd37fc9b",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T19:03:00.927Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_f688d80d-d9b7-471e-8ad1-623a3550848f",
+    "event_type": "authorization_result",
+    "event_time": "2026-12-08T19:03:00.627Z",
+    "source": "webhook",
+    "payment_id": "pay_8b0b87e4-dc94-4a97-b8f7-ce5daffa50a0",
+    "attempt_id": "attempt_88ffddf4-f2dc-4cb1-b608-ebbf9bcb501b",
+    "merchant_id": 1,
+    "order_reference": "ord_ffb0f57b-c2ba-44fa-86af-ae9ff6c52e36",
+    "processor": "PROC_A",
+    "processor_reference": "proc_e5abb3c5-b2cb-4775-add8-dc3be4c1c7a5",
+    "processor_event_time": "2026-12-08T19:02:59.627Z",
+    "status": "authorized",
+    "requested_amount_minor": 100000,
+    "authorized_amount_minor": 100000,
+    "currency": "EGP",
+    "authorization_code": "AUTH721625",
+    "decline": {
+      "provider_code": null,
+      "provider_reason": null,
+      "reason": null
+    },
+    "action": null,
+    "error": null,
+    "processor_status": null
+  },
+  "step": 2,
+  "dispatch_seconds": 3.0,
+  "action": "authorization.response",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_5efa93309a08",
+  "case_run": "case_run_7284f771d50f",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T19:03:02.319Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_d10256c7-6a6e-400c-8c32-3fc68bdcd746",
+    "event_type": "authorization_requested",
+    "event_time": "2026-12-08T19:03:02.173Z",
+    "source": "backend",
+    "payment_id": "pay_5e893bb5-a13f-4046-a821-786835975b2f",
+    "attempt_id": "attempt_2040cc36-9eda-4fd3-aa92-0cedeccc2b89",
+    "merchant_id": 1,
+    "order_reference": "ord_0ae8642b-100f-4de2-8bb8-7bc15a8cb834",
+    "requested_amount_minor": 100000,
+    "currency": "EGP",
+    "channel": "web",
+    "payment_method": {
+      "type": "card",
+      "token": "tok_test_pl_9649378cdef918598c73a588feb1fb2a",
+      "card_presence": "CNP",
+      "entry_mode": "online"
+    },
+    "terminal_id": null,
+    "ip_address": "192.0.2.10",
+    "idempotency_key": "idem_b78c4bc7-2c62-49cf-9198-7bc7247a4cfb"
+  },
+  "step": 1,
+  "dispatch_seconds": 0.0,
+  "action": "authorization.requested",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_3c9d909562e2",
+  "case_run": "case_run_528f6634c7ce",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T19:03:04.178Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_66d5f5af-aa03-4d3a-9148-b8c6048355d5",
+    "event_type": "capture_expected",
+    "event_time": "2026-12-08T19:03:00.875Z",
+    "source": "backend",
+    "capture_id": "cap_7ab78994-5acf-4fa0-a366-fce0d53aec82",
+    "payment_id": "pay_8b0b87e4-dc94-4a97-b8f7-ce5daffa50a0",
+    "attempt_id": "attempt_88ffddf4-f2dc-4cb1-b608-ebbf9bcb501b",
+    "merchant_id": 1,
+    "order_reference": "ord_ffb0f57b-c2ba-44fa-86af-ae9ff6c52e36",
+    "capture_mode": "automatic",
+    "processor": "PROC_A",
+    "authorization_reference": "proc_e5abb3c5-b2cb-4775-add8-dc3be4c1c7a5",
+    "expected_amount_minor": 100000,
+    "currency": "EGP",
+    "expected_capture_at": "2026-12-08T19:03:57.775Z",
+    "follow_up_at": "2026-12-08T19:05:57.775Z"
+  },
+  "step": 3,
+  "dispatch_seconds": 3.1,
+  "action": "capture.expected",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_0a7057e78bf0",
+  "case_run": "case_run_7284f771d50f",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T19:03:05.534Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_cef03848-5bdb-4650-9f58-f5c33c7a23d4",
+    "event_type": "authorization_result",
+    "event_time": "2026-12-08T19:03:05.623Z",
+    "source": "webhook",
+    "payment_id": "pay_5e893bb5-a13f-4046-a821-786835975b2f",
+    "attempt_id": "attempt_2040cc36-9eda-4fd3-aa92-0cedeccc2b89",
+    "merchant_id": 1,
+    "order_reference": "ord_0ae8642b-100f-4de2-8bb8-7bc15a8cb834",
+    "processor": "PROC_A",
+    "processor_reference": "proc_140401e2-498e-4adb-a01d-4c8c8648d92e",
+    "processor_event_time": "2026-12-08T19:03:04.623Z",
+    "status": "authorized",
+    "requested_amount_minor": 100000,
+    "authorized_amount_minor": 100000,
+    "currency": "EGP",
+    "authorization_code": "AUTH174068",
+    "decline": {
+      "provider_code": null,
+      "provider_reason": null,
+      "reason": null
+    },
+    "action": null,
+    "error": null,
+    "processor_status": null
+  },
+  "step": 2,
+  "dispatch_seconds": 3.0,
+  "action": "authorization.response",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_7f87add5f43d",
+  "case_run": "case_run_528f6634c7ce",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T19:03:07.303Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_d88ff119-2a05-4a01-a3bc-eb45c065c6b1",
+    "event_type": "authorization_requested",
+    "event_time": "2026-12-08T19:03:07.188Z",
+    "source": "backend",
+    "payment_id": "pay_88b97e07-3098-4680-9bf8-7611f0d08475",
+    "attempt_id": "attempt_8e9cb48f-08e8-401b-a613-b37104abbfac",
+    "merchant_id": 1,
+    "order_reference": "ord_299b04d5-b4a4-4f2f-a90f-2a22a1a51ae3",
+    "requested_amount_minor": 100000,
+    "currency": "EGP",
+    "channel": "web",
+    "payment_method": {
+      "type": "card",
+      "token": "tok_test_pl_60f087dd80238fc339327abb4fa9d439",
+      "card_presence": "CNP",
+      "entry_mode": "online"
+    },
+    "terminal_id": null,
+    "ip_address": "192.0.2.10",
+    "idempotency_key": "idem_9478b859-1f1c-4080-a556-2b884a5ed795"
+  },
+  "step": 1,
+  "dispatch_seconds": 0.0,
+  "action": "authorization.requested",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_856b10fafe5e",
+  "case_run": "case_run_ad3d4888be24",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T19:03:09.213Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_30ab42b1-16d8-49e1-af64-847a17c20ea8",
+    "event_type": "capture_expected",
+    "event_time": "2026-12-08T19:03:05.871Z",
+    "source": "backend",
+    "capture_id": "cap_a39c6672-296d-403a-8858-5b4eb0c02702",
+    "payment_id": "pay_5e893bb5-a13f-4046-a821-786835975b2f",
+    "attempt_id": "attempt_2040cc36-9eda-4fd3-aa92-0cedeccc2b89",
+    "merchant_id": 1,
+    "order_reference": "ord_0ae8642b-100f-4de2-8bb8-7bc15a8cb834",
+    "capture_mode": "automatic",
+    "processor": "PROC_A",
+    "authorization_reference": "proc_140401e2-498e-4adb-a01d-4c8c8648d92e",
+    "expected_amount_minor": 100000,
+    "currency": "EGP",
+    "expected_capture_at": "2026-12-08T19:04:02.771Z",
+    "follow_up_at": "2026-12-08T19:06:02.771Z"
+  },
+  "step": 3,
+  "dispatch_seconds": 3.1,
+  "action": "capture.expected",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_5f9e53aea9f7",
+  "case_run": "case_run_528f6634c7ce",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T19:03:10.506Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_aa7379c1-061c-4782-bdbb-6993f75aac78",
+    "event_type": "authorization_result",
+    "event_time": "2026-12-08T19:03:10.636Z",
+    "source": "webhook",
+    "payment_id": "pay_88b97e07-3098-4680-9bf8-7611f0d08475",
+    "attempt_id": "attempt_8e9cb48f-08e8-401b-a613-b37104abbfac",
+    "merchant_id": 1,
+    "order_reference": "ord_299b04d5-b4a4-4f2f-a90f-2a22a1a51ae3",
+    "processor": "PROC_A",
+    "processor_reference": "proc_5f9bbb95-8b06-4bb0-b4e4-9458f4a7d68d",
+    "processor_event_time": "2026-12-08T19:03:09.636Z",
+    "status": "authorized",
+    "requested_amount_minor": 100000,
+    "authorized_amount_minor": 100000,
+    "currency": "EGP",
+    "authorization_code": "AUTH137363",
+    "decline": {
+      "provider_code": null,
+      "provider_reason": null,
+      "reason": null
+    },
+    "action": null,
+    "error": null,
+    "processor_status": null
+  },
+  "step": 2,
+  "dispatch_seconds": 3.0,
+  "action": "authorization.response",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_a6a268accae3",
+  "case_run": "case_run_ad3d4888be24",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T19:03:12.367Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_9a8646cd-d3b7-4438-8da3-9a23550ee4ff",
+    "event_type": "authorization_requested",
+    "event_time": "2026-12-08T19:03:12.191Z",
+    "source": "backend",
+    "payment_id": "pay_ff6dd2f1-de1f-4060-a692-d0f2f20e9bd3",
+    "attempt_id": "attempt_df0ae23b-75d1-45a8-af74-56ce70db7960",
+    "merchant_id": 1,
+    "order_reference": "ord_3e4a8044-7bdf-4469-8575-bcc3a7fb1b62",
+    "requested_amount_minor": 100000,
+    "currency": "EGP",
+    "channel": "web",
+    "payment_method": {
+      "type": "card",
+      "token": "tok_test_pl_690c2b52ea80982efeed0273b0df3da8",
+      "card_presence": "CNP",
+      "entry_mode": "online"
+    },
+    "terminal_id": null,
+    "ip_address": "192.0.2.10",
+    "idempotency_key": "idem_0efdcb05-2d10-4935-8965-a0483c546ae3"
+  },
+  "step": 1,
+  "dispatch_seconds": 0.0,
+  "action": "authorization.requested",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_111b28852705",
+  "case_run": "case_run_10f6d9d9693f",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T19:03:14.293Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_68008462-30ed-46f8-b68f-7aaf23817774",
+    "event_type": "capture_result",
+    "event_time": "2026-12-08T19:03:05.946Z",
+    "source": "webhook",
+    "capture_id": "cap_613684d6-ba73-42b5-afe7-dcac6b9d5f0c",
+    "payment_id": "pay_738e50d2-cc80-4783-9625-21ee615e6df2",
+    "attempt_id": "attempt_58cee76e-fdae-4056-9286-0614213ad7a1",
+    "merchant_id": 1,
+    "order_reference": "ord_fe8a2e58-1001-4110-a220-060b8971bfee",
+    "capture_mode": "automatic",
+    "processor": "PROC_A",
+    "authorization_reference": "proc_7e53eaee-675a-49ac-95d4-e84bb5aa963e",
+    "processor_capture_reference": "cap_223910c2-24cc-43df-a8a4-059eeedfe0db",
+    "processor_event_time": "2026-12-08T19:03:03.946Z",
+    "status": "succeeded",
+    "captured_amount_minor": 100000,
+    "currency": "EGP",
+    "failure": null,
+    "retry": null,
+    "follow_up_at": null
+  },
+  "step": 4,
+  "dispatch_seconds": 63.1,
+  "action": "capture.response",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_7cd512b90500",
+  "case_run": "case_run_cc9364956ff8",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T19:03:14.445Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_c0ccccc7-69a4-4828-8309-37f300afbf4b",
+    "event_type": "order_fulfillment_updated",
+    "event_time": "2026-12-08T19:03:14.445Z",
+    "source": "merchant_update",
+    "merchant_id": 1,
+    "payment_id": "pay_738e50d2-cc80-4783-9625-21ee615e6df2",
+    "order_reference": "ord_fe8a2e58-1001-4110-a220-060b8971bfee",
+    "fulfillment_status": "delivered",
+    "fulfillment_version": 2,
+    "fulfillment_occurred_at": "2026-12-08T19:03:09.445Z"
+  },
+  "step": 5,
+  "dispatch_seconds": 63.1,
+  "action": "order.fulfillment",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_3e324a05369d",
+  "case_run": "case_run_cc9364956ff8",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T19:03:14.569Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_1bbb6a4f-e28c-4045-a859-73b6f64d9164",
+    "event_type": "capture_expected",
+    "event_time": "2026-12-08T19:03:10.886Z",
+    "source": "backend",
+    "capture_id": "cap_dd880ea1-df7b-4a64-8c02-0542d1b396cb",
+    "payment_id": "pay_88b97e07-3098-4680-9bf8-7611f0d08475",
+    "attempt_id": "attempt_8e9cb48f-08e8-401b-a613-b37104abbfac",
+    "merchant_id": 1,
+    "order_reference": "ord_299b04d5-b4a4-4f2f-a90f-2a22a1a51ae3",
+    "capture_mode": "automatic",
+    "processor": "PROC_A",
+    "authorization_reference": "proc_5f9bbb95-8b06-4bb0-b4e4-9458f4a7d68d",
+    "expected_amount_minor": 100000,
+    "currency": "EGP",
+    "expected_capture_at": "2026-12-08T19:04:07.786Z",
+    "follow_up_at": "2026-12-08T19:06:07.786Z"
+  },
+  "step": 3,
+  "dispatch_seconds": 3.1,
+  "action": "capture.expected",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_33f5e85b55b2",
+  "case_run": "case_run_ad3d4888be24",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T19:03:15.606Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_14592c1b-9f09-453f-bde8-82caf0ecb08c",
+    "event_type": "authorization_result",
+    "event_time": "2026-12-08T19:03:15.642Z",
+    "source": "webhook",
+    "payment_id": "pay_ff6dd2f1-de1f-4060-a692-d0f2f20e9bd3",
+    "attempt_id": "attempt_df0ae23b-75d1-45a8-af74-56ce70db7960",
+    "merchant_id": 1,
+    "order_reference": "ord_3e4a8044-7bdf-4469-8575-bcc3a7fb1b62",
+    "processor": "PROC_A",
+    "processor_reference": "proc_d4acc74b-dcb0-49de-8fae-763dcd03e5d4",
+    "processor_event_time": "2026-12-08T19:03:14.642Z",
+    "status": "authorized",
+    "requested_amount_minor": 100000,
+    "authorized_amount_minor": 100000,
+    "currency": "EGP",
+    "authorization_code": "AUTH424895",
+    "decline": {
+      "provider_code": null,
+      "provider_reason": null,
+      "reason": null
+    },
+    "action": null,
+    "error": null,
+    "processor_status": null
+  },
+  "step": 2,
+  "dispatch_seconds": 3.0,
+  "action": "authorization.response",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_265cc6882783",
+  "case_run": "case_run_10f6d9d9693f",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T19:03:17.414Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_977ef390-9542-48d2-a5a7-f89665a0f3f1",
+    "event_type": "capture_result",
+    "event_time": "2026-12-08T19:03:10.956Z",
+    "source": "webhook",
+    "capture_id": "cap_8d15f405-a0a6-4829-8b1d-a4feeba00e69",
+    "payment_id": "pay_9a4cd656-71e5-499d-a55f-05158481538e",
+    "attempt_id": "attempt_89f781e9-9b64-4762-ad54-f46fc58a9b00",
+    "merchant_id": 1,
+    "order_reference": "ord_a7eee171-1f72-499a-83f9-b2b457e1e9e2",
+    "capture_mode": "automatic",
+    "processor": "PROC_A",
+    "authorization_reference": "proc_e3f5bc57-31bd-4a20-b079-9919502f5461",
+    "processor_capture_reference": "cap_7e942b70-4276-4857-b048-b2f9c533ad40",
+    "processor_event_time": "2026-12-08T19:03:08.956Z",
+    "status": "succeeded",
+    "captured_amount_minor": 100000,
+    "currency": "EGP",
+    "failure": null,
+    "retry": null,
+    "follow_up_at": null
+  },
+  "step": 4,
+  "dispatch_seconds": 63.1,
+  "action": "capture.response",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_524c7c4860a3",
+  "case_run": "case_run_371874e98fe4",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T19:03:18.663Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_b93d0820-1c0d-48d8-99ec-5e1fa4427d6a",
+    "event_type": "order_fulfillment_updated",
+    "event_time": "2026-12-08T19:03:18.663Z",
+    "source": "merchant_update",
+    "merchant_id": 1,
+    "payment_id": "pay_9a4cd656-71e5-499d-a55f-05158481538e",
+    "order_reference": "ord_a7eee171-1f72-499a-83f9-b2b457e1e9e2",
+    "fulfillment_status": "delivered",
+    "fulfillment_version": 2,
+    "fulfillment_occurred_at": "2026-12-08T19:03:13.663Z"
+  },
+  "step": 5,
+  "dispatch_seconds": 63.1,
+  "action": "order.fulfillment",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_2bff8dcde9c4",
+  "case_run": "case_run_371874e98fe4",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T19:03:18.788Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_5ca9ad81-edf7-46b6-a7c1-45cba089d9f9",
+    "event_type": "authorization_requested",
+    "event_time": "2026-12-08T19:03:17.192Z",
+    "source": "backend",
+    "payment_id": "pay_f92543d1-a27c-4ca0-8fca-5c3d18c5f023",
+    "attempt_id": "attempt_07eb4aa3-05b5-4e8d-bbdd-ea8a022c14cd",
+    "merchant_id": 1,
+    "order_reference": "ord_6aeff1d0-89e7-4211-9f5a-d478a4d78e7d",
+    "requested_amount_minor": 100000,
+    "currency": "EGP",
+    "channel": "web",
+    "payment_method": {
+      "type": "card",
+      "token": "tok_test_pl_6cb5c0dbb2d077fdac6b522c8a91d773",
+      "card_presence": "CNP",
+      "entry_mode": "online"
+    },
+    "terminal_id": null,
+    "ip_address": "192.0.2.10",
+    "idempotency_key": "idem_54453e1d-6191-4b0f-bb9c-528b0d693578"
+  },
+  "step": 1,
+  "dispatch_seconds": 0.0,
+  "action": "authorization.requested",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_79f722e5d702",
+  "case_run": "case_run_fffbfbdeed1a",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T19:03:19.276Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_92cad4f2-15d2-4467-bbb5-163e3a8f5711",
+    "event_type": "capture_expected",
+    "event_time": "2026-12-08T19:03:15.890Z",
+    "source": "backend",
+    "capture_id": "cap_e04726a5-e916-4c35-9bd4-5abc12046111",
+    "payment_id": "pay_ff6dd2f1-de1f-4060-a692-d0f2f20e9bd3",
+    "attempt_id": "attempt_df0ae23b-75d1-45a8-af74-56ce70db7960",
+    "merchant_id": 1,
+    "order_reference": "ord_3e4a8044-7bdf-4469-8575-bcc3a7fb1b62",
+    "capture_mode": "automatic",
+    "processor": "PROC_A",
+    "authorization_reference": "proc_d4acc74b-dcb0-49de-8fae-763dcd03e5d4",
+    "expected_amount_minor": 100000,
+    "currency": "EGP",
+    "expected_capture_at": "2026-12-08T19:04:12.790Z",
+    "follow_up_at": "2026-12-08T19:06:12.790Z"
+  },
+  "step": 3,
+  "dispatch_seconds": 3.1,
+  "action": "capture.expected",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_94da94a8d9f8",
+  "case_run": "case_run_10f6d9d9693f",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T19:03:20.652Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_28fee42c-3963-4bf7-afc7-17a8eef67017",
+    "event_type": "authorization_result",
+    "event_time": "2026-12-08T19:03:20.657Z",
+    "source": "webhook",
+    "payment_id": "pay_f92543d1-a27c-4ca0-8fca-5c3d18c5f023",
+    "attempt_id": "attempt_07eb4aa3-05b5-4e8d-bbdd-ea8a022c14cd",
+    "merchant_id": 1,
+    "order_reference": "ord_6aeff1d0-89e7-4211-9f5a-d478a4d78e7d",
+    "processor": "PROC_A",
+    "processor_reference": "proc_5caaa277-564a-4285-a94f-7eac8ed6eddb",
+    "processor_event_time": "2026-12-08T19:03:19.657Z",
+    "status": "authorized",
+    "requested_amount_minor": 100000,
+    "authorized_amount_minor": 100000,
+    "currency": "EGP",
+    "authorization_code": "AUTH190646",
+    "decline": {
+      "provider_code": null,
+      "provider_reason": null,
+      "reason": null
+    },
+    "action": null,
+    "error": null,
+    "processor_status": null
+  },
+  "step": 2,
+  "dispatch_seconds": 3.0,
+  "action": "authorization.response",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_2a250feaf49a",
+  "case_run": "case_run_fffbfbdeed1a",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T19:03:22.400Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_8ea675a3-8273-41f9-b2be-28ccc89cc6fc",
+    "event_type": "capture_result",
+    "event_time": "2026-12-08T19:03:15.999Z",
+    "source": "webhook",
+    "capture_id": "cap_990f16ad-0205-4240-8ce7-aaf64c6d0846",
+    "payment_id": "pay_ab36a283-d1f5-40a6-8d3a-2773c82e6e2b",
+    "attempt_id": "attempt_82c5ff08-89b7-46b2-b970-bac829de0fd6",
+    "merchant_id": 1,
+    "order_reference": "ord_0c79f830-09da-42db-9d41-b263edac0df5",
+    "capture_mode": "automatic",
+    "processor": "PROC_A",
+    "authorization_reference": "proc_0f800726-c043-4ae1-8d0a-99b58fa0ff44",
+    "processor_capture_reference": "cap_0440bad7-e3d1-4314-82e4-ac0a12a55c5a",
+    "processor_event_time": "2026-12-08T19:03:13.999Z",
+    "status": "succeeded",
+    "captured_amount_minor": 100000,
+    "currency": "EGP",
+    "failure": null,
+    "retry": null,
+    "follow_up_at": null
+  },
+  "step": 4,
+  "dispatch_seconds": 63.1,
+  "action": "capture.response",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_aa1653ac740b",
+  "case_run": "case_run_27cb7853b28a",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T19:03:23.714Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_78fafa1e-0007-4ef7-b11f-9b88d3cdf54c",
+    "event_type": "order_fulfillment_updated",
+    "event_time": "2026-12-08T19:03:23.714Z",
+    "source": "merchant_update",
+    "merchant_id": 1,
+    "payment_id": "pay_ab36a283-d1f5-40a6-8d3a-2773c82e6e2b",
+    "order_reference": "ord_0c79f830-09da-42db-9d41-b263edac0df5",
+    "fulfillment_status": "delivered",
+    "fulfillment_version": 2,
+    "fulfillment_occurred_at": "2026-12-08T19:03:18.714Z"
+  },
+  "step": 5,
+  "dispatch_seconds": 63.1,
+  "action": "order.fulfillment",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_0bfe23a276d6",
+  "case_run": "case_run_27cb7853b28a",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T19:03:23.885Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_2f490097-e2fe-4036-81b8-d71804ce9e2f",
+    "event_type": "authorization_requested",
+    "event_time": "2026-12-08T19:03:22.206Z",
+    "source": "backend",
+    "payment_id": "pay_fe4d9527-0012-40ca-a797-3b0c061120f2",
+    "attempt_id": "attempt_89219eb4-7453-484d-bb15-a95e6e06b923",
+    "merchant_id": 1,
+    "order_reference": "ord_a0aaeca9-0cb2-479d-a3a5-4c1d63b7197b",
+    "requested_amount_minor": 100000,
+    "currency": "EGP",
+    "channel": "web",
+    "payment_method": {
+      "type": "card",
+      "token": "tok_test_pl_d5691e14886c1eeb86c8291a347fda3c",
+      "card_presence": "CNP",
+      "entry_mode": "online"
+    },
+    "terminal_id": null,
+    "ip_address": "192.0.2.10",
+    "idempotency_key": "idem_7ccf564f-c0f8-4b3d-bad2-a6381256d992"
+  },
+  "step": 1,
+  "dispatch_seconds": 0.0,
+  "action": "authorization.requested",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_6d95e8cf0b72",
+  "case_run": "case_run_4812433467db",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T19:03:24.279Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_8750e525-0aa9-4cc9-a09d-bfce8500f016",
+    "event_type": "capture_expected",
+    "event_time": "2026-12-08T19:03:20.906Z",
+    "source": "backend",
+    "capture_id": "cap_f029c69f-d888-48aa-ae31-c4dff68b0af4",
+    "payment_id": "pay_f92543d1-a27c-4ca0-8fca-5c3d18c5f023",
+    "attempt_id": "attempt_07eb4aa3-05b5-4e8d-bbdd-ea8a022c14cd",
+    "merchant_id": 1,
+    "order_reference": "ord_6aeff1d0-89e7-4211-9f5a-d478a4d78e7d",
+    "capture_mode": "automatic",
+    "processor": "PROC_A",
+    "authorization_reference": "proc_5caaa277-564a-4285-a94f-7eac8ed6eddb",
+    "expected_amount_minor": 100000,
+    "currency": "EGP",
+    "expected_capture_at": "2026-12-08T19:04:17.806Z",
+    "follow_up_at": "2026-12-08T19:06:17.806Z"
+  },
+  "step": 3,
+  "dispatch_seconds": 3.1,
+  "action": "capture.expected",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_f11662da8793",
+  "case_run": "case_run_fffbfbdeed1a",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T19:03:25.592Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_2948602f-f7b3-4b3f-86ba-56dd472e1a02",
+    "event_type": "authorization_result",
+    "event_time": "2026-12-08T19:03:25.660Z",
+    "source": "webhook",
+    "payment_id": "pay_fe4d9527-0012-40ca-a797-3b0c061120f2",
+    "attempt_id": "attempt_89219eb4-7453-484d-bb15-a95e6e06b923",
+    "merchant_id": 1,
+    "order_reference": "ord_a0aaeca9-0cb2-479d-a3a5-4c1d63b7197b",
+    "processor": "PROC_A",
+    "processor_reference": "proc_06df06c0-3d66-4efd-8b9c-145782f9f18a",
+    "processor_event_time": "2026-12-08T19:03:24.660Z",
+    "status": "authorized",
+    "requested_amount_minor": 100000,
+    "authorized_amount_minor": 100000,
+    "currency": "EGP",
+    "authorization_code": "AUTH275528",
+    "decline": {
+      "provider_code": null,
+      "provider_reason": null,
+      "reason": null
+    },
+    "action": null,
+    "error": null,
+    "processor_status": null
+  },
+  "step": 2,
+  "dispatch_seconds": 3.0,
+  "action": "authorization.response",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_04ea9492d5aa",
+  "case_run": "case_run_4812433467db",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T19:03:27.373Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_b72a66b1-cb09-487e-9e3a-57bc8b11e44c",
+    "event_type": "capture_result",
+    "event_time": "2026-12-08T19:03:20.969Z",
+    "source": "webhook",
+    "capture_id": "cap_fc63f9ba-de72-44d7-8bf4-bdb585649d30",
+    "payment_id": "pay_0f7b4e16-c6e3-4d73-a535-5dfb95094cf8",
+    "attempt_id": "attempt_80169013-1d64-4446-b1ab-0f8ddf44020b",
+    "merchant_id": 1,
+    "order_reference": "ord_4cedc419-2176-4a37-bdf9-f903b96d03c4",
+    "capture_mode": "automatic",
+    "processor": "PROC_A",
+    "authorization_reference": "proc_130edba7-7ebd-479e-84f7-e4b8538c96bb",
+    "processor_capture_reference": "cap_99d7f8d5-ada7-4c2d-9e3c-8d0bb9f83801",
+    "processor_event_time": "2026-12-08T19:03:18.969Z",
+    "status": "succeeded",
+    "captured_amount_minor": 100000,
+    "currency": "EGP",
+    "failure": null,
+    "retry": null,
+    "follow_up_at": null
+  },
+  "step": 4,
+  "dispatch_seconds": 63.1,
+  "action": "capture.response",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_92e1cadb7859",
+  "case_run": "case_run_92dea03f9891",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T19:03:28.747Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_a1819235-72ff-4912-abb8-a0b7165023e8",
+    "event_type": "order_fulfillment_updated",
+    "event_time": "2026-12-08T19:03:28.747Z",
+    "source": "merchant_update",
+    "merchant_id": 1,
+    "payment_id": "pay_0f7b4e16-c6e3-4d73-a535-5dfb95094cf8",
+    "order_reference": "ord_4cedc419-2176-4a37-bdf9-f903b96d03c4",
+    "fulfillment_status": "delivered",
+    "fulfillment_version": 2,
+    "fulfillment_occurred_at": "2026-12-08T19:03:23.747Z"
+  },
+  "step": 5,
+  "dispatch_seconds": 63.1,
+  "action": "order.fulfillment",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_5a68933aef6d",
+  "case_run": "case_run_92dea03f9891",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T19:03:28.856Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_46a67e82-4ede-45d2-b070-6ee7f12f2270",
+    "event_type": "authorization_requested",
+    "event_time": "2026-12-08T19:03:27.205Z",
+    "source": "backend",
+    "payment_id": "pay_3c534fb7-ee6d-432d-9b69-867d11595118",
+    "attempt_id": "attempt_4e776f86-72e2-4d29-a3d3-d94ebdb97c51",
+    "merchant_id": 1,
+    "order_reference": "ord_01c5ee97-31da-44a9-b829-702fbba0a59e",
+    "requested_amount_minor": 100000,
+    "currency": "EGP",
+    "channel": "web",
+    "payment_method": {
+      "type": "card",
+      "token": "tok_test_pl_60f087dd80238fc339327abb4fa9d439",
+      "card_presence": "CNP",
+      "entry_mode": "online"
+    },
+    "terminal_id": null,
+    "ip_address": "192.0.2.10",
+    "idempotency_key": "idem_bca72cfe-803e-4bc3-bbbc-6a06483b230f"
+  },
+  "step": 1,
+  "dispatch_seconds": 0.0,
+  "action": "authorization.requested",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_869235827d83",
+  "case_run": "case_run_40f641a5a32f",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T19:03:29.218Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_dd728ea8-f238-4d38-8cb3-7d25e94b3d59",
+    "event_type": "capture_expected",
+    "event_time": "2026-12-08T19:03:25.909Z",
+    "source": "backend",
+    "capture_id": "cap_140c51e2-34e5-427b-9e82-85ecee962134",
+    "payment_id": "pay_fe4d9527-0012-40ca-a797-3b0c061120f2",
+    "attempt_id": "attempt_89219eb4-7453-484d-bb15-a95e6e06b923",
+    "merchant_id": 1,
+    "order_reference": "ord_a0aaeca9-0cb2-479d-a3a5-4c1d63b7197b",
+    "capture_mode": "automatic",
+    "processor": "PROC_A",
+    "authorization_reference": "proc_06df06c0-3d66-4efd-8b9c-145782f9f18a",
+    "expected_amount_minor": 100000,
+    "currency": "EGP",
+    "expected_capture_at": "2026-12-08T19:04:22.809Z",
+    "follow_up_at": "2026-12-08T19:06:22.809Z"
+  },
+  "step": 3,
+  "dispatch_seconds": 3.1,
+  "action": "capture.expected",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_389050920716",
+  "case_run": "case_run_4812433467db",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T19:03:30.581Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_6b9218f8-f8a8-4fdd-b7bd-61d7258b7687",
+    "event_type": "authorization_result",
+    "event_time": "2026-12-08T19:03:30.654Z",
+    "source": "webhook",
+    "payment_id": "pay_3c534fb7-ee6d-432d-9b69-867d11595118",
+    "attempt_id": "attempt_4e776f86-72e2-4d29-a3d3-d94ebdb97c51",
+    "merchant_id": 1,
+    "order_reference": "ord_01c5ee97-31da-44a9-b829-702fbba0a59e",
+    "processor": "PROC_A",
+    "processor_reference": "proc_6a158f77-0423-4c05-9b3c-1a22f43c162c",
+    "processor_event_time": "2026-12-08T19:03:29.654Z",
+    "status": "authorized",
+    "requested_amount_minor": 100000,
+    "authorized_amount_minor": 100000,
+    "currency": "EGP",
+    "authorization_code": "AUTH133883",
+    "decline": {
+      "provider_code": null,
+      "provider_reason": null,
+      "reason": null
+    },
+    "action": null,
+    "error": null,
+    "processor_status": null
+  },
+  "step": 2,
+  "dispatch_seconds": 3.0,
+  "action": "authorization.response",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_a18a4e631f47",
+  "case_run": "case_run_40f641a5a32f",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T19:03:32.311Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_fdde62e4-7c68-43f1-a919-8e53fb86578c",
+    "event_type": "capture_result",
+    "event_time": "2026-12-08T19:03:25.986Z",
+    "source": "webhook",
+    "capture_id": "cap_0f2821d7-4ee2-4706-bf67-a8a8b584db8a",
+    "payment_id": "pay_7c5df419-22f3-41c8-9b4c-390512b41646",
+    "attempt_id": "attempt_de9c2e47-2e7c-4fef-a1d4-81621bf3af45",
+    "merchant_id": 1,
+    "order_reference": "ord_05d7c458-2d01-4f2a-ad03-2345fbe45c21",
+    "capture_mode": "automatic",
+    "processor": "PROC_A",
+    "authorization_reference": "proc_048d1855-21ff-433a-8937-3c1c2c76e367",
+    "processor_capture_reference": "cap_315af47c-b47b-4a7c-8635-9a5972306da2",
+    "processor_event_time": "2026-12-08T19:03:23.986Z",
+    "status": "succeeded",
+    "captured_amount_minor": 100000,
+    "currency": "EGP",
+    "failure": null,
+    "retry": null,
+    "follow_up_at": null
+  },
+  "step": 4,
+  "dispatch_seconds": 63.1,
+  "action": "capture.response",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_e20200b680ca",
+  "case_run": "case_run_c26ad58de263",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T19:03:33.630Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_17f158ac-8b80-4ea9-bcf1-9a77d4bc2133",
+    "event_type": "order_fulfillment_updated",
+    "event_time": "2026-12-08T19:03:33.630Z",
+    "source": "merchant_update",
+    "merchant_id": 1,
+    "payment_id": "pay_7c5df419-22f3-41c8-9b4c-390512b41646",
+    "order_reference": "ord_05d7c458-2d01-4f2a-ad03-2345fbe45c21",
+    "fulfillment_status": "delivered",
+    "fulfillment_version": 2,
+    "fulfillment_occurred_at": "2026-12-08T19:03:28.630Z"
+  },
+  "step": 5,
+  "dispatch_seconds": 63.1,
+  "action": "order.fulfillment",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_68982730c235",
+  "case_run": "case_run_c26ad58de263",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T19:03:33.733Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_42b8a287-d571-4289-9d3c-0afbbd7241fc",
+    "event_type": "capture_expected",
+    "event_time": "2026-12-08T19:03:30.902Z",
+    "source": "backend",
+    "capture_id": "cap_f41dd7b7-3783-40c2-9115-e1501e6113cc",
+    "payment_id": "pay_3c534fb7-ee6d-432d-9b69-867d11595118",
+    "attempt_id": "attempt_4e776f86-72e2-4d29-a3d3-d94ebdb97c51",
+    "merchant_id": 1,
+    "order_reference": "ord_01c5ee97-31da-44a9-b829-702fbba0a59e",
+    "capture_mode": "automatic",
+    "processor": "PROC_A",
+    "authorization_reference": "proc_6a158f77-0423-4c05-9b3c-1a22f43c162c",
+    "expected_amount_minor": 100000,
+    "currency": "EGP",
+    "expected_capture_at": "2026-12-08T19:04:27.802Z",
+    "follow_up_at": "2026-12-08T19:06:27.802Z"
+  },
+  "step": 3,
+  "dispatch_seconds": 3.1,
+  "action": "capture.expected",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_ff2a3825fe23",
+  "case_run": "case_run_40f641a5a32f",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T19:03:35.536Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_af8f9657-b8da-4f5b-b858-3a0ee9692824",
+    "event_type": "capture_result",
+    "event_time": "2026-12-08T19:03:31.078Z",
+    "source": "webhook",
+    "capture_id": "cap_8b796e0a-7341-4592-b1d8-bab2927f8125",
+    "payment_id": "pay_785369de-c4d1-4482-b171-6fd02a4f7de6",
+    "attempt_id": "attempt_cabf5ef6-a5d0-41a5-be7d-1eeeea797f12",
+    "merchant_id": 1,
+    "order_reference": "ord_44c9a92b-db10-43a1-b1b4-0ad61d07a8ee",
+    "capture_mode": "automatic",
+    "processor": "PROC_A",
+    "authorization_reference": "proc_0809644d-89d1-4dd9-8d44-ec8c3625cc95",
+    "processor_capture_reference": "cap_fd5f9b13-face-4b95-813c-62251ae4fbaf",
+    "processor_event_time": "2026-12-08T19:03:29.078Z",
+    "status": "succeeded",
+    "captured_amount_minor": 100000,
+    "currency": "EGP",
+    "failure": null,
+    "retry": null,
+    "follow_up_at": null
+  },
+  "step": 4,
+  "dispatch_seconds": 63.1,
+  "action": "capture.response",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_ba0564ec0b02",
+  "case_run": "case_run_2c4affcb9327",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T19:03:38.720Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_8dda899c-ca41-4ade-ad71-e1038b7f1b89",
+    "event_type": "order_fulfillment_updated",
+    "event_time": "2026-12-08T19:03:38.720Z",
+    "source": "merchant_update",
+    "merchant_id": 1,
+    "payment_id": "pay_785369de-c4d1-4482-b171-6fd02a4f7de6",
+    "order_reference": "ord_44c9a92b-db10-43a1-b1b4-0ad61d07a8ee",
+    "fulfillment_status": "delivered",
+    "fulfillment_version": 2,
+    "fulfillment_occurred_at": "2026-12-08T19:03:33.720Z"
+  },
+  "step": 5,
+  "dispatch_seconds": 63.1,
+  "action": "order.fulfillment",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_9eff645cb90b",
+  "case_run": "case_run_2c4affcb9327",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T19:03:38.813Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_3df989ff-12c3-4eac-a66f-e535cafcf407",
+    "event_type": "capture_result",
+    "event_time": "2026-12-08T19:03:36.041Z",
+    "source": "webhook",
+    "capture_id": "cap_50461bb3-eaaa-4dc2-b61d-995ecc782b7d",
+    "payment_id": "pay_03ab8aaf-26f9-4c4a-b089-7a59582bfb32",
+    "attempt_id": "attempt_c253b532-9004-48c1-a5b7-466d89739234",
+    "merchant_id": 1,
+    "order_reference": "ord_eb10e041-5101-4f3a-ad16-7b72cec8fe07",
+    "capture_mode": "automatic",
+    "processor": "PROC_A",
+    "authorization_reference": "proc_db71faab-f6e9-4ce8-a444-5d09158c4f98",
+    "processor_capture_reference": "cap_c2e83707-bf71-4a5e-bcdd-4793bf138773",
+    "processor_event_time": "2026-12-08T19:03:34.041Z",
+    "status": "succeeded",
+    "captured_amount_minor": 100000,
+    "currency": "EGP",
+    "failure": null,
+    "retry": null,
+    "follow_up_at": null
+  },
+  "step": 4,
+  "dispatch_seconds": 63.1,
+  "action": "capture.response",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_c3c622400882",
+  "case_run": "case_run_7c537e0f775a",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T19:03:43.750Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_e48675e1-ad0b-41e7-8537-25d4b6da405f",
+    "event_type": "order_fulfillment_updated",
+    "event_time": "2026-12-08T19:03:43.750Z",
+    "source": "merchant_update",
+    "merchant_id": 1,
+    "payment_id": "pay_03ab8aaf-26f9-4c4a-b089-7a59582bfb32",
+    "order_reference": "ord_eb10e041-5101-4f3a-ad16-7b72cec8fe07",
+    "fulfillment_status": "delivered",
+    "fulfillment_version": 2,
+    "fulfillment_occurred_at": "2026-12-08T19:03:38.750Z"
+  },
+  "step": 5,
+  "dispatch_seconds": 63.1,
+  "action": "order.fulfillment",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_08f2b24d6143",
+  "case_run": "case_run_7c537e0f775a",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T19:03:43.860Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_e9bb6fa1-0db1-4577-9f76-d3bf0a83c627",
+    "event_type": "capture_result",
+    "event_time": "2026-12-08T19:03:40.988Z",
+    "source": "webhook",
+    "capture_id": "cap_50017c82-c862-4e20-9b40-c9d927257a0b",
+    "payment_id": "pay_a34072ab-b5de-41ac-a273-85c878548908",
+    "attempt_id": "attempt_760af17c-0380-4e54-9273-499f5a0c33ba",
+    "merchant_id": 1,
+    "order_reference": "ord_724a2559-d140-4993-9a80-1fb65df2c95a",
+    "capture_mode": "automatic",
+    "processor": "PROC_A",
+    "authorization_reference": "proc_4d41788e-7056-44d2-82ed-1078eb7a14d0",
+    "processor_capture_reference": "cap_a2a876b4-5d4a-4a1d-ba12-767b0ad7a48c",
+    "processor_event_time": "2026-12-08T19:03:38.988Z",
+    "status": "succeeded",
+    "captured_amount_minor": 100000,
+    "currency": "EGP",
+    "failure": null,
+    "retry": null,
+    "follow_up_at": null
+  },
+  "step": 4,
+  "dispatch_seconds": 63.1,
+  "action": "capture.response",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_3a3ff56ce806",
+  "case_run": "case_run_780ce5b5b7c6",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T19:03:48.752Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_113afcd6-dff7-4c4e-8740-5b633bae5cb5",
+    "event_type": "order_fulfillment_updated",
+    "event_time": "2026-12-08T19:03:48.752Z",
+    "source": "merchant_update",
+    "merchant_id": 1,
+    "payment_id": "pay_a34072ab-b5de-41ac-a273-85c878548908",
+    "order_reference": "ord_724a2559-d140-4993-9a80-1fb65df2c95a",
+    "fulfillment_status": "delivered",
+    "fulfillment_version": 2,
+    "fulfillment_occurred_at": "2026-12-08T19:03:43.752Z"
+  },
+  "step": 5,
+  "dispatch_seconds": 63.1,
+  "action": "order.fulfillment",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_49eb217b4942",
+  "case_run": "case_run_780ce5b5b7c6",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T19:03:48.895Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_1703aea5-7ce7-4dbf-8e38-9e9879cd3e45",
+    "event_type": "capture_result",
+    "event_time": "2026-12-08T19:03:46.006Z",
+    "source": "webhook",
+    "capture_id": "cap_11633f47-a5f9-48ef-8e7b-c6767e29078f",
+    "payment_id": "pay_8990acce-7260-44b0-8743-a14b9613fdfc",
+    "attempt_id": "attempt_957df25f-4c33-430f-80a1-ffa3c80ef352",
+    "merchant_id": 1,
+    "order_reference": "ord_bea87e67-cd13-4484-83bb-1d7c2d67c5c6",
+    "capture_mode": "automatic",
+    "processor": "PROC_A",
+    "authorization_reference": "proc_abb34e26-2bd6-43bc-ad79-3329226f4d13",
+    "processor_capture_reference": "cap_c259110c-4081-4719-a73c-8ec76c0ef3c5",
+    "processor_event_time": "2026-12-08T19:03:44.006Z",
+    "status": "succeeded",
+    "captured_amount_minor": 100000,
+    "currency": "EGP",
+    "failure": null,
+    "retry": null,
+    "follow_up_at": null
+  },
+  "step": 4,
+  "dispatch_seconds": 63.1,
+  "action": "capture.response",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_1de7ba6a2f9b",
+  "case_run": "case_run_69645aea8bd5",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T19:03:53.732Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_0a12e125-cded-4a67-99bb-fd450c2c355a",
+    "event_type": "order_fulfillment_updated",
+    "event_time": "2026-12-08T19:03:53.732Z",
+    "source": "merchant_update",
+    "merchant_id": 1,
+    "payment_id": "pay_8990acce-7260-44b0-8743-a14b9613fdfc",
+    "order_reference": "ord_bea87e67-cd13-4484-83bb-1d7c2d67c5c6",
+    "fulfillment_status": "delivered",
+    "fulfillment_version": 2,
+    "fulfillment_occurred_at": "2026-12-08T19:03:48.732Z"
+  },
+  "step": 5,
+  "dispatch_seconds": 63.1,
+  "action": "order.fulfillment",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_7a9881dbdf74",
+  "case_run": "case_run_69645aea8bd5",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T19:03:53.865Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_ae47d0dc-ede3-4d38-9816-189337b5b831",
+    "event_type": "capture_result",
+    "event_time": "2026-12-08T19:03:51.015Z",
+    "source": "webhook",
+    "capture_id": "cap_6557f5e3-fed2-4702-9730-00979c1d695e",
+    "payment_id": "pay_1becce57-0106-4566-8cc3-ab9773a34c25",
+    "attempt_id": "attempt_505c9e57-2554-469e-b7f6-aea8f280b860",
+    "merchant_id": 1,
+    "order_reference": "ord_b6311769-13bc-4d86-b21c-7e420b4ca15c",
+    "capture_mode": "automatic",
+    "processor": "PROC_A",
+    "authorization_reference": "proc_438704f7-2a18-4b72-9e87-4bdd8442f7d5",
+    "processor_capture_reference": "cap_a73a49a5-4301-4669-b0d6-c17d7c8777b0",
+    "processor_event_time": "2026-12-08T19:03:49.015Z",
+    "status": "succeeded",
+    "captured_amount_minor": 100000,
+    "currency": "EGP",
+    "failure": null,
+    "retry": null,
+    "follow_up_at": null
+  },
+  "step": 4,
+  "dispatch_seconds": 63.1,
+  "action": "capture.response",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_3488adfcd3f1",
+  "case_run": "case_run_f36c922e639f",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T19:03:58.785Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_52c7fe31-5b2d-4716-b89a-373005807a0f",
+    "event_type": "order_fulfillment_updated",
+    "event_time": "2026-12-08T19:03:58.786Z",
+    "source": "merchant_update",
+    "merchant_id": 1,
+    "payment_id": "pay_1becce57-0106-4566-8cc3-ab9773a34c25",
+    "order_reference": "ord_b6311769-13bc-4d86-b21c-7e420b4ca15c",
+    "fulfillment_status": "delivered",
+    "fulfillment_version": 2,
+    "fulfillment_occurred_at": "2026-12-08T19:03:53.786Z"
+  },
+  "step": 5,
+  "dispatch_seconds": 63.1,
+  "action": "order.fulfillment",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_b683827476cd",
+  "case_run": "case_run_f36c922e639f",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T19:03:58.925Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_77ab8353-bade-4820-a041-cd7a7efa975e",
+    "event_type": "capture_result",
+    "event_time": "2026-12-08T19:03:56.009Z",
+    "source": "webhook",
+    "capture_id": "cap_7a27718c-d46e-435b-88b5-c57eeab12643",
+    "payment_id": "pay_49ba0850-adb9-453b-ad04-41b032be708e",
+    "attempt_id": "attempt_408a2372-aabf-4a04-abea-6af214ac38c4",
+    "merchant_id": 1,
+    "order_reference": "ord_2ac9d972-ce49-45ef-a209-3f3ca4eabc54",
+    "capture_mode": "automatic",
+    "processor": "PROC_A",
+    "authorization_reference": "proc_c1d60d2d-32c4-4862-a75b-fe57531dd821",
+    "processor_capture_reference": "cap_0e7023b4-75bc-4166-9352-f51c7790e9bb",
+    "processor_event_time": "2026-12-08T19:03:54.009Z",
+    "status": "succeeded",
+    "captured_amount_minor": 100000,
+    "currency": "EGP",
+    "failure": null,
+    "retry": null,
+    "follow_up_at": null
+  },
+  "step": 4,
+  "dispatch_seconds": 63.1,
+  "action": "capture.response",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_09508c604425",
+  "case_run": "case_run_0d17cd37fc9b",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T19:04:04.188Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_8f724191-9f29-42bd-a22e-9c3e0b813468",
+    "event_type": "order_fulfillment_updated",
+    "event_time": "2026-12-08T19:04:04.188Z",
+    "source": "merchant_update",
+    "merchant_id": 1,
+    "payment_id": "pay_49ba0850-adb9-453b-ad04-41b032be708e",
+    "order_reference": "ord_2ac9d972-ce49-45ef-a209-3f3ca4eabc54",
+    "fulfillment_status": "delivered",
+    "fulfillment_version": 2,
+    "fulfillment_occurred_at": "2026-12-08T19:03:59.188Z"
+  },
+  "step": 5,
+  "dispatch_seconds": 63.1,
+  "action": "order.fulfillment",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_2bbbbd8fdd07",
+  "case_run": "case_run_0d17cd37fc9b",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T19:04:04.536Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_7ecc9c09-9b5d-4530-b68f-1d9806e279df",
+    "event_type": "capture_result",
+    "event_time": "2026-12-08T19:04:01.024Z",
+    "source": "webhook",
+    "capture_id": "cap_7ab78994-5acf-4fa0-a366-fce0d53aec82",
+    "payment_id": "pay_8b0b87e4-dc94-4a97-b8f7-ce5daffa50a0",
+    "attempt_id": "attempt_88ffddf4-f2dc-4cb1-b608-ebbf9bcb501b",
+    "merchant_id": 1,
+    "order_reference": "ord_ffb0f57b-c2ba-44fa-86af-ae9ff6c52e36",
+    "capture_mode": "automatic",
+    "processor": "PROC_A",
+    "authorization_reference": "proc_e5abb3c5-b2cb-4775-add8-dc3be4c1c7a5",
+    "processor_capture_reference": "cap_7bf55554-45d8-406e-a4c1-54367f874276",
+    "processor_event_time": "2026-12-08T19:03:59.024Z",
+    "status": "succeeded",
+    "captured_amount_minor": 100000,
+    "currency": "EGP",
+    "failure": null,
+    "retry": null,
+    "follow_up_at": null
+  },
+  "step": 4,
+  "dispatch_seconds": 63.1,
+  "action": "capture.response",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_464795ae6650",
+  "case_run": "case_run_7284f771d50f",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T19:04:08.711Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_bba567f7-248c-469d-b3da-40b4b4974913",
+    "event_type": "order_fulfillment_updated",
+    "event_time": "2026-12-08T19:04:08.712Z",
+    "source": "merchant_update",
+    "merchant_id": 1,
+    "payment_id": "pay_8b0b87e4-dc94-4a97-b8f7-ce5daffa50a0",
+    "order_reference": "ord_ffb0f57b-c2ba-44fa-86af-ae9ff6c52e36",
+    "fulfillment_status": "delivered",
+    "fulfillment_version": 2,
+    "fulfillment_occurred_at": "2026-12-08T19:04:03.712Z"
+  },
+  "step": 5,
+  "dispatch_seconds": 63.1,
+  "action": "order.fulfillment",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_202016c689c9",
+  "case_run": "case_run_7284f771d50f",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T19:04:08.870Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_41be088c-c8b4-4319-a4dd-c1e70469def0",
+    "event_type": "capture_result",
+    "event_time": "2026-12-08T19:04:06.020Z",
+    "source": "webhook",
+    "capture_id": "cap_a39c6672-296d-403a-8858-5b4eb0c02702",
+    "payment_id": "pay_5e893bb5-a13f-4046-a821-786835975b2f",
+    "attempt_id": "attempt_2040cc36-9eda-4fd3-aa92-0cedeccc2b89",
+    "merchant_id": 1,
+    "order_reference": "ord_0ae8642b-100f-4de2-8bb8-7bc15a8cb834",
+    "capture_mode": "automatic",
+    "processor": "PROC_A",
+    "authorization_reference": "proc_140401e2-498e-4adb-a01d-4c8c8648d92e",
+    "processor_capture_reference": "cap_32a43dda-c97e-4fa7-a4fe-4c451b485e29",
+    "processor_event_time": "2026-12-08T19:04:04.020Z",
+    "status": "succeeded",
+    "captured_amount_minor": 100000,
+    "currency": "EGP",
+    "failure": null,
+    "retry": null,
+    "follow_up_at": null
+  },
+  "step": 4,
+  "dispatch_seconds": 63.1,
+  "action": "capture.response",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_016963452535",
+  "case_run": "case_run_528f6634c7ce",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T19:04:13.757Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_c0ebbd57-7582-4980-a2db-2712cbf5b957",
+    "event_type": "order_fulfillment_updated",
+    "event_time": "2026-12-08T19:04:13.757Z",
+    "source": "merchant_update",
+    "merchant_id": 1,
+    "payment_id": "pay_5e893bb5-a13f-4046-a821-786835975b2f",
+    "order_reference": "ord_0ae8642b-100f-4de2-8bb8-7bc15a8cb834",
+    "fulfillment_status": "delivered",
+    "fulfillment_version": 2,
+    "fulfillment_occurred_at": "2026-12-08T19:04:08.757Z"
+  },
+  "step": 5,
+  "dispatch_seconds": 63.1,
+  "action": "order.fulfillment",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_21725cc850ec",
+  "case_run": "case_run_528f6634c7ce",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T19:04:13.866Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_fb56129d-a54b-4741-8c54-e39df33acf50",
+    "event_type": "capture_result",
+    "event_time": "2026-12-08T19:04:11.057Z",
+    "source": "webhook",
+    "capture_id": "cap_dd880ea1-df7b-4a64-8c02-0542d1b396cb",
+    "payment_id": "pay_88b97e07-3098-4680-9bf8-7611f0d08475",
+    "attempt_id": "attempt_8e9cb48f-08e8-401b-a613-b37104abbfac",
+    "merchant_id": 1,
+    "order_reference": "ord_299b04d5-b4a4-4f2f-a90f-2a22a1a51ae3",
+    "capture_mode": "automatic",
+    "processor": "PROC_A",
+    "authorization_reference": "proc_5f9bbb95-8b06-4bb0-b4e4-9458f4a7d68d",
+    "processor_capture_reference": "cap_c728b468-d2c2-4ffc-ad3f-608c08ce73c6",
+    "processor_event_time": "2026-12-08T19:04:09.057Z",
+    "status": "succeeded",
+    "captured_amount_minor": 100000,
+    "currency": "EGP",
+    "failure": null,
+    "retry": null,
+    "follow_up_at": null
+  },
+  "step": 4,
+  "dispatch_seconds": 63.1,
+  "action": "capture.response",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_7517db523a42",
+  "case_run": "case_run_ad3d4888be24",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T19:04:18.775Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_5b790323-1a72-4441-86c5-870347833064",
+    "event_type": "order_fulfillment_updated",
+    "event_time": "2026-12-08T19:04:18.775Z",
+    "source": "merchant_update",
+    "merchant_id": 1,
+    "payment_id": "pay_88b97e07-3098-4680-9bf8-7611f0d08475",
+    "order_reference": "ord_299b04d5-b4a4-4f2f-a90f-2a22a1a51ae3",
+    "fulfillment_status": "delivered",
+    "fulfillment_version": 2,
+    "fulfillment_occurred_at": "2026-12-08T19:04:13.775Z"
+  },
+  "step": 5,
+  "dispatch_seconds": 63.1,
+  "action": "order.fulfillment",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_69dc1d4d0936",
+  "case_run": "case_run_ad3d4888be24",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T19:04:18.935Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_11fdd655-d667-4d04-9273-25b62b514c7c",
+    "event_type": "capture_result",
+    "event_time": "2026-12-08T19:04:16.040Z",
+    "source": "webhook",
+    "capture_id": "cap_e04726a5-e916-4c35-9bd4-5abc12046111",
+    "payment_id": "pay_ff6dd2f1-de1f-4060-a692-d0f2f20e9bd3",
+    "attempt_id": "attempt_df0ae23b-75d1-45a8-af74-56ce70db7960",
+    "merchant_id": 1,
+    "order_reference": "ord_3e4a8044-7bdf-4469-8575-bcc3a7fb1b62",
+    "capture_mode": "automatic",
+    "processor": "PROC_A",
+    "authorization_reference": "proc_d4acc74b-dcb0-49de-8fae-763dcd03e5d4",
+    "processor_capture_reference": "cap_97637fec-3065-435b-bfb4-448eb8fd65d9",
+    "processor_event_time": "2026-12-08T19:04:14.040Z",
+    "status": "succeeded",
+    "captured_amount_minor": 100000,
+    "currency": "EGP",
+    "failure": null,
+    "retry": null,
+    "follow_up_at": null
+  },
+  "step": 4,
+  "dispatch_seconds": 63.1,
+  "action": "capture.response",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_a8a5d088745e",
+  "case_run": "case_run_10f6d9d9693f",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T19:04:23.842Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_cc949571-0a87-4808-965d-7ae82a58df5f",
+    "event_type": "order_fulfillment_updated",
+    "event_time": "2026-12-08T19:04:23.842Z",
+    "source": "merchant_update",
+    "merchant_id": 1,
+    "payment_id": "pay_ff6dd2f1-de1f-4060-a692-d0f2f20e9bd3",
+    "order_reference": "ord_3e4a8044-7bdf-4469-8575-bcc3a7fb1b62",
+    "fulfillment_status": "delivered",
+    "fulfillment_version": 2,
+    "fulfillment_occurred_at": "2026-12-08T19:04:18.842Z"
+  },
+  "step": 5,
+  "dispatch_seconds": 63.1,
+  "action": "order.fulfillment",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_f6552f21e144",
+  "case_run": "case_run_10f6d9d9693f",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T19:04:23.960Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_929218a4-dc5a-47fc-8658-a87076a68a7c",
+    "event_type": "capture_result",
+    "event_time": "2026-12-08T19:04:21.055Z",
+    "source": "webhook",
+    "capture_id": "cap_f029c69f-d888-48aa-ae31-c4dff68b0af4",
+    "payment_id": "pay_f92543d1-a27c-4ca0-8fca-5c3d18c5f023",
+    "attempt_id": "attempt_07eb4aa3-05b5-4e8d-bbdd-ea8a022c14cd",
+    "merchant_id": 1,
+    "order_reference": "ord_6aeff1d0-89e7-4211-9f5a-d478a4d78e7d",
+    "capture_mode": "automatic",
+    "processor": "PROC_A",
+    "authorization_reference": "proc_5caaa277-564a-4285-a94f-7eac8ed6eddb",
+    "processor_capture_reference": "cap_3d199a97-5fe3-435d-8136-7b40388f44d5",
+    "processor_event_time": "2026-12-08T19:04:19.055Z",
+    "status": "succeeded",
+    "captured_amount_minor": 100000,
+    "currency": "EGP",
+    "failure": null,
+    "retry": null,
+    "follow_up_at": null
+  },
+  "step": 4,
+  "dispatch_seconds": 63.1,
+  "action": "capture.response",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_88299c15441b",
+  "case_run": "case_run_fffbfbdeed1a",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T19:04:28.799Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_39fe0b2c-b2e4-4fa5-a799-0b84a6834dfc",
+    "event_type": "order_fulfillment_updated",
+    "event_time": "2026-12-08T19:04:28.799Z",
+    "source": "merchant_update",
+    "merchant_id": 1,
+    "payment_id": "pay_f92543d1-a27c-4ca0-8fca-5c3d18c5f023",
+    "order_reference": "ord_6aeff1d0-89e7-4211-9f5a-d478a4d78e7d",
+    "fulfillment_status": "delivered",
+    "fulfillment_version": 2,
+    "fulfillment_occurred_at": "2026-12-08T19:04:23.799Z"
+  },
+  "step": 5,
+  "dispatch_seconds": 63.1,
+  "action": "order.fulfillment",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_e697f08dda02",
+  "case_run": "case_run_fffbfbdeed1a",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T19:04:28.899Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_39682f5a-5e9b-4eea-9529-835ecadbefce",
+    "event_type": "capture_result",
+    "event_time": "2026-12-08T19:04:26.060Z",
+    "source": "webhook",
+    "capture_id": "cap_140c51e2-34e5-427b-9e82-85ecee962134",
+    "payment_id": "pay_fe4d9527-0012-40ca-a797-3b0c061120f2",
+    "attempt_id": "attempt_89219eb4-7453-484d-bb15-a95e6e06b923",
+    "merchant_id": 1,
+    "order_reference": "ord_a0aaeca9-0cb2-479d-a3a5-4c1d63b7197b",
+    "capture_mode": "automatic",
+    "processor": "PROC_A",
+    "authorization_reference": "proc_06df06c0-3d66-4efd-8b9c-145782f9f18a",
+    "processor_capture_reference": "cap_f288f899-d389-420f-81af-c29bce729566",
+    "processor_event_time": "2026-12-08T19:04:24.060Z",
+    "status": "succeeded",
+    "captured_amount_minor": 100000,
+    "currency": "EGP",
+    "failure": null,
+    "retry": null,
+    "follow_up_at": null
+  },
+  "step": 4,
+  "dispatch_seconds": 63.1,
+  "action": "capture.response",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_a7d5ae82052e",
+  "case_run": "case_run_4812433467db",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T19:04:33.807Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_4fdc0ffe-63b8-40a4-833a-2564caa6f31a",
+    "event_type": "order_fulfillment_updated",
+    "event_time": "2026-12-08T19:04:33.807Z",
+    "source": "merchant_update",
+    "merchant_id": 1,
+    "payment_id": "pay_fe4d9527-0012-40ca-a797-3b0c061120f2",
+    "order_reference": "ord_a0aaeca9-0cb2-479d-a3a5-4c1d63b7197b",
+    "fulfillment_status": "delivered",
+    "fulfillment_version": 2,
+    "fulfillment_occurred_at": "2026-12-08T19:04:28.807Z"
+  },
+  "step": 5,
+  "dispatch_seconds": 63.1,
+  "action": "order.fulfillment",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_073ae4d7b691",
+  "case_run": "case_run_4812433467db",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T19:04:33.940Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_fa751ba1-a7bc-4cd4-b9d9-bd61b2890a9e",
+    "event_type": "capture_result",
+    "event_time": "2026-12-08T19:04:31.050Z",
+    "source": "webhook",
+    "capture_id": "cap_f41dd7b7-3783-40c2-9115-e1501e6113cc",
+    "payment_id": "pay_3c534fb7-ee6d-432d-9b69-867d11595118",
+    "attempt_id": "attempt_4e776f86-72e2-4d29-a3d3-d94ebdb97c51",
+    "merchant_id": 1,
+    "order_reference": "ord_01c5ee97-31da-44a9-b829-702fbba0a59e",
+    "capture_mode": "automatic",
+    "processor": "PROC_A",
+    "authorization_reference": "proc_6a158f77-0423-4c05-9b3c-1a22f43c162c",
+    "processor_capture_reference": "cap_069684aa-02c7-4317-b175-bfa381a5c5a5",
+    "processor_event_time": "2026-12-08T19:04:29.050Z",
+    "status": "succeeded",
+    "captured_amount_minor": 100000,
+    "currency": "EGP",
+    "failure": null,
+    "retry": null,
+    "follow_up_at": null
+  },
+  "step": 4,
+  "dispatch_seconds": 63.1,
+  "action": "capture.response",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_150f75008489",
+  "case_run": "case_run_40f641a5a32f",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T19:04:38.730Z",
+  "stream": true,
+  "transport_error": ""
+}
+,
+{
+  "payload": {
+    "schema_version": 1,
+    "event_id": "evt_a7b21da6-54ad-4e4b-9a7e-63ed002b681b",
+    "event_type": "order_fulfillment_updated",
+    "event_time": "2026-12-08T19:04:38.731Z",
+    "source": "merchant_update",
+    "merchant_id": 1,
+    "payment_id": "pay_3c534fb7-ee6d-432d-9b69-867d11595118",
+    "order_reference": "ord_01c5ee97-31da-44a9-b829-702fbba0a59e",
+    "fulfillment_status": "delivered",
+    "fulfillment_version": 2,
+    "fulfillment_occurred_at": "2026-12-08T19:04:33.731Z"
+  },
+  "step": 5,
+  "dispatch_seconds": 63.1,
+  "action": "order.fulfillment",
+  "merchant": {
+    "merchant_id": 1
+  },
+  "terminal_id": "online",
+  "token": "item_269228d47eab",
+  "case_run": "case_run_40f641a5a32f",
+  "case_id": "PL-0001",
+  "outcome": "accepted",
+  "dispatched_at": "2026-12-08T19:04:38.808Z",
+  "stream": true,
+  "transport_error": ""
+}
+]

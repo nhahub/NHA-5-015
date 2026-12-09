@@ -70,7 +70,7 @@ def _read_settlement(path):
             if total.scope != scope:
                 raise ValueError(f'{location}: merchant {merchant_id} has mixed processor accounts or currencies')
             total.amount += amount
-    return {merchant_id: total for merchant_id, total in totals.items() if total.amount > 0}
+    return {merchant_id: total for merchant_id, total in totals.items() if total.amount != 0}
 
 
 def _load_payout_settings(account_keys):
@@ -174,6 +174,10 @@ def generate_payout_files(settlement_directory=SETTLEMENT_DIRECTORY, *,
     for settlement_day, totals in sorted(settlements.items()):
         initial_day = settlement_day + ONE_DAY
         initial_rows = reports[initial_day]
+        # A correction can remove the last movement from an existing weekly snapshot.
+        weekly_day = settlement_day + ONE_WEEK
+        if weekly_day <= as_of and (output_directory / f'payouts_{weekly_day}.CSV').exists():
+            reports.setdefault(weekly_day, [])
         for merchant_id, total in sorted(totals.items()):
             payout = dict(
                 payout_id=_stable_id('payout', settlement_day.isoformat(), merchant_id),
@@ -187,7 +191,6 @@ def generate_payout_files(settlement_directory=SETTLEMENT_DIRECTORY, *,
             if frequencies[merchant_id, total.processor, total.processor_account_id] == 'daily':
                 initial_rows.append(_snapshot(payout, initial_day, initial_day, 'SENT'))
             else:
-                weekly_day = settlement_day + ONE_WEEK
                 initial_rows.append(_snapshot(payout, initial_day, weekly_day, 'SCHEDULED'))
                 if weekly_day <= as_of:
                     reports[weekly_day].append(_snapshot(payout, weekly_day, weekly_day, 'SENT'))

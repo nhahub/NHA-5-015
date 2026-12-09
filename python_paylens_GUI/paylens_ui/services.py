@@ -1,12 +1,17 @@
 """Integration signals and Event Hubs work that stays off the Qt UI thread."""
 import json
+from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 from threading import Event
 
-from PySide6.QtCore import QObject, Signal, Slot
-from .domain import snapshot, now
+from PySide6.QtCore import QObject, QLockFile, Signal, Slot
+from .domain import new_id, snapshot, now
 from Transaction_TestCases.TestCaseClass import TestCaseClass
 from Transactions_tests.select_merchant import select_merchant
+from Transactions_tests.generate_refund import refund_request, refund_update
+from Transactions_tests.generate_order_fulfillment import generate_order_fulfillment_payload
+from Transactions_tests.refund_history import available_actions, choose_capture, read_refunds, save_refunds
+from .history_store import _FILE_LOCK
 from utils.Sql_interface import create_sql_connection
 from utils.EventHubs_interface import create_event_hub_producer, send_event_hubs_message
 
@@ -51,6 +56,60 @@ def load_terminals(merchant_id):
             cursor.close()
         finally:
             connection.close()
+
+
+class RefundWorker(QObject):
+    sent = Signal(object)
+    failed = Signal(str)
+    finished = Signal()
+
+    def __init__(self, directory, store, action):
+        super().__init__()
+        self.directory = Path(directory)
+        self.store = store
+        self.action = action
+
+    @Slot()
+    def run(self):
+        try:
+            self.directory.mkdir(parents=True, exist_ok=True)
+            lock = QLockFile(str(self.directory / 'refund_history.lock'))
+            lock.setStaleLockTime(0)
+            if not lock.tryLock(0):
+                raise ValueError('Another refund send is in progress.')
+            try:
+                self.send()
+            finally:
+                lock.unlock()
+        except Exception as exc:
+            self.failed.emit(f'Refund: {exc}')
+        finally:
+            self.finished.emit()
+
+    def send(self):
+        records = read_refunds(self.directory)
+        if self.action not in available_actions(records):
+            raise ValueError('This action is no longer available for the current refund.')
+        if records and records[-1]['outcome'] != 'accepted':
+            record = records[-1]  # Retry the same event ID if delivery was unconfirmed.
+        else:
+            if self.action == 'REQUEST':
+                self.store.flush()
+                with _FILE_LOCK:
+                    key, capture = choose_capture(self.directory, records)
+                payload = refund_request(capture)
+                reference = capture.get('processor_capture_reference') or capture.get('capture_reference')
+            else:
+                key = records[-1]['capture_key']
+                reference = records[-1]['processor_capture_reference']
+                payload = refund_update(records[-1]['payload'], self.action)
+            record = dict(capture_key=key, processor_capture_reference=reference, payload=payload, outcome='unconfirmed')
+            records.append(record)
+            save_refunds(self.directory, records)
+        send_event_hubs_message(json.dumps(record['payload'], ensure_ascii=False))
+        record.update(outcome='accepted', dispatched_at=now())
+        save_refunds(self.directory, records)
+        self.sent.emit(record)
 
 
 class TerminalListWorker(QObject):
@@ -219,19 +278,35 @@ class NormalStreamWorker(QObject):
         items = []
         index = 0
         producer = None
+        current_item = None
+
+        def publish(item, message):
+            nonlocal producer, current_item
+            current_item = item
+            item['payload'] = json.loads(message)
+            if producer is None:
+                producer = create_event_hub_producer()
+            send_event_hubs_message(message, producer=producer)
+            self.item_updated.emit(_event_result(item, case.CaseID, 'accepted', stream=True))
 
         def send(message):
-            nonlocal index, producer
+            nonlocal index, current_item
             item = items[index]
+            current_item = item
             if item['action'] == 'CLOCK':
-                result = _event_result(item, case.CaseID, 'checkpoint', stream=True)
+                self.item_updated.emit(_event_result(item, case.CaseID, 'checkpoint', stream=True))
             else:
-                item['payload'] = json.loads(message)
-                if producer is None:
-                    producer = create_event_hub_producer()
-                send_event_hubs_message(message, producer=producer)
-                result = _event_result(item, case.CaseID, 'accepted', stream=True)
-            self.item_updated.emit(result)
+                publish(item, message)
+                if item['action'] == 'capture.response':
+                    current_item = dict(item, step=item['step'] + 1, action='order.fulfillment',
+                                        payload={}, token=new_id('item'))
+                    fulfillment = generate_order_fulfillment_payload(
+                        {'event_type': 'order_fulfillment_updated', 'source': 'merchant_update',
+                         'fulfillment_status': 'delivered', 'fulfillment_version': 2},
+                        item['payload'],
+                    )
+                    publish(current_item, fulfillment)
+            current_item = None
             index += 1
 
         try:
@@ -240,9 +315,8 @@ class NormalStreamWorker(QObject):
             case.sender = send
             case.run_test_case()
         except Exception as exc:
-            if index < len(items):
-                item = items[index]
-                self.item_updated.emit(_event_result(item, case.CaseID, 'failed', error=exc, stream=True))
+            if current_item is not None:
+                self.item_updated.emit(_event_result(current_item, case.CaseID, 'failed', error=exc, stream=True))
             self.feedback.emit(f"Normal stream stopped: {exc}")
             self._stop.set()
         finally:
@@ -274,7 +348,7 @@ class NormalStreamWorker(QObject):
                         self.feedback.emit('Normal stream is at capacity; skipping this case start.')
                     self._stop.wait(self.interval)
                 # Exiting the pool waits for every active case to finish,
-                # including its final capture response and client cleanup.
+                # including fulfillment and client cleanup.
         except Exception as exc:
             self.feedback.emit(f"Normal stream stopped: {exc}")
         finally:

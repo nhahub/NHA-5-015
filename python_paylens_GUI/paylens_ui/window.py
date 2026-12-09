@@ -4,7 +4,8 @@ from PySide6.QtWidgets import (QMainWindow, QWidget, QVBoxLayout, QHBoxLayout, Q
     QStackedWidget, QButtonGroup, QMessageBox, QDialog, QDialogButtonBox, QFileDialog)
 from pathlib import Path
 from .domain import snapshot
-from .services import EventHubDispatchWorker, NormalStreamWorker, CasePreparationWorker, TerminalListWorker
+from .services import EventHubDispatchWorker, NormalStreamWorker, CasePreparationWorker, TerminalListWorker, RefundWorker
+from Transactions_tests.refund_history import available_actions, read_refunds
 from .widgets import button, JsonView
 from .theme import THEME, ensure_fonts
 from .settings import SettingsPage
@@ -14,7 +15,7 @@ from Transaction_TestCases.TestCaseClass import TestCaseClass
 from .events import StackPage, HistoryPage
 from .batch import BatchPage
 from config import load_settings
-from BatchFilesCreation.worker import CaptureExtractionWorker
+from BatchFilesCreation.worker import BatchGenerationWorker
 
 
 class MainWindow(QMainWindow):
@@ -36,6 +37,7 @@ class MainWindow(QMainWindow):
         self.preparation_worker = None
         self.batch_thread = None
         self.batch_worker = None
+        self.refund_thread = self.refund_worker = None
         self._terminal_threads = {}
         self._preparing_case = None
         self._test_steps = []
@@ -104,6 +106,8 @@ class MainWindow(QMainWindow):
         self.stack.edit_requested.connect(self.edit_stack)
         self.stack.export_requested.connect(self.export_stack_json)
         self.stack.stream_requested.connect(self.toggle_stream)
+        self.stack.refund_requested.connect(self.start_refund)
+        self.refresh_refund_actions()
         self.batch.generation_requested.connect(self.start_batch_generation)
         self.settings.changed.connect(self.apply_settings)
         self.stack.merchant.currentIndexChanged.connect(self.refresh_terminals)
@@ -158,13 +162,49 @@ class MainWindow(QMainWindow):
     def feedback(self, message):
         self.statusBar().showMessage(message)
 
-    def start_batch_generation(self):
+    def refresh_refund_actions(self):
+        try:
+            actions = available_actions(read_refunds(self.history.history_directory))
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            actions = ()
+            self.feedback(f'Could not read refund history: {exc}')
+        self.stack.set_refund_actions(actions)
+
+    def start_refund(self, action):
+        if self.refund_thread is not None:
+            return
+        thread = QThread(self)
+        worker = RefundWorker(self.history.history_directory, self.history.store, action)
+        worker.moveToThread(thread)
+        thread.started.connect(worker.run)
+        worker.sent.connect(self.refund_sent)
+        worker.failed.connect(self.feedback)
+        worker.finished.connect(thread.quit)
+        worker.finished.connect(worker.deleteLater)
+        thread.finished.connect(self.refund_finished)
+        thread.finished.connect(thread.deleteLater)
+        self.refund_thread, self.refund_worker = thread, worker
+        self.stack.set_refund_actions(())
+        thread.start()
+
+    def refund_sent(self, record):
+        self.history.record(record, persist=False)
+        payload = record['payload']
+        self.feedback(f"Sent {payload['data']['refund_id']} version {payload['refund_version']} ({payload['data']['status']}).")
+
+    def refund_finished(self):
+        self.refund_thread = self.refund_worker = None
+        self.refresh_refund_actions()
+        if self._close_when_dispatch_finishes:
+            self.close()
+
+    def start_batch_generation(self, operation):
         if self.batch_thread is not None:
             self.feedback('Batch file generation is already running.')
             return
         thread = QThread(self)
         thread.setObjectName('BatchGenerationThread')
-        worker = CaptureExtractionWorker(self.history.history_directory, self.history.store)
+        worker = BatchGenerationWorker(operation, self.history.history_directory, self.history.store)
         worker.moveToThread(thread)
         thread.started.connect(worker.run)
         worker.succeeded.connect(self.batch_generated)
@@ -174,22 +214,27 @@ class MainWindow(QMainWindow):
         thread.finished.connect(self.batch_generation_finished)
         thread.finished.connect(thread.deleteLater)
         self.batch_thread, self.batch_worker = thread, worker
-        self.batch.generate_button.setEnabled(False)
-        self.feedback('Generating captures, settlements, payouts, and bank statements...')
+        self.batch.set_running(True)
+        self.feedback(f"Generating {operation.replace('_', ' ')} reports...")
         thread.start()
 
     def batch_generated(self, result):
-        reports = result['settlement_reports']
-        message = (f"Capture CSVs written: {len(result['files'])} ({result['rows']} rows). "
-                   f"Settlement reports written: {len(reports)}. "
-                   f"Payout reports written: {len(result['payout_reports'])}. "
-                   f"Bank statements written: {len(result['bank_statements'])}. "
-                   f"Reports uploaded to Azure: {result['uploaded']}.")
+        parts = []
+        if 'files' in result:
+            parts.append(f"Capture CSVs written: {len(result['files'])} ({result['rows']} rows).")
+        if 'refund_extract' in result:
+            parts.append(f"New succeeded refunds extracted: {result['refund_extract']['rows']}.")
+        for key, label in [('settlement_reports', 'Settlement reports'), ('payout_reports', 'Payout reports'),
+                           ('allocation_reports', 'Payout allocation reports'), ('bank_statements', 'Bank statements')]:
+            if key in result:
+                parts.append(f"{label} written: {len(result[key])}.")
+        parts.append(f"Reports uploaded to Azure: {result['uploaded']}.")
+        message = ' '.join(parts)
         if result['upload_errors']:
-            message += '\nUploads pending. Click Generate files to retry.'
+            message += '\nUploads pending. Run the same generation action to retry.'
             for blob, reason in result['upload_errors'].items():
                 message += f'\n{blob}: {reason}'
-        if reports:
+        if reports := result.get('settlement_reports'):
             message += '\n' + '\n'.join(
                 f"{Path(report['path']).name} (version {report['report_version']}, {report['rows']} rows)"
                 for report in reports
@@ -204,7 +249,7 @@ class MainWindow(QMainWindow):
     def batch_generation_finished(self):
         self.batch_thread = None
         self.batch_worker = None
-        self.batch.generate_button.setEnabled(True)
+        self.batch.set_running(False)
         if (self._close_when_dispatch_finishes and not self.dispatch_running
                 and self.stream_thread is None and self.preparation_thread is None):
             self.close()
@@ -446,14 +491,16 @@ class MainWindow(QMainWindow):
             self.feedback('Choose an event history directory before applying preferences.')
             return
         self.history.history_directory = values['history_dir']
+        if self.refund_thread is None:
+            self.refresh_refund_actions()
         self.feedback("Session preferences applied. Event Hubs connection settings are read from .env when sending.")
 
     def closeEvent(self, event):
-        if self.batch_thread is not None:
+        if self.batch_thread is not None or self.refund_thread is not None:
             self._close_when_dispatch_finishes = True
             if self.stream_worker is not None:
                 self.stream_worker.stop()
-            self.feedback('Waiting for batch file generation and active sends before closing...')
+            self.feedback('Waiting for background work and active sends before closing...')
             event.ignore()
             return
         if self._terminal_threads and not (self.dispatch_running or self.stream_thread is not None or self.preparation_thread is not None):

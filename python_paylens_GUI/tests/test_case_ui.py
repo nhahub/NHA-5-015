@@ -42,7 +42,7 @@ def settings():
 def sql_cursor():
     cursor = Mock()
     cursor.fetchall.return_value = [SimpleNamespace(customer_id=7)]
-    cursor.fetchone.return_value = SimpleNamespace(payment_token='test-token', processor_code='PROC_A', merchant_id=21)
+    cursor.fetchone.return_value = SimpleNamespace(payment_token='test-token', processor='PROC_A', merchant_id=21)
     return cursor
 
 
@@ -81,6 +81,7 @@ class CaseUiTests(unittest.TestCase):
         self.addCleanup(self.history_temp.cleanup)
         self.window.settings.history_dir.edit.setText(self.history_temp.name)
         self.window.history.history_directory = self.history_temp.name
+        self.window.refresh_refund_actions()
         self.window.show()
         app.processEvents()
         pump(lambda: not self.window._terminal_threads)
@@ -317,7 +318,7 @@ class CaseUiTests(unittest.TestCase):
             self.assertNotEqual(producers[0].owner, producers[1].owner)
             self.assertGreaterEqual(len(self.clients), 2)
             first_payment = producers[0].sent[0]["payment_id"]
-            second_payment = producers[0].sent[4]["payment_id"]
+            second_payment = producers[0].sent[5]["payment_id"]
             self.assertNotEqual(first_payment, second_payment)
             window.toggle_stream(0.1)
             pump(lambda: window.stream_thread is None)
@@ -334,9 +335,13 @@ class CaseUiTests(unittest.TestCase):
             self.window.close()
             pump(lambda: self.window.stream_thread is None and not self.window.isVisible())
 
-    def test_stream_stop_finishes_the_started_case_including_capture_response(self):
+    def test_stream_stop_finishes_the_started_case_including_delivered_fulfillment(self):
         window = self.window
-        self.set_delays(window.test_cases.cases[0], (0, 0.01, 0.02, 0.12))
+        case = window.test_cases.cases[0]
+        self.set_delays(case, (0, 0.01, 0.02, 0.12))
+        capture_row = next(row for row in window._test_steps
+                           if row['Case ID'] == case.CaseID and row['Event / action'] == 'capture.response')
+        capture_row['Payload JSON'] = json.dumps(dict(json.loads(capture_row['Payload JSON']), status='failed'))
         messages = []
         with patch('paylens_ui.window.load_settings', side_effect=settings), \
              patch('paylens_ui.services.send_event_hubs_message', side_effect=lambda message, **kwargs: messages.append(json.loads(message))):
@@ -344,8 +349,18 @@ class CaseUiTests(unittest.TestCase):
             pump(lambda: len(messages) >= 1)
             window.toggle_stream(5)
             pump(lambda: window.stream_thread is None)
-        self.assertEqual(len(messages), 4)
-        self.assertEqual(messages[-1]['event_type'], 'capture_result')
+        self.assertEqual(len(messages), 5)
+        capture, fulfillment = messages[-2:]
+        self.assertEqual(capture['event_type'], 'capture_result')
+        self.assertEqual(capture['status'], 'failed')
+        self.assertEqual(fulfillment['event_type'], 'order_fulfillment_updated')
+        self.assertEqual(fulfillment['source'], 'merchant_update')
+        self.assertEqual(fulfillment['fulfillment_status'], 'delivered')
+        self.assertEqual(fulfillment['fulfillment_version'], 2)
+        for key in ('merchant_id', 'payment_id', 'order_reference'):
+            self.assertEqual(fulfillment[key], capture[key])
+        self.assertNotEqual(fulfillment['event_id'], capture['event_id'])
+        self.assertEqual(window.history.records[-1]['payload'], fulfillment)
         self.assertEqual(len({message['payment_id'] for message in messages}), 1)
         self.assertTrue(all(record['outcome'] == 'accepted' for record in window.history.records))
         self.assertTrue(all(client.closed for client in self.clients))
@@ -473,7 +488,7 @@ class CaseUiTests(unittest.TestCase):
         self.assertEqual(window.settings.values()['json_indent'], 4)
         from PySide6.QtWidgets import QPushButton, QTabWidget
         self.assertFalse(window.batch.findChildren(QTabWidget))
-        self.assertEqual(window.batch.findChildren(QPushButton), [window.batch.generate_button])
+        self.assertEqual(window.batch.findChildren(QPushButton), list(window.batch.buttons.values()))
 
         window.history.record(dict(payload={'event_id': 'history-event', 'payment_id': 'payment'},
                                    scenario='Current history', outcome='accepted'))
@@ -483,7 +498,7 @@ class CaseUiTests(unittest.TestCase):
         self.assertEqual(window.history.model.records[0]['outcome'], 'accepted')
         self.assertTrue(window.history.model.records[0]['dispatched_at'])
 
-    def test_generate_files_runs_all_stages_off_ui_thread(self):
+    def test_batch_actions_run_selected_stages_off_ui_thread(self):
         window = self.window
         owner = threading.get_ident()
         calls = []
@@ -493,6 +508,11 @@ class CaseUiTests(unittest.TestCase):
             self.assertEqual(directory, self.history_temp.name)
             return {'files': ['BatchFilesCreation/succeeded_capture_results_2026-11-29.csv'],
                     'rows': 2}
+
+        def refunds(directory):
+            self.assertEqual(directory, self.history_temp.name)
+            calls.append(('refunds', threading.get_ident()))
+            return {'files': [], 'rows': 0}
 
         def settle(*, on_written):
             calls.append(('settle', threading.get_ident()))
@@ -507,19 +527,48 @@ class CaseUiTests(unittest.TestCase):
              patch('BatchFilesCreation.worker.report_container'), \
              patch('BatchFilesCreation.worker.ReportUploads.retry_pending'), \
              patch('BatchFilesCreation.worker.extract_succeeded_capture_results', side_effect=extract), \
+             patch('BatchFilesCreation.worker.extract_succeeded_refund_results', side_effect=refunds), \
              patch('BatchFilesCreation.worker.generate_settlement_files', side_effect=settle), \
              patch('BatchFilesCreation.worker.generate_payout_files', side_effect=lambda on_written: report('payouts')), \
+             patch('BatchFilesCreation.worker.generate_payout_allocations', side_effect=lambda on_written: report('allocations')), \
              patch('BatchFilesCreation.worker.generate_bank_statements', side_effect=lambda on_written: report('statements')):
-            window.batch.generate_button.click()
-            self.assertIsNotNone(window.batch_thread)
-            self.assertFalse(window.batch.generate_button.isEnabled())
-            pump(lambda: window.batch_thread is None)
-        self.assertEqual([stage for stage, _ in calls], ['extract', 'settle', 'payouts', 'statements'])
+            for operation, label in [('settlement', 'settlement_entries_2026-11-30.csv (version 1, 2 rows)'),
+                                     ('payout', 'Payout allocation reports written: 1'), ('bank_statement', 'Bank statements written: 1')]:
+                window.batch.buttons[operation].click()
+                self.assertFalse(any(control.isEnabled() for control in window.batch.buttons.values()))
+                pump(lambda: window.batch_thread is None)
+                self.assertIn(label, window.batch.summary.text())
+        self.assertEqual([stage for stage, _ in calls], ['extract', 'refunds', 'settle', 'payouts', 'allocations', 'statements'])
         self.assertNotEqual(calls[0][1], owner)
-        self.assertEqual(len({thread for _, thread in calls}), 1)
-        self.assertTrue(window.batch.generate_button.isEnabled())
-        self.assertIn('settlement_entries_2026-11-30.csv (version 1, 2 rows)', window.batch.summary.text())
-        self.assertIn('Bank statements written: 1', window.batch.summary.text())
+        self.assertTrue(all(thread != owner for _, thread in calls))
+        self.assertTrue(all(control.isEnabled() for control in window.batch.buttons.values()))
+
+    def test_refund_buttons_follow_delivery_and_restore_from_the_separate_history(self):
+        window = self.window
+        buttons = window.stack.refund_buttons
+        self.assertEqual([key for key, control in buttons.items() if control.isEnabled()], ['REQUEST'])
+        window.history.record(dict(outcome='accepted', payload=dict(
+            event_type='capture.response', status='succeeded', merchant_id=1, payment_id='pay', order_reference='ord',
+            processor='proc', processor_capture_reference='capture', currency='EGP', captured_amount_minor=100)))
+        with patch('paylens_ui.services.send_event_hubs_message') as sender:
+            buttons['REQUEST'].click()
+            self.assertFalse(any(control.isEnabled() for control in buttons.values()))
+            pump(lambda: window.refund_thread is None)
+            self.assertFalse(buttons['REQUEST'].isEnabled())
+            self.assertTrue(all(buttons[s].isEnabled() for s in ('PENDING_FUNDS', 'SUCCEEDED', 'FAILED')))
+            buttons['PENDING_FUNDS'].click()
+            pump(lambda: window.refund_thread is None)
+            window.refresh_refund_actions()
+            self.assertEqual({key for key, control in buttons.items() if control.isEnabled()},
+                             {'REQUEST', 'SUCCEEDED', 'FAILED'})
+            buttons['SUCCEEDED'].click()
+            pump(lambda: window.refund_thread is None)
+            self.assertEqual(sender.call_count, 3)
+        directory = Path(self.history_temp.name)
+        versions = json.loads((directory / 'refund_history.json').read_text())
+        self.assertEqual([r['payload']['refund_version'] for r in versions], [1, 2, 3])
+        self.assertEqual(len(json.loads(next(directory.glob('event_history_*.json')).read_text())), 1)
+        self.assertEqual([key for key, control in buttons.items() if control.isEnabled()], ['REQUEST'])
 
     def test_history_logs_outcomes_without_drafts_or_demo_controls(self):
         window = self.window

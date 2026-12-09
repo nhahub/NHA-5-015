@@ -1,0 +1,8 @@
+backfill.sqlite3*
+__pycache__/
+succeeded_capture_results/
+succeeded_refund_results/
+settlements/
+payouts/
+payout_allocations/
+bank_statement/

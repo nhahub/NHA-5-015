@@ -1,0 +1,269 @@
+Table fact_authorization_attempt [headercolor: #175e7a] {
+	attempt_id varchar2(225) [ pk, not null ]
+	payment_id varchar2(225) [ not null ]
+	order_reference varchar2(225) [ not null ]
+	source varchar2(225)
+	merchant_id varchar2(225) [ not null ]
+	processor varchar2(225) [ not null ]
+	channel varchar2(225) [ not null ]
+	requested_amount_minor decimal [ not null ]
+	authorized_amount_minor decimal [ not null ]
+	req_currency varchar(255) [ not null ]
+	res_currency varchar2(225)
+	terminal_id varchar2(225)
+	payment_token varchar2(225) [ not null ]
+	status varchar2(225) [ not null ]
+	attempt_date date [ not null ]
+	decline_reason varchar2(225)
+	error varchar2(225)
+	action varchar2(225)
+	re_event_time timestamp [ not null ]
+	res_event_time timestamp [ not null ]
+	authorization_reference varchar2(225)
+}
+
+Table dim_merchant [headercolor: #175e7a] {
+	merchant_id varchar2(225) [ pk, not null ]
+	name varchar2(225) [ not null ]
+	category varchar2(225) [ not null ]
+	phone varchar2(225) [ not null ]
+	country_code varchar2(225) [ not null ]
+	email varchar2(225) [ not null ]
+	city varchar2(225) [ not null ]
+	status varchar2(225) [ not null ]
+}
+
+Table dim_process [headercolor: #175e7a] {
+	processor_code varchar2(225) [ pk, not null ]
+	Bank_name varchar2(225) [ not null ]
+	country varchar2(225) [ not null ]
+	city varchar2(225) [ not null ]
+	hot_line varchar2(225) [ not null ]
+}
+
+Table dim_channel [headercolor: #175e7a] {
+	channel_code varchar2(225) [ pk, not null ]
+	channel_group varchar2(225) [ not null ]
+	card_presence varchar2(225) [ not null ]
+}
+
+Table dim_terminal_machines [headercolor: #175e7a] {
+	terminal_id varchar2(225) [ pk, not null ]
+	merchant_id varchar2(225) [ not null ]
+	location varchar2(225) [ not null ]
+	serial_number varchar2(225) [ not null ]
+}
+
+Table dim_customers [headercolor: #175e7a] {
+	customer_id varchar2(225) [ pk, not null ]
+	merchant_id varchar2(225) [ not null ]
+	firstname varchar2(225) [ not null ]
+	lastname varchar2(225) [ not null ]
+	phone varchar2(225) [ not null ]
+	country_code varchar(255) [ not null ]
+	email varchar2(225) [ not null ]
+	city varchar(255) [ not null ]
+}
+
+Table dim_customer_payment_methods [headercolor: #175e7a] {
+	customer_id varchar2(225) [ pk, not null ]
+	payment_token varchar2(225) [ not null ]
+	limits_currency varchar(255) [ not null ]
+	max_transaction_amount_minor bigint [ not null ]
+	max_daily_spend_minor bigint [ not null ]
+	require_3ds boolean [ not null ]
+}
+
+Table dim_date [headercolor: #175e7a] {
+	Date date [ pk, not null ]
+	day int [ not null ]
+	month int [ not null ]
+	year int [ not null ]
+}
+
+Table fact_capture [headercolor: #175e7a] {
+	capture_id varchar2(225) [ pk, not null ]
+	attempt_id varchar2(225) [ not null ]
+	merchant_id varchar2(225) [ not null ]
+	payment_id varchar2(225) [ not null ]
+	order_reference varchar2(225) [ not null ]
+	capture_mode varchar2(225) [ not null ]
+	processor varchar2(225) [ not null ]
+	processor_capture_reference varchar2(225) [ not null ]
+	authorization_reference varchar2(225) [ not null ]
+	status varchar2(225) [ not null ]
+	expected_amount_minor decimal [ not null ]
+	captured_amount_minor decimal
+	expected_currency varchar2(225) [ not null ]
+	captured_currency varchar2(225)
+	failure_code varchar2(225)
+	failure_reson varchar2(225)
+	retryable boolean
+	retry_state varchar2(225)
+	next_retry_at timestamp
+	retry_follow_up_at timestamp
+	expected_capture_at timestamp [ not null ]
+	follow_up_at timestamp [ not null ]
+	expected_event_time timestamp [ not null ]
+	result_event_time timestamp
+	captured_date date
+}
+
+Table fact_order_fulfillment [headercolor: #175e7a] {
+	order_reference varchar2(225) [ pk, not null ]
+	merchant_id varchar2(225) [ pk, not null ]
+	event_time timestamp [ not null ]
+	fulfillment_status varchar2(225) [ not null ]
+	fulfillment_version int [ not null ]
+	fulfillment_occurred_at timestamp
+}
+
+Table fact_payment [headercolor: #175e7a] {
+	payment_id varchar2(225) [ pk, not null ]
+	order_reference varchar2(225) [ not null ]
+	merchant_id varchar2(225) [ pk, not null ]
+	processor varchar2(225)
+	requested_amount_minor decimal [ not null ]
+	captured_amount_minor decimal
+	currency varchar2(225) [ not null ]
+	Authorization_status varchar2(225)
+	capture_status varchar2(225)
+	settlement_status varchar2(225)
+	payout_status varchar2(225)
+	failure_reason varchar2(225)
+	updated_at timestamp [ not null ]
+	order_status varchar2(225)
+	payment_date date [ not null ]
+}
+
+Table fact_capture_reconciliation [headercolor: #175e7a] {
+	capture_reference varchar2(225) [ pk, not null ]
+	merchant_id varchar2(225) [ pk, not null ]
+	settlement_report_id varchar2(225)
+	settlement_entry_id varchar2(225)
+	captured_amount_minor decimal [ not null ]
+	gross_amount decimal
+	gross_settlement_amount decimal
+	capture_currency varchar2(225) [ not null ]
+	settlement_currency varchar2(225)
+	transaction_currency varchar2(225)
+	settlement_status varchar2(225) [ not null ]
+	fx_rate decimal
+	expected_settlement_date date [ not null ]
+	settlement_date date
+	reconciliation_status varchar2(225) [ not null ]
+}
+
+Table fact_payout_reconciliation [headercolor: #175e7a] {
+	merchant_id varchar2(225) [ pk, not null ]
+	payout_id varchar2(225)
+	settlement_batch_id varchar2(225) [ pk, not null ]
+	settlement_date date [ not null ]
+	payout_sent_date date
+	payout_currency varchar2(225)
+	settlement_currency varchar2(225) [ not null ]
+	payout_amount decimal
+	settlement_net_amount decimal [ not null ]
+	reconciliation_status varchar2(225) [ not null ]
+}
+
+Table bank_statement_reconciliation [headercolor: #175e7a] {
+	transfer_reference varchar2(225) [ pk, not null ]
+	merchant_id varchar2(225) [ pk, not null ]
+	beneficiary_account_id varchar2(225) [ pk, not null ]
+	payout_id varchar2(225) [ pk, not null ]
+	bank_currency varchar2(225)
+	bank_credit_amount decimal
+	bank_debit_amount decimal
+	payout_currency varchar2(225) [ not null ]
+	payout_amount decimal [ not null ]
+	payout_sent_at timestamp [ not null ]
+	payout_sechduled_at timestamp
+	booking_date date
+	expected_arrival_date date [ not null ]
+	reconciliation_status varchar2(225) [ not null ]
+}
+
+Ref fk_fact_authorization_attempt_merchant_id_dim_merchant {
+	fact_authorization_attempt.merchant_id > dim_merchant.merchant_id [ delete: no action, update: no action ]
+}
+
+Ref fk_fact_authorization_attempt_channel_dim_channel {
+	fact_authorization_attempt.channel > dim_channel.channel_code [ delete: no action, update: no action ]
+}
+
+Ref fk_dim_process_processor_code_fact_authorization_attempt {
+	dim_process.processor_code < fact_authorization_attempt.processor [ delete: no action, update: no action ]
+}
+
+Ref fk_fact_authorization_attempt_terminal_id_terminal_machines {
+	fact_authorization_attempt.terminal_id > dim_terminal_machines.terminal_id [ delete: no action, update: no action ]
+}
+
+Ref fk_dim_customers_customer_id_customer_payment_methods {
+	dim_customers.customer_id < dim_customer_payment_methods.customer_id [ delete: no action, update: no action ]
+}
+
+Ref fk_fact_authorization_attempt_payment_token_customer_payment_methods {
+	fact_authorization_attempt.payment_token > dim_customer_payment_methods.payment_token [ delete: no action, update: no action ]
+}
+
+Ref fk_dim_date_Date_fact_authorization_attempt {
+	dim_date.Date < fact_authorization_attempt.attempt_date [ delete: no action, update: no action ]
+}
+
+Ref fk_dim_merchant_merchant_id_fact_capture {
+	dim_merchant.merchant_id < fact_capture.merchant_id [ delete: no action, update: no action ]
+}
+
+Ref fk_fact_authorization_attempt_attempt_id_fact_capture {
+	fact_authorization_attempt.attempt_id - fact_capture.attempt_id [ delete: no action, update: no action ]
+}
+
+Ref fk_dim_process_processor_code_fact_capture {
+	dim_process.processor_code < fact_capture.processor [ delete: no action, update: no action ]
+}
+
+Ref fk_dim_date_Date_fact_capture {
+	dim_date.Date < fact_capture.captured_date [ delete: no action, update: no action ]
+}
+
+Ref fk_fact_capture_order_reference_fact_order_fulfillment {
+	fact_capture.(order_reference, merchant_id) > fact_order_fulfillment.(order_reference, merchant_id) [ delete: no action, update: no action ]
+}
+
+Ref fk_fact_payment_processor_dim_process {
+	dim_process.processor_code < fact_payment.processor [ delete: no action, update: no action ]
+}
+
+Ref fk_dim_merchant_merchant_id_fact_payment {
+	dim_merchant.merchant_id < fact_payment.merchant_id [ delete: no action, update: no action ]
+}
+
+Ref fk_dim_date_Date_fact_capture_reconciliation {
+	dim_date.Date < fact_capture_reconciliation.expected_settlement_date [ delete: no action, update: no action ]
+}
+
+Ref fk_fact_capture_reconciliation_settlement_date_dim_date {
+	dim_date.Date < fact_capture_reconciliation.settlement_date [ delete: no action, update: no action ]
+}
+
+Ref fk_dim_date_Date_fact_payment {
+	dim_date.Date < fact_payment.payment_date [ delete: no action, update: no action ]
+}
+
+Ref fk_bank_statement_reconciliation_booking_date_dim_date {
+	bank_statement_reconciliation.booking_date > dim_date.Date [ delete: no action, update: no action ]
+}
+
+Ref fk_bank_statement_reconciliation_merchant_id_dim_merchant {
+	bank_statement_reconciliation.merchant_id > dim_merchant.merchant_id [ delete: no action, update: no action ]
+}
+
+Ref fk_fact_payout_reconciliation_merchant_id_dim_merchant {
+	fact_payout_reconciliation.merchant_id > dim_merchant.merchant_id [ delete: no action, update: no action ]
+}
+
+Ref fk_fact_capture_reconciliation_merchant_id_dim_merchant {
+	fact_capture_reconciliation.merchant_id > dim_merchant.merchant_id [ delete: no action, update: no action ]
+}

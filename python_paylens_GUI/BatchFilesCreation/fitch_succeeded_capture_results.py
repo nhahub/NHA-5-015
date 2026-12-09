@@ -14,6 +14,7 @@ OUTPUT_DIRECTORY = Path(__file__).resolve().parent
 CAPTURE_DIRECTORY = OUTPUT_DIRECTORY / 'succeeded_capture_results'
 SETTLEMENT_DIRECTORY = OUTPUT_DIRECTORY / 'settlements'
 PAYOUT_DIRECTORY = OUTPUT_DIRECTORY / 'payouts'
+ALLOCATION_DIRECTORY = OUTPUT_DIRECTORY / 'payout_allocations'
 BANK_STATEMENT_DIRECTORY = OUTPUT_DIRECTORY / 'bank_statement'
 DEFAULT_HISTORY_DIRECTORY = OUTPUT_DIRECTORY.parent / 'history'
 CHECKPOINT_NAME = 'succeeded_capture_results_checkpoint.json'

@@ -13,6 +13,7 @@ class StackPage(QWidget):
     dispatch_requested = Signal(object)
     export_requested = Signal(object, str)
     stream_requested = Signal(float)
+    refund_requested = Signal(str)
 
     feedback = Signal(str)
 
@@ -65,10 +66,20 @@ class StackPage(QWidget):
                        self.stream_button, self.stream_status)
         controls.layout().setStretch(1, 1)
         layout.addWidget(controls)
+        self.refund_buttons = {}
+        for action in ('REQUEST', 'PENDING_FUNDS', 'SUCCEEDED', 'FAILED'):
+            self.refund_buttons[action] = button('Refund' if action == 'REQUEST' else action,
+                                                 lambda checked=False, a=action: self.refund_requested.emit(a))
+        layout.addWidget(row(*self.refund_buttons.values()))
+        self.set_refund_actions(('REQUEST',))
         self.delete_shortcut = QShortcut(QKeySequence.Delete, self.table)
         self.delete_shortcut.setContext(Qt.WidgetShortcut)
         self.delete_shortcut.activated.connect(self.remove)
         self.refresh()
+
+    def set_refund_actions(self, actions):
+        for action, control in self.refund_buttons.items():
+            control.setEnabled(action in actions)
 
     def refresh(self):
         active = {item['case_run'] for item in self.items}
@@ -150,7 +161,8 @@ class HistoryPage(QWidget):
         layout.setContentsMargins(0, 0, 0, 0)
         self.model = RecordsModel([
             ("Time", "dispatched_at"),
-            ("Source", lambda record: "Streaming" if record.get("stream") else "Stack"),
+            ("Source", lambda record: "Refund" if record['payload'].get('event_type') == 'refund.updated'
+             else "Streaming" if record.get("stream") else "Stack"),
             ("Case ID", "case_id"),
             ("Event type", lambda record: record["payload"].get("event_type") or record.get('action')),
             ("Event ID", lambda record: record["payload"].get("event_id")),
@@ -168,12 +180,12 @@ class HistoryPage(QWidget):
         split.setSizes([380, 220])
         layout.addWidget(split)
 
-    def record(self, item):
+    def record(self, item, *, persist=True):
         record = snapshot(item)
         record.setdefault("dispatched_at", now())
         record.setdefault("outcome", "unknown")
         record.setdefault("transport_error", "")
-        if self.history_directory is not None:
+        if persist and self.history_directory is not None:
             self.store.record(self.history_directory, record)
         index = len(self.records)
         self.model.beginInsertRows(QModelIndex(), index, index)

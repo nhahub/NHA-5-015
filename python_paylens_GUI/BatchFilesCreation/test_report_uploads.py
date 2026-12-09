@@ -23,7 +23,7 @@ class ReportUploadTests(unittest.TestCase):
             client.upload_blob.side_effect = upload
             uploads = ReportUploads(client, root)
             for local, remote in [('settlements', 'settlements'), ('payouts', 'payouts'),
-                                  ('bank_statement', 'bank_statements')]:
+                                  ('bank_statement', 'bank_statements'), ('payout_allocations', 'payout_allocations')]:
                 folder = root / local
                 folder.mkdir()
                 (folder / 'old.csv').write_bytes(b'previously uploaded')
@@ -31,18 +31,18 @@ class ReportUploadTests(unittest.TestCase):
                 path.write_bytes(b'a,b\r\n1,2\r\n')
                 uploads.report_written(path)
                 self.assertEqual(saved[f'{remote}/new.CSV'], path.read_bytes())
-            self.assertEqual(uploads.uploaded, 3)
+            self.assertEqual(uploads.uploaded, 4)
             path.write_bytes(b'updated')
             client.upload_blob.side_effect = ServiceRequestError('offline')
             uploads.report_written(path)
-            self.assertEqual(set(uploads.errors), {'bank_statements/new.CSV'})
+            self.assertEqual(set(uploads.errors), {'payout_allocations/new.CSV'})
             client.upload_blob.side_effect = upload
             retry = ReportUploads(client, root)
             retry.retry_pending()
             retry.retry_pending()
             self.assertEqual(retry.uploaded, 1)
-            self.assertEqual(saved['bank_statements/new.CSV'], b'updated')
-            self.assertEqual(len(saved), 3)
+            self.assertEqual(saved['payout_allocations/new.CSV'], b'updated')
+            self.assertEqual(len(saved), 4)
 
     @unittest.skipUnless(os.name == 'nt', 'Windows CLI installation paths')
     def test_finds_cli_when_ide_path_is_stale(self):
