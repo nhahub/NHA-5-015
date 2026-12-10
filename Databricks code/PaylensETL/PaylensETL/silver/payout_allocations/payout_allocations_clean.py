@@ -4,7 +4,7 @@ from pyspark.sql import functions as F
 from pyspark.sql.functions import col
 
 
-@dp.materialized_view(name="payout_allocations_clean")
+@dp.materialized_view(name="paylensdeltalake.silver.payout_allocations_clean")
 def payout_allocations_clean() -> DataFrame:
     valid = spark.read.table("payout_allocations_validated").filter(
         F.size("violations_array") == 0

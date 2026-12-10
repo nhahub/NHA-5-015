@@ -9,5 +9,7 @@ def refund() -> DataFrame:
     return (
         spark.readStream.table("refund_validated")
         .filter(F.size(col("violations_array")) == 0)
+        .withWatermark("event_time", "10 minutes")
+        .dropDuplicates(["event_id", "event_time"])
         .drop("violations_array", "paylens_payload")
     )
